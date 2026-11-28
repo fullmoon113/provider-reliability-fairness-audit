@@ -1,11 +1,13 @@
 """Shared definitions of the Medicare flag-rate audit (paper Sections III-G and IV-G).
 Inputs: the 2021-2022 provider panel (data/cms_2021_2022_merged.csv.gz), the 2022 "by Provider" file of CMS (columns listed in
 EXTRACT_COLS; build the extract with src/make_cms2022_extract.py), and the OIG LEIE file (UPDATED.csv)."""
-import numpy as np, pandas as pd
+import os, numpy as np, pandas as pd
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parent; DATA = ROOT / 'data'; OUT = ROOT / 'output'
-FILL = 5.5                                    # suppressed category counts (1-10) are set to the midpoint, as in Table 8
-CUT = pd.Timestamp('2023-01-01')              # excluded on or after this date = positive label
+FILL = 5.5                                    # suppressed category counts (1-10) are set to the midpoint, as in Table S7
+YEAR = int(os.environ.get('CMS_YEAR', 2022))     # data year of the audited file: 2022 (main analysis) or 2023 (out-of-time check)
+SUF = '' if YEAR == 2022 else f'_{YEAR}'         # suffix of the output files of the out-of-time check
+CUT = pd.Timestamp(f'{YEAR + 1}-01-01')       # excluded on or after this date = positive label
 EXTRACT_COLS = ['Rndrng_NPI', 'Rndrng_Prvdr_Type', 'Rndrng_Prvdr_Ent_Cd', 'Rndrng_Prvdr_Mdcr_Prtcptg_Ind', 'Tot_HCPCS_Cds', 'Tot_Benes',
                 'Tot_Srvcs', 'Tot_Sbmtd_Chrg', 'Tot_Mdcr_Alowd_Amt', 'Tot_Mdcr_Pymt_Amt', 'Drug_Sprsn_Ind', 'Drug_Tot_Srvcs',
                 'Drug_Mdcr_Pymt_Amt', 'Med_Sprsn_Ind', 'Med_Tot_Srvcs', 'Med_Mdcr_Pymt_Amt', 'Bene_Avg_Age', 'Bene_Age_LT_65_Cnt',
@@ -17,12 +19,18 @@ SPECIALTIES = 8                                # the eight largest provider type
 SW_MEAN_AGE = 12.52                            # fallback within-provider SD of age (CMS paired-year estimate)
 
 def load_cohort(extract_path):
-    """2022 provider table restricted to the NPIs of the 2021-2022 panel, with the audited attributes."""
-    panel = pd.read_csv(DATA / 'cms_2021_2022_merged.csv.gz')
+    """Provider table of the data year restricted to the NPIs of the panel, with the audited attributes.  For 2022 the panel is
+    data/cms_2021_2022_merged.csv.gz; for the 2023 check (CMS_YEAR=2023) it is the 2022 extract named by CMS_PRIOR_EXTRACT, whose panel size and
+    mean age play the role of the 2021 values (columns n21 and age21) in the estimate of sigma_w."""
     d = pd.read_csv(extract_path, low_memory=False)
-    d = d[d.Rndrng_NPI.isin(panel.Rndrng_NPI)].copy()
-    p21 = panel.set_index('Rndrng_NPI')
-    d['n21'] = d.Rndrng_NPI.map(p21.Tot_Benes_21); d['age21'] = d.Rndrng_NPI.map(p21.Bene_Avg_Age_21)
+    if YEAR == 2022:
+        panel = pd.read_csv(DATA / 'cms_2021_2022_merged.csv.gz')
+        n_prev, age_prev = panel.set_index('Rndrng_NPI').Tot_Benes_21, panel.set_index('Rndrng_NPI').Bene_Avg_Age_21
+    else:
+        pv = pd.read_csv(os.environ['CMS_PRIOR_EXTRACT'], usecols=['Rndrng_NPI', 'Tot_Benes', 'Bene_Avg_Age']).set_index('Rndrng_NPI')
+        n_prev, age_prev = pv.Tot_Benes, pv.Bene_Avg_Age
+    d = d[d.Rndrng_NPI.isin(n_prev.index)].copy()
+    d['n21'] = d.Rndrng_NPI.map(n_prev); d['age21'] = d.Rndrng_NPI.map(age_prev)
     d = d.rename(columns={'Rndrng_NPI': 'NPI', 'Rndrng_Prvdr_Type': 'spec', 'Tot_Benes': 'n', 'Bene_Avg_Age': 'age'})
     f = lambda c: d[c].fillna(FILL)
     d['female'] = f('Bene_Feml_Cnt') / (f('Bene_Feml_Cnt') + f('Bene_Male_Cnt'))
@@ -42,7 +50,7 @@ def leie_labels(d, leie_path):
     return d.NPI.isin(set(le.loc[le.dt >= CUT, 'NPI'])).astype(int).values
 
 def sigma_w_mean_age(g):
-    """Within-provider SD of age from the 2021 -> 2022 change, as in Table S2: slope of squared change on (1/n21 + 1/n22), providers with >= 50 beneficiaries."""
+    """Within-provider SD of age from the 2021 -> 2022 change, as in Table S26: slope of squared change on (1/n21 + 1/n22), providers with >= 50 beneficiaries."""
     dA = (g.age - g.age21).values; inv = (1 / g.n21 + 1 / g.n).values; keep = np.minimum(g.n21, g.n).values >= 50
     return float(np.sqrt(max(np.polyfit(inv[keep], dA[keep] ** 2, 1)[0], 1.0)))
 

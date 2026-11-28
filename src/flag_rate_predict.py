@@ -1,7 +1,6 @@
 """STEP 1 of the Medicare flag-rate audit (paper Section IV-G): trains the two screening models, flags providers, and writes the
 PREDICTIONS of Proposition 1 / Corollary 1 for every attribute-by-specialty audit. It never forms the association between a
-group indicator and the flags; run src/flag_rate_observe.py only after output/flag_rate_predictions.csv has been written (and, in the
-repository, committed).
+group indicator and the flags; run src/flag_rate_observe.py only after output/flag_rate_predictions.csv has been written.
 
 Detectors (labels: providers excluded by the OIG on or after 2023-01-01; 5-fold out-of-fold scores; flag = the 10% highest scores
 WITHIN each specialty, so that every specialty has flagged and unflagged providers):
@@ -74,7 +73,7 @@ if __name__ == '__main__':
     X2 = pd.concat([X1, t2_features(d)], axis=1)
     f1, p1 = oof_flags(X1, y, d.spec.values); print(f'T1 done {time.time()-t0:.0f}s, recall {f1[y==1].mean():.3f}', flush=True)
     f2, p2 = oof_flags(X2, y, d.spec.values); print(f'T2 done {time.time()-t0:.0f}s, recall {f2[y==1].mean():.3f}', flush=True)
-    pd.DataFrame(dict(NPI=d.NPI, spec=d.spec, n=d.n, y=y, flag_T1=f1, flag_T2=f2, score_T1=p1, score_T2=p2)).to_csv(OUT / 'flag_rate_flags.csv.gz', index=False)
+    pd.DataFrame(dict(NPI=d.NPI, spec=d.spec, n=d.n, y=y, flag_T1=f1, flag_T2=f2, score_T1=p1, score_T2=p2)).to_csv(OUT / f'flag_rate_flags{SUF}.csv.gz', index=False)
     rows = []
     for s in top_specialties(d):
         m_ = (d.spec == s).values; g = d[m_]; aud = (y[m_] == 0).astype(float)
@@ -88,5 +87,5 @@ if __name__ == '__main__':
                 rows.append(dict(specialty=s, attribute=at, detector=det, m_audited=int(aud.sum()), flag_rate=float(fl[m_][aud > 0].mean()), **r))
         print(s, f'{time.time()-t0:.0f}s', flush=True)
     pr = pd.DataFrame(rows); pr['fails_stage0'] = pr.M > 0.10
-    pr.to_csv(OUT / 'flag_rate_predictions.csv', index=False)
+    pr.to_csv(OUT / f'flag_rate_predictions{SUF}.csv', index=False)
     print(pr.groupby(['attribute']).agg(M=('M', 'mean'), medR=('median_R', 'mean'), etaG=('eta_G', 'mean'), predOR1=('pred_logOR_P1', 'mean'), predOR2=('pred_logOR_P2', 'mean')).round(3))
