@@ -1,4 +1,4 @@
-# Pre-specification of the Medicare flag-rate audit (written before any group-versus-flag association was computed)
+# Specification of the Medicare flag-rate audit (the predictions are written by a script that forms no group-versus-flag association)
 
 Files: src/flag_rate_predict.py (this step), src/flag_rate_observe.py (run only after output/flag_rate_predictions.csv exists).
 

@@ -1,0 +1,23 @@
+Flag-rate table: median over the eight specialties of log odds ratios of being flagged (outer vs middle split); P1 / P2 = predicted (constant mean / mean trend)
+
+-- detector T1: flag rate 10.3% of audited providers
+               audits_failing      M  pred_P1  pred_P2  obs_unadj  obs_adj  obs_center  obs_mh  obs_exact  sig_exact  sig_unadj  sig_adj  holds
+attribute                                                                                                                                      
+age 65-74                   8  0.216    0.200    0.238      0.546    0.137      -0.383   0.113      0.002          0          8        5      0
+age 75-84                   8  0.242    0.242    0.309      0.715    0.022      -0.671   0.070      0.002          0          8        6      0
+dual-eligible               7  0.115    0.093    0.355     -0.197   -0.006       1.254   0.051     -0.024          0          7        4      0
+female                      8  0.275    0.322    0.272      0.653   -0.011      -0.685  -0.038     -0.022          0          8        4      0
+mean age                    8  0.190    0.136    0.319      0.606    0.031      -0.327   0.039      0.007          0          8        2      0
+non-White                   1  0.073    0.042    0.540     -0.003    0.132       1.523   0.006     -0.002          1          8        5      0
+  failing audits: 40; significant unadjusted 39, after spline adjustment 20, after exact-n stratification 0; criterion holds in 0; slope of observed on predicted (P1) log OR 1.64, correlation 0.32; (P2) slope 1.62, correlation 0.46
+
+-- detector T2: flag rate 10.1% of audited providers
+               audits_failing      M  pred_P1  pred_P2  obs_unadj  obs_adj  obs_center  obs_mh  obs_exact  sig_exact  sig_unadj  sig_adj  holds
+attribute                                                                                                                                      
+age 65-74                   8  0.216    0.079    0.102      0.300    0.097      -0.347   0.046      0.132          5          8        6      0
+age 75-84                   8  0.242    0.109    0.129      0.345    0.079      -0.185   0.029      0.072          4          8        6      0
+dual-eligible               7  0.115    0.044    0.159      0.040    0.154       0.655   0.198      0.143          7          7        8      0
+female                      8  0.275    0.146    0.143      0.273    0.034      -0.222   0.003      0.047          6          8        6      0
+mean age                    8  0.190    0.056    0.108      0.417    0.153       0.022   0.159      0.134          8          8        8      0
+non-White                   1  0.073    0.021    0.175     -0.107    0.105       0.621   0.072      0.063          4          8        8      0
+  failing audits: 40; significant unadjusted 39, after spline adjustment 34, after exact-n stratification 29; criterion holds in 0; slope of observed on predicted (P1) log OR 0.94, correlation 0.25; (P2) slope 1.16, correlation 0.43

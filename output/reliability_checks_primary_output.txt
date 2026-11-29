@@ -10,3 +10,9 @@
 (3) (A_i - mean)^2 on 1/n_i: sigma_w^2 (slope) 150.2 [124.9, 175.5], sigma_w 12.25 [11.18, 13.25]; tau^2 (intercept) 1.738 [-0.045, 3.521], tau 1.32
 
 (4) Beneficiary bootstrap (B=500) of the outer-quartile partition, reference detection fixed: reference OR 0.477 (adjusted 1.018); bootstrap unadjusted OR median 0.430, 2.5-97.5 percentile [0.279, 0.657], significant in 92.6%; adjusted OR median 1.044 [0.611, 1.846], significant in 3.0%
+
+(5) Stage 0 robustness: REML tau^2 0.812 (sigma_w 12.7275) and 0.812 (sigma_w rounded to 12.73); providers with R >= 0.7: 115 and 115; providers whose side of 0.7 changes: 0
+    sigma_w 11.18: REML tau^2 1.340, median R 0.211, providers with R >= 0.7: 356
+    sigma_w 12.25: REML tau^2 0.949, median R 0.136, providers with R >= 0.7: 167
+    sigma_w 13.25: REML tau^2 0.682, median R 0.089, providers with R >= 0.7: 74
+    excluding providers with n <= 10: REML tau^2 0.814 (3825 providers)

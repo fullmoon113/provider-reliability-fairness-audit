@@ -1,0 +1,6 @@
+Conclusions of Algorithm 1 over eps in {5,10,15}%, alpha_s in {5,7.5,10}%, delta in {0.6,0.7,0.8}; reference setting eps=10%, alpha_s=7.5%, delta=0.7
+(a) primary, mean age, outer vs middle: reference inconclusive; same in 27 of 27; M = 0.433, r_hat = 0.899
+(b) primary, mean age, top quartile: reference inconclusive; same in 27 of 27; M = 0.238, r_hat = 0.562
+(c) primary, share female, outer vs middle: reference inconclusive; same in 27 of 27; M = 0.494, r_hat = 0.985
+(d) Internal Medicine, share non-White, flag T1: reference no effect; same in 27 of 27; M = 0.063, r_hat = 0.507
+(e) Internal Medicine, share female, flag T1: reference no effect; same in 27 of 27; M = 0.201, r_hat = 1.000
