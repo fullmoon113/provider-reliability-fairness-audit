@@ -1,13 +1,13 @@
-# Code and data: Unreliable Sensitive Attributes Manufacture Fairness Gaps
+# Code and data: Unreliable Aggregate Sensitive Attributes Can Manufacture Fairness Gaps
 
 Reproducibility package for
 
-> M. Byeon and J. Yang, "Unreliable Aggregate Sensitive Attributes Manufacture Fairness Gaps: A Reliability Check for
+> M. Byeon and J. Yang, "Unreliable Aggregate Sensitive Attributes Can Manufacture Fairness Gaps: A Reliability Check for
 > Provider-Level Audits," submitted to *IEEE Access*, 2026.
 
 The paper shows that, when a sensitive attribute is an aggregate of a few patients per provider, apparent fairness gaps in
 fraud-detection audits can come from sampling noise in that attribute (its reliability depends on panel size), and
-proposes a staged audit (Stages 0-5) to tell this apart from real disparity.
+proposes a staged audit (Stages 0-4) and a decision rule (Algorithm 1) to tell this apart from real disparity.
 
 ## Setup
 
@@ -24,7 +24,7 @@ The derived feature table `data/provider_features.csv` is included, so the prima
 ```bash
 python src/primary_cw.py      # primary specification (class weighting): performance, odds ratios, false-positive audit, shrinkage
 python src/table4_cw.py       # specificity of the attenuation (seven alternative covariates)
-python src/table12.py         # Stage 0 and Algorithm 1 applied end to end to the primary dataset
+python src/algorithm1_table.py         # Stage 0 and Algorithm 1 applied end to end to the primary dataset
 ```
 To regenerate everything that needs only the files in this repository:
 
@@ -47,7 +47,7 @@ res = stage0_reliability(df, unit='n_patients', attr='mean_age', partition='oute
                          eps=0.10, weights=None, detection='detected')   # detection: 0/1 column, NaN-free for the audited rows
 print(res['summary'])   # tau^2, Q test, median R, M, eta_G, eta_D, predicted spurious-disparity rate, branch, audit estimate, MDE, decision
 ```
-Without a `detection` column the function returns the Stage 0a quantities only. `src/table12.py` prints the full table
+Without a `detection` column the function returns the Stage 0a quantities only. `src/algorithm1_table.py` prints the full table
 for the primary dataset.
 
 ## What each script reproduces
@@ -59,7 +59,7 @@ for the primary dataset.
 | `src/reliability_decomposition.py` | Stage 0: variance decomposition (20.75 = 20.50 + 0.247 by moments; REML tau^2 = 0.812), per-provider reliability |
 | `src/prespecified_partitions.py` | Partition-independent checks: continuous age, each age tail separately, pooled Q1+Q4 (class-weighted model) |
 | `src/cms_coupling_check.py` | Sampling-induced vs substantive coupling of mean patient age and panel size in CMS 2021-2022 |
-| `src/noisy_attribute_comparison.py` | Comparison with noise-tolerant fairness methods on the null simulation (conditional-independence check, noise-corrected gap, equalized-odds post-processing); `SD_TRUE=1.65` / `3.47` and `SIM_REPS` select regime and replicates (Table S21 of the supplement) |
+| `src/noisy_attribute_comparison.py` | Comparison with noise-tolerant fairness methods on the null simulation (conditional-independence check, noise-corrected gap, equalized-odds post-processing); `SD_TRUE=1.65` / `3.47` and `SIM_REPS` select regime and replicates (Table S24 of the supplement) |
 | `src/table_s1_or.py` | Odds ratios across five random seeds (Table S15) |
 | `src/table4_firth.py`, `src/firth.py`, `src/firth_validate.py` | Seven alternative covariates; Firth penalized-likelihood fits; Holm correction (Table S11). `firth.py` is our own implementation of Firth's logistic regression |
 | `src/base_stability.py` | Unadjusted OR across resampling strategies and seeds |
@@ -74,31 +74,36 @@ for the primary dataset.
 | `src/make_null_sim_csv.py`, `src/make_fig_null.py` | Fig. 3 (null-simulation distribution, 5,000 replicates; `output/fig3.png`) |
 | `src/make_figure_cms.py` | Fig. 4 (CMS replication, `output/fig4.png`; reads `data/cms_*.csv.gz`) |
 | `src/make_fig_exposure.py` | Fig. 5 (exposure by specialty, `output/fig5.png`; reads `output/cms_exposure.csv`) |
-| `src/stage0.py` | Importable Stage 0 check: `stage0_reliability(df, unit, attr, partition)` returns REML tau^2, Cochran Q, per-unit reliability, expected misclassification M and the decision |
-| `src/supplement_runs.py`, `src/sim_panelB.py`, `src/make_supplement.py` | Supplement Tables S1 to S25: re-runs for S15, S22, S17, S18, S11, S24; slope sweep for S6 Panel B; `make_supplement.py OUTDIR` assembles `supplement.tex` from the saved outputs (S8 reads `output/cms_exposure.csv`) |
+| `src/stage0.py` | Importable Stage 0 check and Algorithm 1: `stage0_reliability(df, unit, attr, partition)` returns REML tau^2 with the boundary likelihood-ratio test, per-unit reliability, expected misclassification M, the exact-n stratified estimate, the minimum detectable effect and the conclusion (attribution supported, no effect of size delta, or inconclusive) |
+| `src/exact_n_summary.py`, `src/stepwise_size_adjustment.py` | Negative control of the size adjustment in the flag-rate audits (T1 flags depend on provider type and panel size only) and simulation of size adjustments when detection depends on size through a step function (Table S25, Panel E) |
+| `src/supplement_runs.py`, `src/sim_panelB.py`, `src/supp_moved.py`, `src/make_supplement.py` | Supplement Tables S1 to S31: re-runs of selected tables, slope sweep for the null-simulation sensitivity table (Panel B), recorded numbers of the tables moved from the main text; `make_supplement.py OUTDIR` assembles `supplement.tex` from the saved outputs (the exposure table reads `output/cms_exposure.csv`) |
 | `src/audit_common.py`, `src/simparams.py` | Shared helpers; `STRATEGY=class_weight` (default, primary) or `group_smote` selects the training strategy and the matching simulation coefficients |
-| `src/primary_cw.py`, `src/table4_cw.py`, `src/cw_text_numbers.py` | Primary results under class weighting: Tables 2, 4, 5, 10, flagging among negatives, fairness and mitigation, shrinkage, partitions and Holm, thresholds, functional forms |
+| `src/primary_cw.py`, `src/table4_cw.py`, `src/cw_text_numbers.py` | Primary results under class weighting: detection disparity, specificity of the attenuation, flagging among negatives, fairness and mitigation, shrinkage, partitions and Holm, thresholds, functional forms |
 | `src/variance_component_inference.py` | REML tau^2, profile interval, Cochran Q and boundary LRT (Stage 0) |
 | `src/rstar_table.py`, `src/misclassification_by_reliability.py` | m(R) and the required reliability R*(eps) |
 | `src/prop1_analytic.py` | Analytic prediction of Proposition 1 for the outer, top-quartile and median partitions |
 | `src/ablation_size_features.py` | Training without panel-size features (13/10/8 features) for the three classifiers |
 | `src/cms_stage0_sweep.py` | Stage 0 for 14 aggregate attributes in CMS files, by panel-size band (11-20, 21-50, 51-100, 101-200, 201-500, 501+) and within specialty (`--zero` sets suppressed counts to 0) |
 | `src/cms_exposure.py` | Probability that an audit of m fraud-labeled providers reports a spurious disparity, by specialty, for a grid of size-detection slopes (Fig. 5, Table S8) |
-| `src/leie_cms_check.py` | External check on CMS providers later excluded in the OIG LEIE list, including the size slope of the flag among excluded providers (Table S14; needs the LEIE file, see `data/DATA.md`). `LEIE_TYPES=1128a1,1128a3,1128b1,1128b7` restricts the exclusion types to fraud-related ones (`output/leie_cms_check_fraudtypes_output.txt`) |
+| `src/leie_cms_check.py` | External check on CMS providers later excluded in the OIG LEIE list, including the size slope of the flag among excluded providers (Table S27; needs the LEIE file, see `data/DATA.md`). `LEIE_TYPES=1128a1,1128a3,1128b1,1128b7` restricts the exclusion types to fraud-related ones (`output/leie_cms_check_fraudtypes_output.txt`) |
 | `src/cms_multi_attribute.py` | Reliability of other aggregate attributes in CMS files |
 | `src/corollary1.py` | Corollary 1: factors eta_G and eta_D and the predicted spurious-disparity rate against simulated cells (`output/corollary1_table.csv`) |
-| `src/prop1_nonwhite.py` | Proposition 1 prediction for the top quartile of the non-White share (beta-binomial model with the REML tau^2; Table 4 text) |
-| `src/robustness_extras.py` | Repeated stratified cross-validation (Table S5), top-10% flag rule and threshold sweep for random forest and XGBoost (Table S19) |
-| `src/patient_level_audit.py` | Audit with each beneficiary's own age as the sensitive attribute, provider-clustered standard errors (Table S23; needs `data/raw/`) |
+| `src/prop1_nonwhite.py` | Proposition 1 prediction for the top quartile of the non-White share (beta-binomial model with the REML tau^2; check of the non-White partition) |
+| `src/robustness_extras.py` | Repeated stratified cross-validation (Table S5), top-10% flag rule and threshold sweep for random forest and XGBoost (Table S18) |
+| `src/patient_level_audit.py` | Audit with each beneficiary's own age as the sensitive attribute, provider-clustered standard errors (Table S29; needs `data/raw/`) |
 | `src/reliability_checks_primary.py` | Random split-half reliability, regression of squared deviations on 1/n, beneficiary bootstrap of the partition (Table S10; needs `data/raw/`) |
-| `src/table12.py`, `src/table12_cms.py` | Output of Stage 0 and Algorithm 1 for the primary dataset and for CMS flag-rate audits |
-| `src/table4b.py`, `src/mitigation_burden.py` | Detection and false-positive audit by partition; recall, false-positive rate, flag rate and precision before and after mitigation (`mitigation_burden.py RF` uses a random-forest base, Table S19 Panel C) |
+| `src/algorithm1_table.py`, `src/algorithm1_table_cms.py` | Output of Stage 0 and Algorithm 1 for the primary dataset and for CMS flag-rate audits |
+| `src/algorithm1_sensitivity.py` | Sensitivity of the conclusions of Algorithm 1 to epsilon, alpha_s and delta (27 combinations; needs the CMS 2022 extract) |
+| `src/mitigation_size_groups.py`, `src/leie_composition.py` | Equalized-odds mitigation with panel-size quartiles as the constrained feature; composition of the LEIE exclusion labels |
+| `src/table4b.py`, `src/mitigation_burden.py` | Detection and false-positive audit by partition; recall, false-positive rate, flag rate and precision before and after mitigation (`mitigation_burden.py RF` uses a random-forest base, Table S18 Panel C) |
 | `src/prop2_check.py`, `src/prop2_observed.py` | Proposition 2: partitions on posterior draws, posterior class probabilities and posterior means, in simulation and in the primary dataset |
-| `src/flag_rate_common.py`, `src/flag_rate_predict.py`, `src/flag_rate_observe.py` | Medicare flag-rate audit: predictions are written first (`output/flag_rate_predictions.csv`, hash in `output/flag_rate_prereg.sha256`), observed associations afterwards |
+| `src/flag_rate_common.py`, `src/flag_rate_predict.py`, `src/flag_rate_observe.py` | Medicare flag-rate audit: the prediction script forms no group-flag association and writes `output/flag_rate_predictions.csv` (hashes in `output/flag_rate_prereg.sha256`); the observation script reads the predictions as fixed inputs |
+| `output/flag_rate_prereg_2023.md`, `output/flag_rate_predictions_2023.csv`, `output/flag_rate_observed_2023.csv`, `output/flag_rate_summary_2023.txt` | Out-of-time check of the flag-rate audit on the CMS 2023 file (Table S26, Panel E). The predictions, the criteria and the scripts were deposited in GitHub commit `620173e` (28 November 2026) before the observation script was run. Run with `CMS_YEAR=2023 CMS_PRIOR_EXTRACT=<2022 extract> python src/flag_rate_predict.py <2023 extract> UPDATED.csv`, then the same with `src/flag_rate_observe.py`; the screening-model flags (`output/flag_rate_flags_2023.csv.gz`, 28 MB) are rebuilt by the first step and are not part of the archive |
+| `src/cms_artifact_decomposition.py` | Post-extraction decomposition of the Medicare flag-rate gaps into a measurement component (partition on posterior draws) and a composition component; post hoc re-prediction with an empirical detection curve (Table S26, Panel D) |
 | `src/make_cms2022_extract.py` | Extracts the columns used from the CMS 2022 "by Provider" file |
 | `src/beneficiary_level_variance.py`, `src/permutation_null.py` | Beneficiary-level tests of the true between-provider variance; random re-linking of ages to providers (need `data/raw/`) |
 | `run_all.py` | One command for every step above that its inputs allow |
-| `src/planted_effect_power.py`, `src/eiv_remedy.py` | Type I error and power with a planted true effect; errors-in-variables and regression-calibration comparison (Table S21) |
+| `src/planted_effect_power.py`, `src/eiv_remedy.py` | Type I error and power with a planted true effect; errors-in-variables and regression-calibration comparison (Table S24) |
 
 Scripts `refit_sweep.py`, `fpr_class_weighting.py`, `pooled_smote_no_resampling.py`, `fpr_by_strategy.py` and
 `make_figures_1_2.py` (and `prespecified_partitions.py`) load one another by file name; keep them together in `src/`.
@@ -115,11 +120,11 @@ CMS Medicare "by Provider" public use files.
   randomized classifier, so values are means over 30 prediction draws with fixed seeds (`src/mitigation_burden.py`,
   Fairlearn 0.15). Other versions give slightly different values; the qualitative result is the same: the equalized-odds
   difference falls sharply and recall falls in both groups.
-* Base learner of the mitigation: logistic regression, the model audited in the main analysis. During development a random-forest
-  base learner gave results that varied across seeds (it worsened the equalized-odds difference for one of three seeds), and
-  it was not pursued; no result for it is reported.
+* Base learner of the mitigation: logistic regression, the model audited in the main analysis. With a random-forest base the
+  constraint is met in sample and the out-of-fold error rates are unchanged (`python src/mitigation_burden.py RF`; Table S18,
+  Panel C).
 * The LEIE check (`src/leie_cms_check.py`) fits a classifier on a random split. Its point estimates move with the seed, most of
-  all the size slope among excluded providers (Table S14 reports the reference run and the range over 20 seeds).
+  all the size slope among excluded providers (Table S27 reports the reference run and the range over 20 seeds).
 
 ## Numerical sensitivity
 

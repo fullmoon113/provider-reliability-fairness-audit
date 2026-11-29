@@ -1,4 +1,4 @@
-# Environment of the v1.3 outputs: Python 3.13.18, Linux x86-64. Install with: pip install -r requirements-lock.txt
+# Environment of the v1.5 outputs: Python 3.13.18, Linux x86-64. Install with: pip install -r requirements-lock.txt
 fairlearn==0.15.0
 imbalanced-learn==0.14.2
 joblib==1.6.0
