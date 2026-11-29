@@ -17,10 +17,18 @@ detection  column with the audited outcome D (0/1) for the audited units; needed
            and the decision (without it Stage 0a only is reported)
 alpha_s, delta, B   tolerated spurious-disparity rate (7.5%), smallest odds ratio that matters (0.70), simulation draws (400)
 
-Returns a dict whose 'summary' is one column of the Stage 0 and Algorithm 1 table of the paper: tau^2 (REML) with Cochran's Q and boundary likelihood-ratio tests, the
+Decision rule (Algorithm 1). tau^2 is estimated by REML and tested against zero with the boundary likelihood-ratio test (50:50 chi-square mixture, 5%); Cochran's Q is
+reported but does not decide. If tau^2 = 0 is not rejected the audit declines to partition. Otherwise the audit partitions on the observed attribute when M <= eps and
+r_hat <= alpha_s, and else uses the odds ratio on the observed attribute stratified on exact panel size (Mantel-Haenszel; 20 quantile strata of panel size when fewer than 2,000
+units are audited), reported with the unadjusted estimate, the center split and the gap that Proposition 1 predicts. Every branch ends in one of three conclusions:
+'attribution supported' (the 95% CI of the estimate excludes 1 and the center split is null), 'no effect of size delta' (the 90% CI lies inside (delta, 1/delta), i.e. the
+two one-sided equivalence tests reject) or 'inconclusive'. The minimum detectable effect (MDE) is the odds ratio detected with 80% power at the Stage 0 estimates,
+MDE = exp(-(1.96 + 0.8416) SE / lam), where SE is the standard error of the audit estimate and lam the attenuation of an effect planted on the true group by the
+misclassification simulated in Stage 0 (checked against planted-effect simulations in Table S25 of the paper).
+
+Returns a dict whose 'summary' is one column of the Stage 0 and Algorithm 1 table of the paper: tau^2 (REML) with the boundary likelihood-ratio test and Cochran's Q, the
 reliability R_i, the expected misclassification M by simulation (boundaries set by the measured distribution), eta_G, eta_D, the
-predicted spurious-disparity rate r_hat (Corollary 1), the branch, the audit estimate with its companions, the minimum
-detectable effect and the decision."""
+predicted spurious-disparity rate r_hat (Corollary 1), the branch, the audit estimate with its reference estimates, the MDE and the conclusion."""
 import numpy as np, pandas as pd, statsmodels.api as sm
 from scipy import stats, optimize
 from scipy.stats import norm
@@ -70,6 +78,23 @@ def _logit(d, cols):
     except Exception:
         return dict(OR=np.nan, lo=np.nan, hi=np.nan, p=np.nan, se=np.nan)
 
+def _stratified(d, G, strata):
+    """Mantel-Haenszel odds ratio of the group indicator G for the outcome d, stratified on `strata` (integer codes); strata with an empty margin are dropped."""
+    from statsmodels.stats.contingency_tables import StratifiedTable
+    d = np.asarray(d).astype(int); G = np.asarray(G).astype(int); _, inv = np.unique(strata, return_inverse=True)
+    a = np.bincount(inv, weights=G * d); b = np.bincount(inv, weights=G * (1 - d)); c = np.bincount(inv, weights=(1 - G) * d); dd = np.bincount(inv, weights=(1 - G) * (1 - d))
+    keep = np.minimum.reduce([a + b, c + dd, a + c, b + dd]) > 0
+    if keep.sum() < 2: return dict(OR=np.nan, lo=np.nan, hi=np.nan, p=np.nan, se=np.nan, strata=int(keep.sum()))
+    tabs = np.stack([np.stack([a, b], 1), np.stack([c, dd], 1)], 1)[keep]
+    st = StratifiedTable(list(tabs)); b_ = float(st.logodds_pooled); se = float(st.logodds_pooled_se)
+    return dict(OR=float(np.exp(b_)), lo=float(np.exp(b_ - 1.96 * se)), hi=float(np.exp(b_ + 1.96 * se)), p=float(st.test_null_odds(correction=False).pvalue), se=se, strata=int(keep.sum()))
+
+def size_strata(n_aud, m=None, min_exact=2000):
+    """Strata of panel size: the distinct values of n for audits of at least `min_exact` units, 20 quantile strata of n otherwise."""
+    m = len(n_aud) if m is None else m
+    if m >= min_exact: return np.unique(n_aud, return_inverse=True)[1]
+    return pd.qcut(pd.Series(n_aud).rank(method='first'), 20, labels=False).to_numpy()
+
 def stage0_reliability(df, unit, attr, partition='outer', sigma_w=None, eps=0.10, weights=None, detection=None,
                        alpha_s=0.075, delta=0.70, B=400, seed=2026):
     n = df[unit].to_numpy(float); a = df[attr].to_numpy(float); k = len(a)
@@ -86,10 +111,10 @@ def stage0_reliability(df, unit, attr, partition='outer', sigma_w=None, eps=0.10
     wm = 1 / (t2 + v); mu = (wm * a).sum() / wm.sum()
     R = t2 / (t2 + v) if t2 > 0 else np.zeros(k)
     out = dict(tau2=t2, Q=Q, p_Q=p_Q, p_LR=p_LR, R=R, median_R=float(np.median(R)), mu=mu, sigma_w=sigma_w, n_audited=int(aud.sum()))
-    separable = (p_Q < 0.05) and (p_LR < 0.05) and t2 > 0
+    separable = (p_LR < 0.05) and t2 > 0
     out['separable'] = separable
     if not separable:
-        out.update(branch='decline to partition', decision='decline to partition; report the detection gradient in panel size', M=np.nan)
+        out.update(branch='decline to partition', conclusion='decline to partition', decision='decline to partition; report the detection gradient in panel size', M=np.nan)
         out['summary'] = (f'tau^2 = {t2:.4g}; Q p = {p_Q:.3g}; LR p = {p_LR:.3g}; median R = {out["median_R"]:.3f} -> {out["decision"]}')
         return out
     M, mis, lam = expected_misclassification(n, mu, t2, sigma_w, partition, wt, B, seed)
@@ -129,22 +154,28 @@ def stage0_reliability(df, unit, attr, partition='outer', sigma_w=None, eps=0.10
     S_a = [c[aud] for c in S_]
     unadj = _logit(d_, [G[aud]]); adj = _logit(d_, [G[aud]] + S_a); ctr = _logit(d_, [Gc[aud]]); shr_adj = _logit(d_, [Gs[aud]] + S_a)
     slope = _logit(d_, [(l_ - l_.mean()) / l_.std()])
-    # minimum detectable effect of the size-adjusted audit: a planted log odds ratio beta on the true group appears on the measured
-    # group attenuated by lam (Pr(G*=1|G=1) - Pr(G*=1|G=0)), so MDE_OR = exp(-2.80 SE / lam) (80% power, 5% two-sided)
-    se = adj['se']; mde = float(np.exp(-(1.96 + 0.8416) * se / max(lam, 1e-9)))
+    # the audit estimate: unadjusted if the attribute passes the check, else stratified on exact panel size
+    strat = _stratified(d_, G[aud], size_strata(n[aud], m))
+    passes = M <= eps and r_hat <= alpha_s
+    est = unadj if passes else strat
+    # minimum detectable effect: a planted log odds ratio beta on the true group appears on the measured group attenuated by lam
+    # (Pr(G*=1|G=1) - Pr(G*=1|G=0)), so MDE_OR = exp(-2.80 SE / lam) (80% power, 5% two-sided)
+    se = est['se']; mde = float(np.exp(-(1.96 + 0.8416) * se / max(lam, 1e-9)))
     power_delta = float(norm.cdf(abs(np.log(delta)) * lam / se - 1.96) + norm.cdf(-abs(np.log(delta)) * lam / se - 1.96))
-    out.update(unadjusted=unadj, adjusted=adj, center=ctr, shrunken_adjusted=shr_adj, size_slope=slope, MDE=mde, power_at_delta=power_delta)
-    if M <= eps and r_hat <= alpha_s:
-        branch = 'partition'; decision = 'attribute permitted: partition on the observed attribute'
-    else:
-        branch = 'adjust'
-        decision = ('decline to attribute: the audit cannot detect a true odds ratio of %.2f with 80%% power; report the detection gradient in n_i' % delta
-                    if mde < delta else 'attribute permitted: size-adjusted estimate reported with its companions')
+    # conclusion
+    b_ = np.log(est['OR']); equiv = bool(np.isfinite(b_) and np.isfinite(se) and (b_ - 1.645 * se > np.log(delta)) and (b_ + 1.645 * se < -np.log(delta)))
+    if np.isfinite(est['p']) and est['p'] < 0.05 and ctr['p'] >= 0.05: conclusion = 'attribution supported'
+    elif equiv: conclusion = 'no effect of size %.2f' % delta
+    else: conclusion = 'inconclusive'
+    out.update(unadjusted=unadj, stratified=strat, adjusted_smooth=adj, center=ctr, shrunken_adjusted=shr_adj, size_slope=slope, estimate=est, MDE=mde, power_at_delta=power_delta,
+               conclusion=conclusion, equivalence=equiv)
+    branch = 'partition' if passes else 'adjust'
+    decision = f'{conclusion} (MDE {mde:.2f}, 95% CI {est["lo"]:.2f} to {est["hi"]:.2f})'
     out.update(branch=branch, decision=decision)
-    out['summary'] = (f'tau^2 = {t2:.4g}; Q p = {p_Q:.3g}; median R = {out["median_R"]:.3f}; M = {M*100:.1f}% (eps {eps*100:.0f}%); eta_G = {eta_G:.3f}; '
+    out['summary'] = (f'tau^2 = {t2:.4g}; LR p = {p_LR:.3g}; Q p = {p_Q:.3g}; median R = {out["median_R"]:.3f}; M = {M*100:.1f}% (eps {eps*100:.0f}%); eta_G = {eta_G:.3f}; '
                       f'eta_D = {eta_D:.3f}; r_hat = {r_hat*100:.1f}% (alpha_s {alpha_s*100:.1f}%); branch = {branch}; '
-                      f'audit OR (size-adjusted) = {adj["OR"]:.3f} [{adj["lo"]:.3f}, {adj["hi"]:.3f}]; unadjusted {unadj["OR"]:.3f}; center {ctr["OR"]:.3f}; '
-                      f'Prop. 1 {pred_or:.3f}; shrunken(adj.) {shr_adj["OR"]:.3f}; power at OR {delta:.2f} = {power_delta*100:.1f}%, MDE = {mde:.3g} -> {decision}')
+                      f'audit OR ({"unadjusted" if passes else "stratified on n"}) = {est["OR"]:.3f} [{est["lo"]:.3f}, {est["hi"]:.3f}]; unadjusted {unadj["OR"]:.3f}; center {ctr["OR"]:.3f}; '
+                      f'Prop. 1 {pred_or:.3f}; power at OR {delta:.2f} = {power_delta*100:.1f}%, MDE = {mde:.3g} -> {decision}')
     return out
 
 if __name__ == '__main__':

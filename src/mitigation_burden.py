@@ -1,4 +1,4 @@
-"""Supplement Table S22 extension: group-wise recall, false-positive rate, flag rate and precision before and after
+"""Supplement Table S28 extension: group-wise recall, false-positive rate, flag rate and precision before and after
 equalized-odds mitigation (class-weighted logistic regression; 30 prediction draws of the randomized classifier).
 Usage: python src/mitigation_burden.py [LR|RF]  -> output/mitigation_burden_output.txt (LR, default) or mitigation_burden_RF_output.txt
 (base model of the mitigation and of the unmitigated comparison; the primary analysis uses LR)"""

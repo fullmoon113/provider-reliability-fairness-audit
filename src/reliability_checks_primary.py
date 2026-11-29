@@ -65,6 +65,14 @@ logn = np.log1p(n_i)[lab]
 u0, a0 = audit(det, ext_ref[lab], logn)
 nb = bidx.max() + 1
 M = sp.csr_matrix((np.ones(len(pr)), (pi_, bidx)), shape=(len(pf), nb))
+from scipy.optimize import minimize_scalar
+SWV = 12.7275
+def reml_fast(a_, n_, sw=SWV):
+    v = sw**2 / n_
+    def nll(t):
+        w_ = 1 / (t + v); mu_ = (w_ * a_).sum() / w_.sum()
+        return 0.5 * (np.log(t + v).sum() + np.log(w_.sum()) + (w_ * (a_ - mu_) ** 2).sum())
+    return minimize_scalar(nll, bounds=(0, 6), method='bounded', options={'xatol': 1e-6}).x
 ors = []; aors = []; sig = 0; sig_adj = 0; B = 500
 for b in range(B):
     w = np.bincount(rng.integers(0, nb, nb), minlength=nb).astype(float)
@@ -77,4 +85,13 @@ ors, aors = np.array(ors), np.array(aors)
 P(f"\n(4) Beneficiary bootstrap (B={B}) of the outer-quartile partition, reference detection fixed: reference OR {u0[0]:.3f} (adjusted {a0[0]:.3f}); "
   f"bootstrap unadjusted OR median {np.median(ors):.3f}, 2.5-97.5 percentile [{np.percentile(ors, 2.5):.3f}, {np.percentile(ors, 97.5):.3f}], significant in {sig / B * 100:.1f}%; "
   f"adjusted OR median {np.median(aors):.3f} [{np.percentile(aors, 2.5):.3f}, {np.percentile(aors, 97.5):.3f}], significant in {sig_adj / B * 100:.1f}%")
+t0 = reml_fast(A, n_i); t0r = reml_fast(A, n_i, 12.73)
+P(f"\n(5) Stage 0 robustness: REML tau^2 {t0:.3f} (sigma_w 12.7275) and {t0r:.3f} (sigma_w rounded to 12.73); providers with R >= 0.7: "
+  f"{int(((t0 / (t0 + 12.7275**2 / n_i)) >= .7).sum())} and {int(((t0r / (t0r + 12.73**2 / n_i)) >= .7).sum())}; providers whose side of 0.7 changes: "
+  f"{int((((t0 / (t0 + 12.7275**2 / n_i)) >= .7) != ((t0r / (t0r + 12.73**2 / n_i)) >= .7)).sum())}")
+for swv in (np.sqrt(max(ci[1][0], 0)), np.sqrt(f.params[1]), np.sqrt(ci[1][1])):
+    tv = reml_fast(A, n_i, swv); Rv = tv / (tv + swv**2 / n_i)
+    P(f"    sigma_w {swv:.2f}: REML tau^2 {tv:.3f}, median R {np.median(Rv):.3f}, providers with R >= 0.7: {int((Rv >= .7).sum())}")
+n10 = n_i > 10
+P(f"    excluding providers with n <= 10: REML tau^2 {reml_fast(A[n10], n_i[n10]):.3f} ({n10.sum()} providers)")
 open(OUT / 'reliability_checks_primary_output.txt', 'w').write('\n'.join(L) + '\n')

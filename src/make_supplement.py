@@ -1,4 +1,4 @@
-"""Builds supplement.tex (Tables S1-S25) from saved outputs and recorded run numbers.
+"""Builds supplement.tex (Tables S1-S31) from saved outputs and recorded run numbers.
 Table ids inside this script are internal; FIRST_CITED at the end renumbers them into the order of first citation in the main text.
 Usage: python make_supplement.py OUTDIR   (then run pdflatex twice in OUTDIR)"""
 import sys, re
@@ -71,6 +71,20 @@ tab(4, 'Fairness metrics and investigation burden before and after equalized-odd
   ['Flag rate, middle age-mix', *f3('flag_mid')], ['Flag rate, extreme age-mix', *f3('flag_ext')], ['Flag rate, all providers', *f3('flag_all')],
   ['Precision, middle age-mix', *f3('ppv_mid')], ['Precision, extreme age-mix', *f3('ppv_ext')]],
  spec='lrr', after=f'Bootstrap (3,000 resamples of the 5,410 providers): recall gap (middle minus extreme) 0.100, 95\\% CI [0.028, 0.181]. After mitigation the equalized-odds difference is 0.031 (SD {mb["eod"][2]:.3f} over draws; reduced in 30 of 30 draws). Mitigation closes the gap by lowering recall in both groups, more in the middle group ({mb["recall_mid"][0]:.3f} to {mb["recall_mid"][1]:.3f}) than in the extreme group ({mb["recall_ext"][0]:.3f} to {mb["recall_ext"][1]:.3f}), and it raises the false-positive rate and the flag rate in both groups, so more providers without a fraud label are investigated (script mitigation\\_burden.py).')
+def sub(title, header, rows, spec=None, size='\\small'):
+    w(f'\\Needspace{{{min(len(rows)+5,48)}\\baselineskip}}'); w(f'\\textbf{{{title}}}'); w('\\begin{center}' + size); w(f'\\begin{{tabular}}{{{spec or "l"+"r"*(len(header)-1)}}}\\toprule'); w(' & '.join(header)+r' \\ \midrule')
+    for r in rows: w(' & '.join(map(str,r))+r' \\')
+    w('\\bottomrule\\end{tabular}\\end{center}')
+_ms = {}
+for _l in (OUT / 'mitigation_size_groups_output.txt').read_text().splitlines()[1:]:
+    _p = _l.split()
+    if len(_p) >= 3 and _p[0] not in ('metric',): _ms[_p[0]] = (float(_p[1]), float(_p[2]), float(_p[3]) if len(_p) > 3 else 0.0)
+sub('Panel D. The same constraint imposed across panel-size quartiles instead of age-mix groups (\\texttt{mitigation\\_size\\_groups.py}; means over 30 draws)',['Metric','Before','After'],
+ [['Equalized-odds difference, age-mix groups', f'{_ms["eod_age"][0]:.3f}', f'{_ms["eod_age"][1]:.3f}'], ['Equalized-odds difference, panel-size quartiles', f'{_ms["eod_size"][0]:.3f}', f'{_ms["eod_size"][1]:.3f}'],
+  ['Recall, middle age-mix', f'{_ms["recall_mid"][0]:.3f}', f'{_ms["recall_mid"][1]:.3f}'], ['Recall, extreme age-mix', f'{_ms["recall_ext"][0]:.3f}', f'{_ms["recall_ext"][1]:.3f}'],
+  ['False-positive rate, middle age-mix', f'{_ms["fpr_mid"][0]:.3f}', f'{_ms["fpr_mid"][1]:.3f}'], ['False-positive rate, extreme age-mix', f'{_ms["fpr_ext"][0]:.3f}', f'{_ms["fpr_ext"][1]:.3f}'],
+  ['F1', f'{_ms["f1"][0]:.3f}', f'{_ms["f1"][1]:.3f}'], ['Flag rate, all providers', f'{_ms["flag_all"][0]:.3f}', f'{_ms["flag_all"][1]:.3f}']], spec='lrr')
+w('Constraining panel-size quartiles lowers the age gap as well, at a larger cost in recall and F1, because fraud prevalence rises steeply across the quartiles.\n')
 # S5
 tab(5, 'Robustness to outcome specification',
  'The binary detection indicator is replaced by continuous alternatives (ordinary least squares on the extreme age-mix indicator, fraud-positive providers).',
@@ -101,10 +115,10 @@ sub('Panel C. Reliability regimes calibrated to CMS data',['Regime','$\\tau$','M
 w('The median panel size is 25 beneficiaries in the full simulated population and 43 and 104 in the restricted populations above. Under the specialty-median regime the unadjusted rate approaches the nominal level once small panels are excluded.\n')
 pe = pd.read_csv(OUT / 'planted_effect_power.csv')
 def fm(x): return '--' if pd.isna(x) else f'{x:.1f}'
-cols = [('naive_rej','Unadj.'),('adjusted_rej','Size-adj.'),('shrunken_rej','Shrunken'),('RC_rej','Reg.\\ calib.'),('RCnosize_rej','Calib., no size'),('postdraw_rej','Post.\\ draw'),('procedure_rej','Procedure'),('oracle_rej','Oracle')]
+cols = [('naive_rej','Unadj.'),('adjusted_rej','Size-adj.'),('stratified_rej','Strat.'),('shrunken_rej','Shrunken'),('RC_rej','Reg.\\ calib.'),('RCnosize_rej','Calib., no size'),('postdraw_rej','Post.\\ draw'),('procedure_rej','Procedure'),('oracle_rej','Oracle')]
 nrep = int(pe.reps.iloc[0])
 w(f'\\Needspace{{10\\baselineskip}}\\textbf{{Panel D. Planted effect: rejection rate (\\%) of the age-mix partition at the 5\\% level, {nrep:,} replications per cell (type I error at OR = 1)}}\n')
-w('Audits: primary (5,410 providers, about 506 fraud-labeled), large (40,000 providers, about 3,700 labeled) and high-reliability (20,000 providers drawn from panels of at least 101 beneficiaries, $\\tau=4.85$). $\\rho$ is the correlation between true provider mean age and standardized log panel size (0.24 is the coupling observed in CMS). Monte Carlo standard error of a rejection rate near 5\\% is 0.5 percentage points. Columns: Unadj., outer-quartile partition of the observed age with no control; Size-adj., the same with log panel size added (the audit estimate of Algorithm 1); Shrunken, outer quartiles of the empirical Bayes estimate with log panel size as covariate; Reg.\\ calib., the posterior probability of the true outer group, with log panel size added; Calib., no size, the same probability without the size term; Post.\\ draw, outer quartiles of one posterior draw of the true age; Procedure, Algorithm 1 as a whole (shown only where it attributes); Oracle, the true age. ``--\'\' marks cells where Algorithm 1 declined in every replicate.\n')
+w('Audits: primary (5,410 providers, about 506 fraud-labeled), large (40,000 providers, about 3,700 labeled) and high-reliability (20,000 providers drawn from panels of at least 101 beneficiaries, $\\tau=4.85$). $\\rho$ is the correlation between true provider mean age and standardized log panel size (0.24 is the coupling observed in CMS). Monte Carlo standard error of a rejection rate near 5\\% is 0.5 percentage points. Columns: Unadj., outer-quartile partition of the observed age with no control; Size-adj., the same with log panel size added; Strat., the same stratified on exact panel size (20 quantile strata for the primary audit), the audit estimate of Algorithm 1; Shrunken, outer quartiles of the empirical Bayes estimate with log panel size as covariate; Reg.\\ calib., the posterior probability of the true outer group, with log panel size added; Calib., no size, the same probability without the size term; Post.\\ draw, outer quartiles of one posterior draw of the true age; Procedure, Algorithm 1 as a whole (shown only where it attributes); Oracle, the true age. ``--\'\' marks cells where Algorithm 1 declined in every replicate.\n')
 for kind, ttl in (('primary','Primary audit'),('large','Large audit'),('highrel','High-reliability audit')):
     q = pe[pe.audit == kind]
     if kind == 'primary': q = q[q.tau > 0].copy()
@@ -112,9 +126,17 @@ for kind, ttl in (('primary','Primary audit'),('large','Large audit'),('highrel'
     for _, r in q.sort_values(['rho','tau','OR_true'], ascending=[True,True,False]).iterrows():
         rows.append([f'{r.rho:.2f}', f'{r.tau:.2f}', f'{r.OR_true:.1f}'] + [fm(r[c]) for c, _ in cols])
     sub(ttl, ['$\\rho$','$\\tau$','OR']+[h for _, h in cols], rows, spec='rrr' + 'r'*len(cols), size='\\footnotesize')
-br = pe[(pe.attrib_rate > 0)]
-w('Algorithm 1 branch shares (\\%): ' + '; '.join(f'{r.audit} audit, $\\tau={r.tau:.2f}$, OR {r.OR_true:.1f}, $\\rho={r.rho:.2f}$: attributes {r.attrib_rate:.1f}' for _, r in br.iterrows()) + '. In all other cells Algorithm 1 declined to attribute in 100\\% of replicates, except the $\\tau=0$ cell, where it declined to partition in 94.4\\%.\n')
-w('At $\\tau=0.9$ no estimator on the observed attribute has power in the primary audit: the size-adjusted rejection rate is 4.9\\% to 6.4\\% at true odds ratios 0.8 to 0.5, against 8.3\\% to 71.6\\% for the oracle. The regression calibration with a size term has the highest power among the estimators on the observed attribute wherever any has power, and its null rejection stays between 3.6\\% and 5.5\\%. Without the size term the calibration is conservative in the primary audit (0.2\\% to 2.9\\% null rejection) and approaches the nominal level in the large audit (up to 5.7\\% at $\\tau=4.85$, $\\rho=0.24$), as Proposition 2(b) predicts. The posterior-draw partition is the one estimator whose null rejection exceeds the nominal level beyond Monte Carlo error (7.4\\% in the large audit at $\\tau=4.85$, $\\rho=0.24$), and it has less power than the size-adjusted estimate throughout. The shrunken estimate has lower power than the size-adjusted estimate in 21 of the 24 planted-effect cells of the primary audit, which is why the audit estimate of Algorithm 1 is the size-adjusted one.\n')
+def _cs(kind):
+    q = pe[pe.audit == kind].sort_values(['rho','tau','OR_true'], ascending=[True,True,False]); rows = []
+    for _, r in q.iterrows(): rows.append([f'{r.rho:.2f}', f'{r.tau:.2f}', f'{r.OR_true:.1f}'] + [fm(r[c]) for c in ('P_decline','P_supported','P_noeffect','P_inconclusive')])
+    return rows
+sub('Panel D2. Conclusions of Algorithm 1 (\\% of replicates): declined to partition, attribution supported, effect of size 0.70 excluded, inconclusive', ['$\\rho$','$\\tau$','OR','Declined','Supported','Excluded','Inconcl.'], _cs('primary') + _cs('large') + _cs('highrel'), spec='rrrrrrr', size='\\footnotesize')
+_nl = pe[(pe.OR_true == 1) & (pe.tau > 0)]; _pr = pe[(pe.audit == 'primary') & (pe.tau > 0) & (pe.rho == 0) & (pe.OR_true == 0.7)]; _lg = pe[(pe.audit == 'large') & (pe.OR_true == 0.7)]
+w(f'The branch is "adjust" in every replicate of the primary and large audits and "partition" in every replicate of the high-reliability audit; at $\\tau=0$ the rule declines to partition in {pe[pe.tau == 0].P_decline.iloc[0]:.1f}\\% of replicates, and the stratified estimate alone would reject in {pe[pe.tau == 0].stratified_rej.iloc[0]:.1f}\\%, because 20 quantile strata do not absorb a group membership that is itself a function of panel size when there is no true variance. Under the null, attribution is supported in at most {_nl.P_supported.max():.1f}\\% of replicates in any cell, and the stratified rejection rate lies between {_nl[_nl.audit != "highrel"].stratified_rej.min():.1f}\\% and {_nl[_nl.audit != "highrel"].stratified_rej.max():.1f}\\% in the primary and large audits (Monte Carlo standard error 0.5 points at 5\\%). "Excluded" is the conclusion that an effect of size 0.70 is excluded for the measured partition: at a true odds ratio of 0.70 it is reached in {_lg.P_noeffect.min():.0f}\\% to {_lg.P_noeffect.max():.0f}\\% of large-audit replicates and never in the primary audit, because the measured partition of an unreliable attribute carries an attenuated effect. At $\\tau=0.9$ no estimator on the observed attribute has power in the primary audit: the stratified rejection rate at a true odds ratio of 0.7 is {_pr.stratified_rej.min():.1f}\\% to {_pr.stratified_rej.max():.1f}\\% across the four values of $\\tau$, against {_pr.oracle_rej.min():.1f}\\% to {_pr.oracle_rej.max():.1f}\\% for the oracle. The posterior-draw partition and the regression calibration with a size term are conservative or have low power throughout, and the shrunken estimate has lower power than the size-adjusted estimate in most primary-audit cells, which is why the audit estimate of Algorithm 1 is the stratified one. Panel D rounds every rate once, at one decimal, from the file written by \\texttt{{planted\\_effect\\_power.py}}.\n')
+_sw2 = pd.read_csv(OUT / 'stepwise_size_adjustment.csv')
+sub('Panel E. Size adjustment when detection depends on panel size through a step function (\\texttt{stepwise\\_size\\_adjustment.py}; rejection rate, \\%, 2,000 replicates per cell, $\\tau=0.90$)', ['Audited units','Detector $h(n)$','OR','Unadj.','Log-linear','Spline','Stratified'],
+ [[f'{int(r.m):,}', r.h, f'{r.OR_true:.1f}', fm(r.naive), fm(r.linear), fm(r.spline), fm(r.stratified)] for _, r in _sw2.iterrows()], spec='rlrrrrr', size='\\footnotesize')
+w('The detector is a boosted classifier fitted on log panel size to the detections of the labeled providers of the primary dataset (boosted) or a step at the median panel size (threshold). Stratified is the Mantel--Haenszel estimate on exact panel size (20 quantile strata for 506 units, exact panel size from 2,000 units upward). Under the null the spline adjustment rejects in up to ' + f'{_sw2[(_sw2.OR_true == 1) & (_sw2.m >= 20000)].spline.max():.1f}' + '\\% and the log-linear adjustment in up to ' + f'{_sw2[(_sw2.OR_true == 1)].linear.max():.1f}' + '\\% of the large audits, whereas the stratified estimate stays between ' + f'{_sw2[_sw2.OR_true == 1].stratified.min():.1f}' + '\\% and ' + f'{_sw2[_sw2.OR_true == 1].stratified.max():.1f}' + '\\%.\n')
 # S8
 tab(8, 'Sensitivity to the functional form of panel size',
  'Adjusted odds ratio for extreme age-mix, class weighting.',
@@ -122,16 +144,39 @@ tab(8, 'Sensitivity to the functional form of panel size',
  [['None (unadjusted)','0.477 [0.282, 0.805]','0.0055'],['$\\log(1+n)$ (primary)','1.018 [0.566, 1.832]','0.952'],['$n$ (raw)','0.919 [0.528, 1.602]','0.767'],['$\\sqrt n$','1.003 [0.568, 1.772]','0.991'],['Quadratic in $\\log(1+n)$','1.030 [0.576, 1.839]','0.921'],['Natural cubic spline, 4 df','1.022 [0.572, 1.827]','0.942'],['Decile indicators (9)','0.984 [0.543, 1.783]','0.957'],['$1/n$','0.614 [0.353, 1.068]','0.084']],
  spec='lrr', after='Stratified comparison without regression: the stratum-weighted detection gap is 0.002 across panel-size quartiles and 0.020 across deciles, against 0.100 unstratified. The Mantel--Haenszel common odds ratio is 0.949 across quartiles and 0.984 across deciles, against 0.477 unstratified. Only the $1/n$ form leaves a residual association, and it remains non-significant.')
 # S9
-w('\\Needspace{14\\baselineskip}'); w('\\subsection*{Table S9. Replication of the aggregation mechanism in CMS data}')
-w('Medicare Physician and Other Practitioners public use file. Two independent year pairs: 2018--2019 and 2021--2022 (1,105,159 providers present in both 2021 and 2022). Providers serving fewer than eleven beneficiaries are suppressed by CMS.\n')
+w('\\Needspace{14\\baselineskip}'); w('\\subsection*{Table S9. Replication of the aggregation mechanism in CMS data and decomposition of the flag-rate gaps}')
+w('Medicare Physician and Other Practitioners public use file. Two independent year pairs: 2018--2019 (1,045,831 providers present in both years) and 2021--2022 (1,105,159 providers present in both years). Providers serving fewer than eleven beneficiaries are suppressed by CMS.\n')
 sub('Panel A. Stability of provider mean beneficiary age by panel size',['Panel size band','SD of year change 2018--19','SD 2021--22','Correlation 2018--19','Correlation 2021--22'],
  [['11--20','4.29','4.16','0.892','0.882'],['21--50','3.14','3.03','0.905','0.898'],['51--100','2.33','2.19','0.915','0.904'],['101--200','1.76','1.64','0.925','0.906'],['201--500','1.26','1.19','0.942','0.920'],['$>500$','0.80','0.83','0.961','0.938']])
 sub('Panel B. Within specialty: year-to-year correlation in the lowest and highest panel-size quartile',['Specialty','2018--19 low','2018--19 high','2021--22 low','2021--22 high'],
  [['CRNA','0.606','0.815','0.537','0.769'],['Anesthesiology','0.679','0.911','0.649','0.878'],['Emergency medicine','0.759','0.919','0.728','0.887'],['Physician assistant','0.788','0.933','0.778','0.904'],['Family practice','0.836','0.947','0.812','0.926'],['Physical therapist','0.808','0.884','0.817','0.861'],['Internal medicine','0.846','0.950','0.837','0.940'],['Nurse practitioner','0.852','0.949','0.856','0.934']])
 w('The ordering holds in all eight groups and in both year pairs (sixteen of sixteen comparisons).\n')
 sub('Panel C. Implied within-provider SD, sampling share and simulation $\\tau$',['Group','Implied $\\sigma_w$ 18--19 / 21--22','Sampling share \\% 18--19 / 21--22','$\\tau$ used'],
- [['All providers','12.92 / 12.51','6.3 / 7.6','--'],['CRNA','13.23 / 12.29','29.2 / 36.8','1.65'],['Anesthesiology','13.78 / 12.69','20.0 / 24.4','2.11'],['Emergency medicine','17.00 / 16.16','12.2 / 15.5','3.07'],['Physician assistant','15.15 / 14.58','11.6 / 14.3','4.13'],['Family practice','13.80 / 13.28','9.7 / 12.5','3.67'],['Physical therapist','10.01 / 9.52','15.3 / 15.4','3.26'],['Internal medicine','13.96 / 13.06','8.3 / 9.7','3.73'],['Nurse practitioner','16.65 / 15.49','7.9 / 8.5','6.22'],['Pooled (simulation)','--','--','4.85'],['Specialty median (simulation)','--','--','3.47'],['Primary dataset','12.73','98.8','0.90']])
-w('The sampling share is 5.3\\% by the variance-ratio route of Section III-A and 6.3\\% to 7.6\\% by the paired-year route; the unweighted variance ratio is 11.8 in the 2022 file (1,230,293 providers with more than ten beneficiaries, $\\sigma_w=12.52$ years; \\texttt{cms\\_stage0\\_sweep.py}), and 8.5\\% is its reciprocal.\n')
+ [['All providers','12.92 / 12.51','6.3 / 7.6','--'],['CRNA','13.23 / 12.29','29.2 / 36.8','1.65'],['Anesthesiology','13.78 / 12.69','20.0 / 24.4','2.11'],['Emergency medicine','17.00 / 16.16','12.2 / 15.5','3.07'],['Physician assistant','15.15 / 14.58','11.6 / 14.3','4.13'],['Family practice','13.80 / 13.28','9.7 / 12.5','3.67'],['Physical therapist','10.01 / 9.52','15.3 / 15.4','3.26'],['Internal medicine','13.96 / 13.06','8.3 / 9.7','3.73'],['Nurse practitioner','16.65 / 15.49','7.9 / 8.5','6.22'],['Pooled (simulation)','--','--','4.85'],['Specialty median (simulation)','--','--','3.47'],['Primary dataset','12.73','96.2','0.90']])
+w('The sampling share is 8.5\\% by the variance-ratio route of Section III-A (the reciprocal of the unweighted variance ratio of 11.8 in the 2022 file, 1,230,293 providers with more than ten beneficiaries, $\\sigma_w=12.52$ years; \\texttt{cms\\_stage0\\_sweep.py}) and 6.3\\% to 7.6\\% by the paired-year route.\n')
+_dc = pd.read_csv(OUT / 'cms_artifact_decomposition.csv'); _dc = _dc[_dc.fails_stage0]
+def _dr(lab, g):
+    r = [lab]
+    for det in ('T1', 'T2'):
+        x = g[g.detector == det]
+        r += [f'{x.obs_unadj.median():.2f}', f'{x.draw_median.median():.2f}', f'{x.artifact.median():.2f}', f'{x.pred_P1.median():.2f}', f'{x.pred_P2.median():.2f}']
+    return r
+sub('Panel D. Decomposition of the flag-rate gaps of the Medicare audit into a measurement component and a composition component (\\texttt{cms\\_artifact\\_decomposition.py}; median log odds ratio over the audits that fail Stage 0)',
+ ['Attribute', 'T1 obs.', 'T1 draw', 'T1 artifact', 'T1 P1', 'T1 P2', 'T2 obs.', 'T2 draw', 'T2 artifact', 'T2 P1', 'T2 P2'],
+ [_dr(a_.replace('65-74', '65--74').replace('75-84', '75--84'), _dc[_dc.attribute == a_]) for a_ in ['female','age 65-74','age 75-84','mean age','non-White','dual-eligible']] + [_dr('All failing audits', _dc)], spec='lrrrrrrrrrr', size='\\footnotesize')
+w('Obs.: observed unadjusted log odds ratio of the outer-versus-middle partition on the measured attribute. Draw: median over 1,000 posterior draws of the attribute, under a mean that trends with panel size, of the log odds ratio of the partition on the draw, which carries no size artifact (Proposition 2a). Artifact: Obs. minus Draw. P1 and P2: predictions of Proposition 1 with a constant mean and with the mean trend. Each entry is a median over audits (the artifact is the median of the per-audit difference), so the columns need not add up. By attribute the artifact component departs from the prediction for the share of non-White beneficiaries, whose White counts are blank for most small providers, and for the share dual-eligible. ' + f'Across the audits that fail Stage 0 the artifact component correlates with P2 at {_dc[_dc.detector == "T1"].artifact.corr(_dc[_dc.detector == "T1"].pred_P2):.2f} for T1 and {_dc[_dc.detector == "T2"].artifact.corr(_dc[_dc.detector == "T2"].pred_P2):.2f} for T2. ' + 'Replacing the quadratic logistic detection curve by the mean flag rate within 40 equal-count bins of log panel size, a post hoc change, moves the median P2 prediction to ' + f'{_dc[_dc.detector == "T1"].pred_P2_emph.median():.2f} for T1 and {_dc[_dc.detector == "T2"].pred_P2_emph.median():.2f} for T2.\n')
+_o3 = pd.read_csv(OUT / 'flag_rate_observed_2023.csv'); _p3 = pd.read_csv(OUT / 'flag_rate_predictions_2023.csv')
+def _c3(det):
+    a = _o3[_o3.detector == det]; f = a[a.fails_stage0]
+    return [f'{len(a)} / {len(f)}', f'{(np.sign(a.obs_unadj) == np.sign(a.pred_P1)).mean() * 100:.1f} / {(np.sign(a.obs_unadj) == np.sign(a.pred_P2)).mean() * 100:.1f}',
+            f'{f.obs_unadj.median():.2f} / {f.pred_P1.median():.2f} / {f.obs_unadj.median() / f.pred_P1.median():.1f}', f'{np.corrcoef(a.pred_P1, a.obs_unadj)[0, 1]:.2f} / {np.polyfit(a.pred_P1, a.obs_unadj, 1)[0]:.2f}',
+            f'{int(f.criterion_holds.sum())}', f'{int((f.p_unadj < .05).sum())} / {int((f.p_adj < .05).sum())} / {int((f.p_exact < .05).sum())}']
+_t1, _t2 = _c3('T1'), _c3('T2')
+sub('Panel E. Out-of-time check on the 2023 file (\\texttt{flag\\_rate\\_predict.py} and \\texttt{flag\\_rate\\_observe.py} with \\texttt{CMS\\_YEAR=2023}; predictions deposited in GitHub commit 620173e before the observation was run)', ['Measure', 'T1', 'T2'],
+ [['Audits / audits failing Stage 0', _t1[0], _t2[0]], ['Sign agreement with P1 / P2 (\\%)', _t1[1], _t2[1]], ['Median observed / predicted (P1) log OR over failing audits, ratio', _t1[2], _t2[2]],
+  ['Correlation / slope of observed on P1 (all audits)', _t1[3], _t2[3]], ['Failing audits that meet the prediction criterion', _t1[4], _t2[4]],
+  ['Failing audits significant: unadjusted / spline / exact $n$', _t1[5], _t2[5]]], spec='lrr', size='\\footnotesize')
+w('Data year 2023 (1,134,912 providers with more than ten beneficiaries that are also in the 2022 file); 262 providers excluded on or after 2024-01-01 are the positive labels, and the audited units are the other providers. The criteria were deposited with the predictions (\\texttt{output/flag\\_rate\\_prereg\\_2023.md}): sign agreement of at least 75\\% (not reached), an observed-to-predicted ratio above 1.5 (reached), the number of failing audits that meet the 2022 prediction criterion (reported without a threshold), and at most 5 of 40 significant T1 audits after stratification on exact panel size (reached). Exact $n$: Mantel--Haenszel on exact panel size.\n')
 # S10
 tab(10, 'Maximum likelihood and Firth penalized likelihood',
  'Firth\'s penalized likelihood removes the first-order small-sample bias of maximum likelihood and remains finite under separation. Fraud-positive subgroups number 129, 56 and 103 providers. $p$-values in parentheses; for Firth they are penalized likelihood-ratio tests.',
@@ -194,6 +239,10 @@ tab(12, 'External check against the OIG exclusion list (LEIE)',
   ['Age included as an input: extreme age-mix, unadjusted', _or(_bif, 'outer quartiles', 'unadjusted'), '--'],
   ['Age included, adjusted for log panel size', _or(_bif, 'outer quartiles', r'adj\. panel size'), '--']],
  spec='p{6.4cm}p{3.6cm}p{4.4cm}', after='Where age is not an input to the detection model, the reference run shows no significant disparity by age-mix; where it is an input, one appears. The size slope among excluded providers is small and depends on the random seed of the model fit: it is nominally significant in the reference run and between $-0.18$ and $+0.10$ across seeds 1 to 20, so no size dependence of the flag against real labels is established by this check. Restricting the exclusion list to fraud-related types gives the same pattern (no significant disparity with age withheld, a nominal one with age as an input), with wide intervals, because only 164 providers remain. The label itself depends on unit size, because large billers are investigated more often, so the check cannot separate detection bias from label bias. All values come from the software environment pinned in [65]; across the 20 seeds the conclusions do not change. Script: \\texttt{leie\\_cms\\_check.py} (\\texttt{LEIE\\_SEED}, \\texttt{LEIE\\_SEED\\_ONLY}).')
+_lc = (OUT / 'leie_composition_output.txt').read_text()
+_ln = _re2.search(r'dated 2023 or later: ([\d,]+); with an NPI: ([\d,]+) \(([\d.]+)%\)', _lc)
+_lt = {k: (int(n), float(pc)) for k, n, pc in _re2.findall(r'^\s+(1128\w+): (\d+) \(([\d.]+)%\)', _lc, _re2.M)}
+w(f'Composition of the 416 matched exclusions by statutory basis: {_lt["1128b4"][1]:.1f}\\% license revocation or suspension (1128(b)(4)), {_lt["1128a1"][1]:.1f}\\% program-related conviction (1128(a)(1)), {_lt["1128a4"][1]:.1f}\\% felony conviction for controlled substances (1128(a)(4)) and {_lt["1128a3"][1]:.1f}\\% felony health-care fraud conviction (1128(a)(3)); the remaining bases account for the rest (\\texttt{{src/leie\\_composition.py}}). Of {_ln.group(1)} LEIE records dated 2023 or later, {_ln.group(2)} ({_ln.group(3)}\\%) carry an NPI, so the label covers a selected part of all exclusions.\n')
 # S13
 import re as _re
 w('\\Needspace{14\\baselineskip}'); w('\\subsection*{Table S13. Errors-in-variables remedies and methods for noisy sensitive attributes, in simulation}')
@@ -310,7 +359,7 @@ def nums(l): return [float(x) for x in _re.findall(r'-?\d+\.\d+|-?\d+', l)]
 tab(20, 'Between-provider variance of mean patient age: estimators and sensitivity',
  'Primary dataset, 5,410 providers; $\\sigma_w=12.73$ years from beneficiary-level data.',
  ['Estimator or check','Result'],
- [['REML, $\\hat\\tau^2$ ($\\hat\\tau$)', '0.812 (0.901); profile 95\\% interval [0.689, 0.948]; boundary-adjusted [0.708, 0.925]'],
+ [['REML, $\\hat\\tau^2$ ($\\hat\\tau$)', '0.812 (0.901); profile 95\\% interval [0.689, 0.948]; boundary-adjusted 90\\% two-sided interval [0.708, 0.925]'],
   ['ML, $\\hat\\tau^2$', '0.811; profile 95\\% interval [0.689, 0.947]'],
   ['DerSimonian--Laird, $\\hat\\tau^2$', '0.802'],
   ['Likelihood-ratio test of $\\tau^2=0$ (REML), boundary mixture', '465.8, $p<0.001$'],
@@ -385,6 +434,11 @@ sub('Panels B and C. Variance components by regression, and beneficiary bootstra
  [['B: $\\sigma_w^2$ (slope of squared deviation on $1/n_i$)', rg[1], f'{rg[2]}--{rg[3]}'], ['B: $\\tau^2$ (intercept)', rg[4], f'{rg[5]}--{rg[6]}'],
   ['C: unadjusted OR, bootstrap median', bs[1], f'{bs[2]}--{bs[3]} (significant in {bs[4]}\\%)'], ['C: adjusted OR, bootstrap median', bs[5], f'{bs[6]}--{bs[7]} (significant in {bs[8]}\\%)']], spec='lcc')
 w('Panel B regresses the squared deviation of the measured age from its mean on $1/n_i$ (HC3 intervals). Panel C resamples beneficiaries with replacement (500 samples, so that provider means share their sampling errors), recomputes provider mean ages and the outer-quartile partition, and holds the detection outcomes of the reference model fixed. The REML values of the main text ($\\sigma_w=12.73$, $\\tau^2=0.812$) lie inside the regression intervals; the bootstrap interval of the unadjusted odds ratio excludes 1 and that of the adjusted odds ratio includes it.\n')
+_sw = _re2.findall(r'sigma_w ([\d.]+): REML tau\^2 ([\d.]+), median R ([\d.]+), providers with R >= 0.7: (\d+)', rc)
+_ex = _re2.search(r'excluding providers with n <= 10: REML tau\^2 ([\d.]+) \((\d+) providers\)', rc)
+sub('Panel D. Sensitivity of Stage 0 to $\\sigma_w$ (\\texttt{reliability\\_checks\\_primary.py}, section 5)',['$\\sigma_w$ (years)','REML $\\tau^2$','Median $R_i$','Providers with $R_i\\ge0.7$'],
+ [['12.73 (main)','0.812','0.110','115']] + [[a, b, c, d] for a, b, c, d in _sw] + [[f'12.73, panels of more than 10 beneficiaries ({int(_ex.group(2)):,} providers)', _ex.group(1), '--', '--']], spec='lccc')
+w('The values 11.18 and 13.25 are the limits of the regression interval for $\\sigma_w$ in Panel B; rounding $\\sigma_w$ from 12.7275 to 12.73 moves no provider across the threshold of 0.7.\n')
 
 # S25: patient-level audit (src/patient_level_audit.py)
 _pl = (OUT / 'patient_level_audit_output.txt').read_text()
@@ -398,10 +452,27 @@ tab(25, 'Audit at the beneficiary level with each beneficiary\'s own age',
   ['Top quartile versus the rest', _plor('top quartile of beneficiary age', 'unadjusted OR'), _plor('top quartile of beneficiary age', 'adjusted for log panel size')]],
  spec='p{6.4cm}p{3.6cm}p{3.6cm}', after='With the true age of each beneficiary, no age disparity is found, in agreement with the size-adjusted estimate at the provider level (1.02): the provider-level deficit of 0.48 is therefore consistent with an artifact of aggregating age, not with different detection of older or younger patients. Script: src/patient\\_level\\_audit.py (requires the raw claims files).')
 
+# S31: sensitivity of the conclusions of Algorithm 1 to the tolerances (src/algorithm1_sensitivity.py)
+_sv = (OUT / 'algorithm1_sensitivity_output.txt').read_text().splitlines()[1:]
+_rows = []
+for _l in _sv:
+    _m = re.match(r'(\([a-e]\)) (.*?): reference (.*?); same in (\d+) of 27; M = ([\d.]+), r_hat = ([\d.]+)', _l)
+    _rows.append([_m.group(1) + ' ' + _m.group(2).replace('_', '\\_'), _m.group(3), f'{_m.group(4)} of 27', f'{float(_m.group(5)) * 100:.1f}', f'{float(_m.group(6)) * 100:.1f}'])
+tab(31, 'Sensitivity of the conclusions of Algorithm 1 to its tolerances',
+ 'Each of the five audits of the Stage 0 and Algorithm 1 table of the paper was evaluated at the 27 combinations of $\\varepsilon\\in\\{5,10,15\\}\\%$, $\\alpha_s\\in\\{5,7.5,10\\}\\%$ and $\\delta\\in\\{0.6,0.7,0.8\\}$. The reference setting is $\\varepsilon=10\\%$, $\\alpha_s=7.5\\%$, $\\delta=0.7$. Script: src/algorithm1\\_sensitivity.py.',
+ ['Audit','Conclusion at the reference setting','Same conclusion','$M$ (\\%)','$\\hat r$ (\\%)'], _rows, spec='p{6.2cm}lccc')
+
+# Tables moved from the main text (src/supp_moved.py)
+from supp_moved import MOVED
+for _n, (_title, _note, _tabular) in sorted(MOVED.items()):
+    w(f'\\Needspace{{14\\baselineskip}}'); w(f'\\subsection*{{Table S{_n}. {_title}}}')
+    if _note: w(_note + '\n')
+    w('\\begin{center}\\small\\resizebox{\\textwidth}{!}{' + _tabular + '}\\end{center}')
+
 w('\\end{document}')
 # Renumber the tables into the order of first citation in the main text. The ids used above are internal;
-# FIRST_CITED lists them in the order the main text first cites them (Table S2 is cited only here).
-FIRST_CITED = [6, 9, 21, 19, 22, 7, 14, 18, 20, 24, 10, 3, 16, 12, 1, 15, 5, 8, 23, 17, 13, 4, 25, 11, 2]
+# FIRST_CITED lists them in the order the main text first cites them .
+FIRST_CITED = [6, 21, 26, 19, 22, 31, 14, 18, 20, 24, 10, 8, 2, 30, 1, 15, 5, 23, 27, 3, 28, 17, 29, 13, 7, 9, 12, 4, 25, 16, 11]
 NEWNO = {old_: i + 1 for i, old_ in enumerate(FIRST_CITED)}
 _txt = '\n'.join(out)
 _parts = re.split(r'(?=\\Needspace\{\d+\\baselineskip\}\n\\subsection\*\{Table S\d+\.)', _txt)

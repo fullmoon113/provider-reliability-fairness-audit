@@ -1,4 +1,4 @@
-"""Table 4b (paper Section IV-D): detection (TPR), false-positive rate (FPR), flag rate and PPV by partition, with unadjusted and size-adjusted
+"""Detection and false-positive audit by partition (supplement table moved from the main text; Section IV-D): detection (TPR), false-positive rate (FPR), flag rate and PPV by partition, with unadjusted and size-adjusted
 odds ratios, the panel-size-quartile stratified difference, the two-tail rows of Table 4 and the TOST of the false-positive analysis.
 Primary specification (class-weighted logistic regression, out-of-fold predictions). Usage: python src/table4b.py"""
 import sys; sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))

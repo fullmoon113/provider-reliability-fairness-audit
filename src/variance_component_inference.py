@@ -27,9 +27,9 @@ for reml in (True, False):
     L = np.array([ll(t, reml) for t in grid]); i = L.argmax(); t_hat = grid[i]
     lr0 = 2 * (L[i] - L[0]); p_b = 0.5 * stats.chi2.sf(lr0, 1) if lr0 > 0 else 1.0
     ok = grid[2 * (L[i] - L) <= stats.chi2.ppf(0.95, 1)]
-    ok_b = grid[2 * (L[i] - L) <= stats.chi2.ppf(0.90, 1)]   # boundary-aware 95% one-sided style: mixture-quantile
+    ok_b = grid[2 * (L[i] - L) <= stats.chi2.ppf(0.90, 1)]   # boundary-aware interval: 2*DeltaLL <= chi2(1) 0.90 quantile, a 90% two-sided interval
     P(f"{'REML' if reml else 'ML  '}: tau^2 = {t_hat:.3f}  (tau = {np.sqrt(t_hat):.3f})  LR vs 0 = {lr0:.3f}  boundary LRT p = {p_b:.3f}  "
-      f"profile 95% interval [{ok.min():.3f}, {ok.max():.3f}]  (boundary-adjusted 95%: [{ok_b.min():.3f}, {ok_b.max():.3f}])")
+      f"profile 95% interval [{ok.min():.3f}, {ok.max():.3f}]  (boundary-adjusted 90% two-sided (95% one-sided): [{ok_b.min():.3f}, {ok_b.max():.3f}])")
 # Cochran's Q and DerSimonian-Laird, treating sigma_w as known
 w = 1 / v; mu_w = (w * A).sum() / w.sum(); Q = (w * (A - mu_w) ** 2).sum(); k = len(A)
 P(f"Cochran Q = {Q:.1f} on {k-1} df, p = {stats.chi2.sf(Q, k-1):.3f};  Q/(k-1) = {Q/(k-1):.4f}  (observed/expected variance ratio)")

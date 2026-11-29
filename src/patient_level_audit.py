@@ -1,4 +1,4 @@
-"""Patient-level audit of the primary dataset (supplement Table S23).
+"""Patient-level audit of the primary dataset (supplement Table S29).
 
 The provider-level audit partitions providers on the mean age of their beneficiaries. Here the unit is the
 (beneficiary, fraud-labeled provider) link, the attribute is the beneficiary's own age (no aggregation, so no

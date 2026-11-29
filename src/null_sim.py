@@ -6,7 +6,7 @@ OUT = ROOT / 'output'; OUT.mkdir(exist_ok=True)
 
 """
 Null simulation: true age effect is exactly zero by construction.
-Reproduces the paper's Table 6 / Table A7 and adds CMS-calibrated scenarios.
+Reproduces the null-simulation table of the paper (Table 5) and adds CMS-calibrated scenarios.
 """
 import numpy as np, pandas as pd, statsmodels.api as sm, warnings
 warnings.filterwarnings("ignore")

@@ -1,4 +1,4 @@
-"""Proposition 1 prediction for a proportion-valued attribute: top quartile of the non-White share (Table 4, row 3).
+"""Proposition 1 prediction for a proportion-valued attribute: top quartile of the non-White share (Table 3, row 3).
 
 A share is bounded, so the normal approximation of the age analysis is replaced by an exact mixture: the true share
 p_i ~ Beta(a, b) with the mean of the provider-level shares and the REML variance tau^2 of Stage 0 (sigma_w^2 = pbar(1-pbar)); the measured share is Binomial(n_i, p_i) / n_i.  The partition is

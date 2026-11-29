@@ -64,7 +64,7 @@ types = cms["Rndrng_Prvdr_Type_22"].fillna(cms["Rndrng_Prvdr_Type_21"])
 top = types.value_counts().index[:20]
 X = pd.get_dummies(types.where(types.isin(top), "other")).astype(float)
 X["logV"] = cms["logV"].values
-# the sensitive attribute (mean patient age) is NOT a model input, as in the main analysis; the second run adds it back
+# the sensitive attribute (mean patient age) is NOT a model input, as in the main analysis; a later block of this script adds it back as an input
 X_with_age = X.assign(age=cms["age"].values)
 y = cms["y"].values
 
