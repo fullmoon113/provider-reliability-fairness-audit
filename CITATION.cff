@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper and this repository."
+title: "Code and data for: Unreliable aggregate sensitive attributes can manufacture fairness gaps: A reliability check for provider-level audits"
+type: software
+authors:
+  - family-names: Byeon
+    given-names: Moonsung
+  - family-names: Yang
+    given-names: Jinhong
+version: "1.6"
+license: MIT
+repository-code: "https://github.com/fullmoon113/provider-reliability-fairness-audit"
+# After the Zenodo release add:  doi: 10.5281/zenodo.<version DOI>   and   date-released: <YYYY-MM-DD>
+keywords: [algorithmic fairness, provider profiling, reliability, healthcare fraud detection, measurement error]

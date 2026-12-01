@@ -76,7 +76,7 @@ for the primary dataset.
 | `src/make_fig_exposure.py` | Fig. 5 (exposure by specialty, `output/fig5.png`; reads `output/cms_exposure.csv`) |
 | `src/stage0.py` | Importable Stage 0 check and Algorithm 1: `stage0_reliability(df, unit, attr, partition)` returns REML tau^2 with the boundary likelihood-ratio test, per-unit reliability, expected misclassification M, the exact-n stratified estimate, the minimum detectable effect and the conclusion (attribution supported, no effect of size delta, or inconclusive) |
 | `src/exact_n_summary.py`, `src/stepwise_size_adjustment.py` | Negative control of the size adjustment in the flag-rate audits (T1 flags depend on provider type and panel size only) and simulation of size adjustments when detection depends on size through a step function (Table S25, Panel E) |
-| `src/supplement_runs.py`, `src/sim_panelB.py`, `src/supp_moved.py`, `src/make_supplement.py` | Supplement Tables S1 to S31: re-runs of selected tables, slope sweep for the null-simulation sensitivity table (Panel B), recorded numbers of the tables moved from the main text; `make_supplement.py OUTDIR` assembles `supplement.tex` from the saved outputs (the exposure table reads `output/cms_exposure.csv`) |
+| `src/supplement_runs.py`, `src/sim_panelB.py`, `src/supp_moved.py`, `src/make_supplement.py` | Supplement Tables S1 to S45 and Figures S1 and S2: re-runs of selected tables, slope sweep for the null-simulation sensitivity table (Panel B), recorded numbers of the tables moved from the main text; `make_supplement.py OUTDIR` assembles `supplement.tex` from the saved outputs (the exposure table reads `output/cms_exposure.csv`) |
 | `src/audit_common.py`, `src/simparams.py` | Shared helpers; `STRATEGY=class_weight` (default, primary) or `group_smote` selects the training strategy and the matching simulation coefficients |
 | `src/primary_cw.py`, `src/table4_cw.py`, `src/cw_text_numbers.py` | Primary results under class weighting: detection disparity, specificity of the attenuation, flagging among negatives, fairness and mitigation, shrinkage, partitions and Holm, thresholds, functional forms |
 | `src/variance_component_inference.py` | REML tau^2, profile interval, Cochran Q and boundary LRT (Stage 0) |
@@ -93,7 +93,7 @@ for the primary dataset.
 | `src/patient_level_audit.py` | Audit with each beneficiary's own age as the sensitive attribute, provider-clustered standard errors (Table S29; needs `data/raw/`) |
 | `src/reliability_checks_primary.py` | Random split-half reliability, regression of squared deviations on 1/n, beneficiary bootstrap of the partition (Table S10; needs `data/raw/`) |
 | `src/algorithm1_table.py`, `src/algorithm1_table_cms.py` | Output of Stage 0 and Algorithm 1 for the primary dataset and for CMS flag-rate audits |
-| `src/algorithm1_sensitivity.py` | Sensitivity of the conclusions of Algorithm 1 to epsilon, alpha_s and delta (27 combinations; needs the CMS 2022 extract) |
+| `src/algorithm1_sensitivity.py` | Sensitivity of the conclusions of Algorithm 1 to epsilon, alpha_s and delta (81 combinations over seven audits (a)-(g); needs the CMS 2022 extract and the LEIE file) |
 | `src/mitigation_size_groups.py`, `src/leie_composition.py` | Equalized-odds mitigation with panel-size quartiles as the constrained feature; composition of the LEIE exclusion labels |
 | `src/table4b.py`, `src/mitigation_burden.py` | Detection and false-positive audit by partition; recall, false-positive rate, flag rate and precision before and after mitigation (`mitigation_burden.py RF` uses a random-forest base, Table S18 Panel C) |
 | `src/prop2_check.py`, `src/prop2_observed.py` | Proposition 2: partitions on posterior draws, posterior class probabilities and posterior means, in simulation and in the primary dataset |
@@ -102,6 +102,24 @@ for the primary dataset.
 | `src/cms_artifact_decomposition.py` | Post-extraction decomposition of the Medicare flag-rate gaps into a measurement component (partition on posterior draws) and a composition component; post hoc re-prediction with an empirical detection curve (Table S26, Panel D) |
 | `src/make_cms2022_extract.py` | Extracts the columns used from the CMS 2022 "by Provider" file |
 | `src/beneficiary_level_variance.py`, `src/permutation_null.py` | Beneficiary-level tests of the true between-provider variance; random re-linking of ages to providers (need `data/raw/`) |
+| `src/stage0_betabinom.py`, `src/cms_counts.py` | Beta-binomial Stage 0 for shares and bounds on suppressed counts (completeness gate of Algorithm 1) |
+| `src/strata_sensitivity.py` | Type I error and power of the Mantel-Haenszel estimate for 10, 20, 40, 80 and exact strata of panel size (Table S34) |
+| `src/cms_gap_identity.py` | Why the Medicare flag-rate gaps exceed the Proposition 1 prediction: identity check with empirical curves, heteroscedastic and beta-binomial variants (Table S35; needs the CMS 2022 extract and the flag-rate outputs) |
+| `src/coaggregated_features.py` | Correlated sampling errors of detector features that are averaged over the same beneficiaries as the attribute (Table S32; needs `data/raw/`) |
+| `src/fold_bootstrap.py` | Bootstrap of the whole pipeline with fold reassignment for the headline odds ratios (Table S40) |
+| `src/multiplicity.py` | Holm, Benjamini-Hochberg and Bonferroni counts over the Medicare flag-rate audits (Table S41; reads `output/flag_rate_observed.csv`) |
+| `src/alternatives_comparison.py` | Minimum panel-size exclusion, funnel screening, soft membership, MC-SIMEX, SIMEX and Croon-van Veldhoven predictors in the planted-effect simulation (Table S42) |
+| `src/uncertainty_propagation.py` | Parametric bootstrap of Stage 0 (M, r_hat, delta_M, kappa) for Table 5 audits (a)-(e) (Table S43; the CMS extract is an optional argument) |
+| `src/uncertainty_propagation_oig.py` | The same bootstrap for Table 5 audits (f) and (g) (1.1 million providers; 200 draws, B_INNER 100; needs the CMS extract and the LEIE file) |
+| `tools/check_text_numbers.py` | Provenance check of numbers typed into the text (Sections IV-D/E): each claim must still be in the manuscript and match its output file |
+| `reports/T33_mini_review_protocol.md`, `output/t33_extraction.csv` | Screening of 33 audits for unit-level aggregates (Table S46): protocol, deviations, coding rules, counts |
+| `src/test_equivalence.py` | Pearson, Wald, likelihood-ratio and Firth tests under the null simulation (Table S44) |
+| `src/mitigation_ci.py` | Bootstrap intervals for the equalized-odds and demographic-parity differences before and after mitigation (Table S45) |
+| `src/make_fig_flow.py` | Flowchart of Stage 0 and Algorithm 1 (Fig. S2) |
+| `tools/make_macros.py`, `tools/collect_numbers.py` | `paper/numbers.tex`: macros for Table 5 and for the numbers quoted in Section IV-I and the data-availability paragraph, generated from `output/numbers.json` |
+| `src/real_partition_audit.py` | Algorithm 1 on audits against OIG exclusions (416 all types, 164 fraud-related) that reach the partition branch (Table 5, columns f and g; needs the CMS 2022 extract and the LEIE file) |
+| `tools/collect_numbers.py`, `tools/make_macros.py` | `output/numbers.json` with the numbers quoted from the Algorithm 1 outputs and `paper/numbers.tex` macros (partial: Table 5 quantities) |
+| `tools/check_consistency.py`, `tools/check_refs.py` | Consistency checks of manuscript, supplement and repository (labels, supplement table citations, title, abstract length, Table 5 against `numbers.json`); Crossref check of the reference list (needs network) |
 | `run_all.py` | One command for every step above that its inputs allow |
 | `src/planted_effect_power.py`, `src/eiv_remedy.py` | Type I error and power with a planted true effect; errors-in-variables and regression-calibration comparison (Table S24) |
 
@@ -115,6 +133,8 @@ like synthetic data (random beneficiary-provider linkage), which the paper discl
 CMS Medicare "by Provider" public use files.
 
 ## Known reproducibility caveats
+
+- If `stepwise_size_adjustment.py` (or any step that fits a histogram gradient-boosting model before starting a worker pool) stalls at 0% CPU, run `run_all.py` with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1`. With this setting the rerun of 1 December 2026 reproduced the repository outputs; one simulated cell of `alternatives_comparison.py` moved by 0.1 percentage point (reports/T01_baseline_diff.md).
 
 * The exponentiated-gradient (equalized-odds) mitigation depends on the installed Fairlearn version. The mitigation uses a
   randomized classifier, so values are means over 30 prediction draws with fixed seeds (`src/mitigation_burden.py`,

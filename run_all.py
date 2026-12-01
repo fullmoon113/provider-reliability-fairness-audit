@@ -49,7 +49,7 @@ CORE = [
     ('stepwise_size_adjustment.py', [], reps, None),
     ('noisy_attribute_comparison.py', [], reps, None),
     ('cms_coupling_check.py', [], {}, None),
-    ('cms_exposure.py', [], reps, None),
+    ('cms_exposure.py', [], {'SIM_REPS': '50'} if QUICK else {'SIM_REPS': '1000'}, None),   # the Monte Carlo check of the asymptotic rate is reported with 1000 replicates
     ('corollary1.py', [], {}, None),
     ('prop1_nonwhite.py', [], {}, None),
     ('robustness_extras.py', [], {}, None),
@@ -58,10 +58,17 @@ CORE = [
     ('make_fig2_cw.py', [], {}, None),
     ('make_fig_null.py', [], {}, None),
     ('make_figure_cms.py', [], {}, None),
+    ('strata_sensitivity.py', [], {'SIM_REPS': '50' if QUICK else '2000'}, None),
     ('make_fig_exposure.py', [], {}, None),
+    ('make_fig_flow.py', [], {}, None),
+    ('fold_bootstrap.py', [], {'BOOT': '5' if QUICK else '200'}, None),
+    ('mitigation_ci.py', [], {'BOOT_P': '20' if QUICK else '1000', 'BOOT_R': '1' if QUICK else '40'}, None),
+    ('alternatives_comparison.py', [], {'SIM_REPS': '50' if QUICK else '2000'}, None),
+    ('test_equivalence.py', [], {'SIM_REPS': '30' if QUICK else '1000', 'CELLS': '2' if QUICK else ''}, None),
 ]
 OPTIONAL = [
     ('reliability_checks_primary.py', [], {}, ('data/raw (Kaggle Train_*.csv)', RAW.exists())),
+    ('coaggregated_features.py', [], {'SIM_REPS': '50' if QUICK else '2000'}, ('data/raw (Kaggle Train_*.csv)', RAW.exists())),
     ('permutation_null.py', ['50' if QUICK else '5000'], {}, ('data/raw (Kaggle Train_*.csv)', RAW.exists())),
     ('patient_level_audit.py', [], {}, ('data/raw (Kaggle Train_*.csv)', RAW.exists())),
     ('flag_rate_predict.py', [CMS22 or '', LEIE or ''], {}, ('--cms2022 and --leie', bool(CMS22 and LEIE))),
@@ -69,11 +76,17 @@ OPTIONAL = [
     ('cms_artifact_decomposition.py', [CMS22 or ''], {}, ('--cms2022', bool(CMS22))),
     ('exact_n_summary.py', [], {}, ('--cms2022 and --leie', bool(CMS22 and LEIE))),
     ('algorithm1_table_cms.py', [CMS22 or ''], {}, ('--cms2022', bool(CMS22))),
-    ('algorithm1_sensitivity.py', [CMS22 or ''], {}, ('--cms2022', bool(CMS22))),
+    ('algorithm1_sensitivity.py', [CMS22 or '', LEIE or ''], {}, ('--cms2022 and --leie', bool(CMS22 and LEIE))),
+    ('real_partition_audit.py', [CMS22 or '', LEIE or ''], {}, ('--cms2022 and --leie', bool(CMS22 and LEIE))),
+    ('cms_gap_identity.py', [CMS22 or ''], {}, ('--cms2022 (after flag_rate_predict.py/flag_rate_observe.py)', bool(CMS22))),
     ('leie_composition.py', [LEIE or ''], {}, ('--leie', bool(LEIE))),
     ('mitigation_burden.py', [], {}, None),
     ('leie_cms_check.py', [LEIE or ''], {}, ('--leie', bool(LEIE))),
     ('cms_stage0_sweep.py', [CMS22 or ''], {}, ('--cms2022', bool(CMS22))),
+    ('make_fig_funnel_cms.py', [CMS22 or ''], {}, ('--cms2022', bool(CMS22))),
+    ('uncertainty_propagation.py', [CMS22 or ''] if CMS22 else [], {'BOOT': '10' if QUICK else '500'}, None),
+    ('uncertainty_propagation_oig.py', [CMS22 or '', LEIE or ''], {'BOOT': '4' if QUICK else '200', 'B_INNER': '100'}, ('--cms2022 and --leie', bool(CMS22 and LEIE))),
+    ('multiplicity.py', [], {}, ('output/flag_rate_observed.csv (after flag_rate_observe.py)', (ROOT / 'output' / 'flag_rate_observed.csv').exists())),
 ]
 SLOW = [] if QUICK else [('mitigation_burden.py', ['RF'], {}, None)]      # random-forest base of the mitigation (several minutes)
 steps = CORE + SLOW + [s for s in OPTIONAL if s[0] != 'mitigation_burden.py']
