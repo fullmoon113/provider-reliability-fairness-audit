@@ -1,4 +1,4 @@
-"""Corollary 1 (paper Section III-E): factorization of the spurious association and the rate at which an audit reports it.
+"""Corollary 1 (paper Section III-D): factorization of the spurious association and the rate at which an audit reports it.
 
 For an audit of the units with L = 1 (weights w(n) over the panel-size distribution), with
   pi(n) = Pr(G = 1 | n)  from Proposition 1 (partition boundaries = quantiles of the measured values of ALL units),
@@ -67,7 +67,7 @@ if __name__ == '__main__':
         r = B[str(mult)]; add('B', f'slope x {mult}', 0.9, mult, n, r['fpr_u'], r['reps'])
     for k, r in C.items():
         thr = {'>=11': 11, '>=50': 50}.get(k.split(', ')[-1], 1)
-        nv = n[n >= thr]; add('C', k[2:], r['sd'], 1.0, nv, r['fpr_u'], r['reps'])
+        nv = n[n >= thr]; lab = 'Primary dataset, tau = 0.5 (sensitivity)' if k[2:].startswith('Primary dataset (baseline)') else k[2:]; add('C', lab, r['sd'], 1.0, nv, r['fpr_u'], r['reps'])
     t = pd.DataFrame(rows); t.to_csv(OUT / 'corollary1_table.csv', index=False)
     pd.set_option('display.width', 220)
     s = t.round(3).to_string(index=False)

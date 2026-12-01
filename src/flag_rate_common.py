@@ -1,4 +1,4 @@
-"""Shared definitions of the Medicare flag-rate audit (paper Sections III-G and IV-G).
+"""Shared definitions of the Medicare flag-rate audit (paper Sections III-F and IV-G).
 Inputs: the 2021-2022 provider panel (data/cms_2021_2022_merged.csv.gz), the 2022 "by Provider" file of CMS (columns listed in
 EXTRACT_COLS; build the extract with src/make_cms2022_extract.py), and the OIG LEIE file (UPDATED.csv)."""
 import os, numpy as np, pandas as pd

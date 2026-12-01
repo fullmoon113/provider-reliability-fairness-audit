@@ -24,7 +24,7 @@ Estimators of the disparity odds ratio among fraud-positive providers (outcome: 
   RC + size   RC plus log panel size
   oracle      logit D ~ 1[A* in outer quartiles of the true age]  (not available in practice)
 Reported: median OR, share of replicates with p < 0.05, and, in the effect scenario, bias against the oracle.
-Usage:  SIM_REPS=1000 python src/eiv_remedy.py
+Usage:  SIM_REPS=2000 python src/eiv_remedy.py
 """
 import os, importlib.util, sys
 import numpy as np, pandas as pd, statsmodels.api as sm, warnings
@@ -33,7 +33,7 @@ warnings.filterwarnings("ignore")
 spec = importlib.util.spec_from_file_location("ns", str(HERE / "null_sim.py"))
 ns = importlib.util.module_from_spec(spec); sys.modules["ns"] = ns; spec.loader.exec_module(ns)
 
-R = int(os.environ.get('SIM_REPS', 1000)); SEED = 20261015
+R = int(os.environ.get('SIM_REPS', 2000)); SEED = 20261015
 n, logn, z = ns.n, ns.logn, ns.z
 v_i = ns.SW ** 2 / n
 p_f = ns.logistic(ns.B_FRAUD[0] + ns.B_FRAUD[1] * z)

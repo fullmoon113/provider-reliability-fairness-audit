@@ -1,5 +1,5 @@
 """
-Type I error and power of the audit estimators when the attribute is an unreliable aggregate (Table 7, Table S25 Panel D).
+Type I error and power of the audit estimators when the attribute is an unreliable aggregate (Table 4, Table S25 Panel D).
 A true detection penalty with odds ratio OR_true is planted on the TRUE group G* (outer quartiles of the true provider mean age
 A*).  Panel sizes are the empirical ones of the primary dataset (or resampled to a larger audit).
 Grid: OR_true in {1.0, 0.8, 0.7, 0.5}; tau in {0.9, 1.65, 3.47, 4.85}; corr(A*, log n) in {0, 0.24} (0.24 = coupling observed in CMS);
@@ -16,10 +16,10 @@ Estimators (detection among fraud-labeled providers, odds ratio of the group ind
   stratified odds ratio stratified on exact panel size (20 quantile strata when fewer than 2,000 providers are audited), as in Algorithm 1
   procedure  Algorithm 1 (eps = 10%, alpha_s = 7.5%, delta = 0.70), run by stage0.stage0_reliability() itself on every replicate: boundary LR test of
              tau^2 = 0 (REML) -> decline to partition; else partition on the observed attribute (unadjusted estimate) if M <= eps and r_hat <= alpha_s,
-             else the size-stratified estimate; the conclusion is 'supported', 'no effect of size delta' or 'inconclusive'
+             else the size-stratified estimate; the conclusion is 'attribution supported', 'true-scale effect of size delta excluded' (equivalence against the attenuated margin delta_M with kappa >= kappa_min = 0.5), 'measured-partition effect excluded; true-scale effect not assessable' or 'inconclusive'
   oracle     outer quartiles of the true age (unavailable in practice)
 Reports: share of replicates with p < 0.05 (type I error at OR_true = 1, power otherwise) for each estimator, and for the procedure the unconditional
-shares of replicates (a) declined to partition, (b) supported, (c) no effect of size delta, (d) inconclusive, so that the share 'supported' at OR_true = 1
+shares of replicates (a) declined to partition, (b) supported, (c) true-scale effect excluded, (c2) measured-partition effect excluded only, (d) inconclusive, so that the share 'supported' at OR_true = 1
 is the rate of spurious attribution; plus the branch shares.
 Usage: SIM_REPS=2000 python src/planted_effect_power.py
 """
@@ -43,7 +43,7 @@ def one(args):
     N = len(n); logn = np.log1p(n); z = (logn - logn.mean()) / logn.std(ddof=1)
     v = SW ** 2 / n; pfr = logistic(F0 + F1 * z)
     keys = ('naive', 'adjusted', 'stratified', 'shrunken', 'RC', 'RCnosize', 'postdraw', 'procedure', 'oracle')
-    out = {k: [] for k in keys}; br = dict(partition=0, adjust=0, decline_partition=0); concl = dict(supported=0, noeffect=0, inconclusive=0); done = 0
+    out = {k: [] for k in keys}; br = dict(partition=0, adjust=0, decline_partition=0); concl = dict(supported=0, noeffect=0, measonly=0, inconclusive=0); done = 0; kap = []; dm = []; cls = {k: dict(true=0, meas=0) for k in (0.4, 0.5, 0.6)}
     for _ in range(REPS):
         if tau > 0: Astar = MU + tau * (rho * z + np.sqrt(1 - rho ** 2) * rng.standard_normal(N))
         else: Astar = MU + 1e-6 * rng.standard_normal(N)
@@ -74,11 +74,18 @@ def one(args):
             res['procedure'] = (np.nan, np.nan); br['decline_partition'] += 1
         else:
             br[r1['branch']] += 1; e = r1['estimate']; res['procedure'] = (e['OR'], e['p'])
-            concl['supported' if r1['conclusion'] == 'attribution supported' else ('noeffect' if r1['conclusion'].startswith('no effect') else 'inconclusive')] += 1
+            c_ = r1['conclusion']
+            concl['supported' if c_ == 'attribution supported' else ('noeffect' if c_.startswith('true-scale') else ('measonly' if c_.startswith('measured') else 'inconclusive'))] += 1
+            kap.append(r1['kappa']); dm.append(r1['delta_M'])
+            for km in cls:
+                if not r1['supported'] and r1['equiv_true'] and r1['kappa'] >= km: cls[km]['true'] += 1
+                elif not r1['supported'] and r1['equiv_meas']: cls[km]['meas'] += 1
         for k, r in res.items(): out[k].append((r[0], r[1]))
     row = dict(tau=tau, OR_true=orr, rho=rho, audit=kind, reps=done,
                P_decline=br['decline_partition'] / max(done, 1) * 100, P_supported=concl['supported'] / max(done, 1) * 100,
-               P_noeffect=concl['noeffect'] / max(done, 1) * 100, P_inconclusive=concl['inconclusive'] / max(done, 1) * 100,
+               P_noeffect=concl['noeffect'] / max(done, 1) * 100, P_measonly=concl['measonly'] / max(done, 1) * 100,
+               kappa_med=float(np.nanmedian(kap)) if kap else np.nan, deltaM_med=float(np.nanmedian(dm)) if dm else np.nan,
+               **{f'P_true_k{int(k*10)}': cls[k]['true'] / max(done, 1) * 100 for k in cls}, **{f'P_meas_k{int(k*10)}': cls[k]['meas'] / max(done, 1) * 100 for k in cls}, P_inconclusive=concl['inconclusive'] / max(done, 1) * 100,
                **{f'br_{k}': v_ / max(done, 1) * 100 for k, v_ in br.items()})
     for k, v_ in out.items():
         a = np.array(v_, float); ok = ~np.isnan(a[:, 1]); a = a[ok]
@@ -91,11 +98,14 @@ if __name__ == '__main__':
     cells += [(0.0, 1.0, 0.0, 'primary')] + [(4.85, o, 0.0, 'highrel') for o in (1.0, 0.8, 0.7, 0.5)]
     if os.environ.get('CELLS'): cells = cells[:int(os.environ['CELLS'])]
     grid = [(*c, 2000 + i) for i, c in enumerate(cells)]
+    if os.environ.get('PLANTED_SUBSET'):   # check of the kappa cap: large audits, tau 3.47 and 4.85, OR 0.7, both rho; output goes to planted_effect_power_cap_check.txt
+        grid = [g for g in grid if g[3] == 'large' and g[0] in (3.47, 4.85) and g[1] == 0.7]
     with Pool(2) as p: rows = p.map(one, grid, chunksize=1)
-    t = pd.DataFrame(rows); t.to_csv(OUT / 'planted_effect_power.csv', index=False)
+    t = pd.DataFrame(rows); SUF = '_cap_check' if os.environ.get('PLANTED_SUBSET') else ''
+    t.to_csv(OUT / f'planted_effect_power{SUF}.csv', index=False)
     pd.set_option('display.width', 280); pd.set_option('display.max_columns', 40)
-    cols = ['tau', 'OR_true', 'rho', 'audit', 'reps', 'br_partition', 'br_adjust', 'br_decline_partition', 'P_supported', 'P_noeffect', 'P_inconclusive'] + [f'{k}_rej' for k in ('naive', 'adjusted', 'stratified', 'shrunken', 'RC', 'RCnosize', 'postdraw', 'procedure', 'oracle')]
+    cols = ['tau', 'OR_true', 'rho', 'audit', 'reps', 'br_partition', 'br_adjust', 'br_decline_partition', 'P_supported', 'P_noeffect', 'P_measonly', 'P_inconclusive'] + [f'{k}_rej' for k in ('naive', 'adjusted', 'stratified', 'shrunken', 'RC', 'RCnosize', 'postdraw', 'procedure', 'oracle')]
     txt = t[cols].round(1).to_string(index=False)
-    txt2 = t[['tau', 'OR_true', 'rho', 'audit'] + [f'{k}_or' for k in ('naive', 'adjusted', 'stratified', 'shrunken', 'RC', 'RCnosize', 'postdraw', 'procedure', 'oracle')]].round(3).to_string(index=False)
+    txt2 = t[['tau', 'OR_true', 'rho', 'audit', 'kappa_med', 'deltaM_med'] + [f'{k}_or' for k in ('naive', 'adjusted', 'stratified', 'shrunken', 'RC', 'RCnosize', 'postdraw', 'procedure', 'oracle')]].round(3).to_string(index=False)
     s = "Rejection rate (%): type I error at OR_true = 1.0, power otherwise; branch shares and unconditional conclusions of Algorithm 1 (%); procedure_rej = share of replicates with p < 0.05 among those not declined\n" + txt + "\n\nMedian odds ratio\n" + txt2 + "\n"
-    open(OUT / 'planted_effect_power_output.txt', 'w').write(s); print(s)
+    open(OUT / f'planted_effect_power{SUF}_output.txt', 'w').write(s); print(s)

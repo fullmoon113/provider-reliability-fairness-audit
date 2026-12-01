@@ -1,4 +1,4 @@
-"""Stage 0 and Algorithm 1 of the paper (Section III-F), importable and runnable on any table of units.
+"""Stage 0 and Algorithm 1 of the paper (Section III-E), importable and runnable on any table of units.
 
     from stage0 import stage0_reliability
     res = stage0_reliability(df, unit='TotalUniqueBene', attr='AvgPatientAge', partition='outer', sigma_w=12.7275,
@@ -16,15 +16,18 @@ weights    column of audit weights (0/1 for 'unit is audited'); default: all uni
 detection  column with the audited outcome D (0/1) for the audited units; needed for eta_D, the predicted spurious-disparity rate
            and the decision (without it Stage 0a only is reported)
 alpha_s, delta, B   tolerated spurious-disparity rate (7.5%), smallest odds ratio that matters (0.70), simulation draws (400)
+kappa_min  smallest share of an effect that must survive the misclassification for a true-scale exclusion (0.5)
+blank, q_max  boolean column of units whose defining count is blank (suppressed) and the largest tolerated share of such audited units (10%); beyond it the audit is 'not assessable (suppression)'
 
 Decision rule (Algorithm 1). tau^2 is estimated by REML and tested against zero with the boundary likelihood-ratio test (50:50 chi-square mixture, 5%); Cochran's Q is
 reported but does not decide. If tau^2 = 0 is not rejected the audit declines to partition. Otherwise the audit partitions on the observed attribute when M <= eps and
 r_hat <= alpha_s, and else uses the odds ratio on the observed attribute stratified on exact panel size (Mantel-Haenszel; 20 quantile strata of panel size when fewer than 2,000
-units are audited), reported with the unadjusted estimate, the center split and the gap that Proposition 1 predicts. Every branch ends in one of three conclusions:
-'attribution supported' (the 95% CI of the estimate excludes 1 and the center split is null), 'no effect of size delta' (the 90% CI lies inside (delta, 1/delta), i.e. the
-two one-sided equivalence tests reject) or 'inconclusive'. The minimum detectable effect (MDE) is the odds ratio detected with 80% power at the Stage 0 estimates,
-MDE = exp(-(1.96 + 0.8416) SE / lam), where SE is the standard error of the audit estimate and lam the attenuation of an effect planted on the true group by the
-misclassification simulated in Stage 0 (checked against planted-effect simulations in Table S25 of the paper).
+units are audited), reported with the unadjusted estimate, the center split and the gap that Proposition 1 predicts. Every branch ends in one of four conclusions:
+'attribution supported' (the 95% CI of the estimate excludes 1 and the center split is null); 'true-scale effect of size delta excluded' (the 90% CI lies inside
+(delta_M, 1/delta_M), the equivalence margin on the scale of the measured partition, and kappa >= kappa_min); 'measured-partition effect of size delta excluded;
+true-scale effect not assessable' (the 90% CI lies inside (delta, 1/delta) only); or 'inconclusive'.  delta_M is the odds ratio that a true effect delta takes on the measured
+partition under the estimator of the audit (attenuated_margin: expected counts under the Stage 0 model), kappa = log delta_M / log delta.  The true-scale minimum
+detectable effect is MDE = exp(-(1.96 + 0.8416) SE / kappa) (80% power; checked against planted-effect simulations in Table S25 of the paper).
 
 Returns a dict whose 'summary' is one column of the Stage 0 and Algorithm 1 table of the paper: tau^2 (REML) with the boundary likelihood-ratio test and Cochran's Q, the
 reliability R_i, the expected misclassification M by simulation (boundaries set by the measured distribution), eta_G, eta_D, the
@@ -95,8 +98,38 @@ def size_strata(n_aud, m=None, min_exact=2000):
     if m >= min_exact: return np.unique(n_aud, return_inverse=True)[1]
     return pd.qcut(pd.Series(n_aud).rank(method='first'), 20, labels=False).to_numpy()
 
+def _mh_from_counts(G, p, strata):
+    """Mantel-Haenszel log odds ratio of G computed from EXPECTED counts: p_i is the probability that unit i is detected, strata the integer stratum codes
+    (all zeros gives the crude odds ratio). Returns nan when no stratum has all four margins positive."""
+    _, inv = np.unique(strata, return_inverse=True); G = np.asarray(G, float)
+    a = np.bincount(inv, weights=G * p); b = np.bincount(inv, weights=G * (1 - p)); c = np.bincount(inv, weights=(1 - G) * p); d = np.bincount(inv, weights=(1 - G) * (1 - p))
+    N = a + b + c + d; keep = N > 0
+    num = (a * d / np.where(keep, N, 1))[keep].sum(); den = (b * c / np.where(keep, N, 1))[keep].sum()
+    return float(np.log(num / den)) if num > 0 and den > 0 else np.nan
+
+def attenuated_margin(n_aud, A_aud, G_aud, h_aud, mu, t2, sigma_w, partition, strata, delta=0.70):
+    """Attenuated margin delta_M of the audit estimate (Algorithm 1). An effect of size delta (odds ratio of detection) is planted on the TRUE group
+    G* (the partition of theta ~ N(mu, tau^2) at the boundaries of the Stage 0 model); detection of unit i then has probability
+        P(G*_i = 1 | A_i, n_i) h1(n_i) + (1 - P(G*_i = 1 | A_i, n_i)) h0(n_i),
+    with h0, h1 = delta-odds-ratio apart and calibrated so that the detection rate at panel size n_i equals the fitted function h(n_i).
+    kappa = [log OR(delta) - log OR(1)] / log(delta) is the share of the effect that survives the misclassification, where OR(.) is the odds ratio the audit estimate (stratified on `strata`) takes on the audited units' measured groups G, computed from expected counts (OR(1) is the confounding by size that the estimator leaves in this audit);
+    delta_M = delta ** kappa is the attenuated margin; kappa is capped at 1. Only Stage 0 quantities are used."""
+    n = np.asarray(n_aud, float); v = sigma_w ** 2 / n; Rl = t2 / (t2 + v); th = mu + Rl * (np.asarray(A_aud, float) - mu); sd = np.sqrt(Rl * v); tau = np.sqrt(t2)
+    if partition == 'outer': lo, hi = mu + norm.ppf(.25) * tau, mu + norm.ppf(.75) * tau; P = norm.cdf((lo - th) / sd) + 1 - norm.cdf((hi - th) / sd); pstar = 0.5
+    elif partition == 'top': hi = mu + norm.ppf(.75) * tau; P = 1 - norm.cdf((hi - th) / sd); pstar = 0.25
+    else: P = 1 - norm.cdf((mu - th) / sd); pstar = 0.5
+    h = np.clip(np.asarray(h_aud, float), 1e-6, 1 - 1e-6)
+    h1f = lambda x: delta * x / (1 - x + delta * x)
+    a_, b_ = np.zeros_like(h), np.ones_like(h)
+    for _ in range(50):
+        m_ = (a_ + b_) / 2; f = pstar * h1f(m_) + (1 - pstar) * m_ - h; a_ = np.where(f < 0, m_, a_); b_ = np.where(f < 0, b_, m_)
+    h0 = (a_ + b_) / 2; h1 = h1f(h0); p = P * h1 + (1 - P) * h0
+    lm = _mh_from_counts(G_aud, p, strata); lm0 = _mh_from_counts(G_aud, h, strata)     # lm0: the same estimator when there is no effect (confounding by size left in this audit)
+    kappa = min(float((lm - lm0) / np.log(delta)), 1.0)       # misclassification cannot amplify an effect; where size confounding interacts with the effect the share is capped at one
+    return float(np.exp(kappa * np.log(delta))), kappa
+
 def stage0_reliability(df, unit, attr, partition='outer', sigma_w=None, eps=0.10, weights=None, detection=None,
-                       alpha_s=0.075, delta=0.70, B=400, seed=2026):
+                       alpha_s=0.075, delta=0.70, B=400, seed=2026, kappa_min=0.5, blank=None, q_max=0.10):
     n = df[unit].to_numpy(float); a = df[attr].to_numpy(float); k = len(a)
     wt_raw = np.ones(k) if weights is None else df[weights].to_numpy(float)
     aud = wt_raw > 0; wt = wt_raw / wt_raw.sum()
@@ -104,6 +137,11 @@ def stage0_reliability(df, unit, attr, partition='outer', sigma_w=None, eps=0.10
         if a.min() < 0 or a.max() > 1:
             raise ValueError('sigma_w is required for a continuous attribute; it is derived only for shares in [0, 1]')
         p = np.average(a, weights=n); sigma_w = float(np.sqrt(p * (1 - p)))
+    if blank is not None:                                  # completeness gate: share of audited units whose defining count is blank (suppressed)
+        q_blank = float(np.asarray(blank, bool)[aud].mean())
+        if q_blank > q_max:
+            return dict(branch='not assessable (suppression)', conclusion='not assessable (suppression)', q_blank=q_blank, separable=False, n_audited=int(aud.sum()),
+                        summary=f'{q_blank*100:.1f}% of the audited units have a blank defining count (limit {q_max*100:.0f}%) -> not assessable (suppression); no reliability, M or spurious-disparity rate reported')
     v = sigma_w ** 2 / n
     t2, ll = _reml(a, v)
     w = 1 / v; mu0 = (w * a).sum() / w.sum(); Q = (w * (a - mu0) ** 2).sum()
@@ -158,24 +196,31 @@ def stage0_reliability(df, unit, attr, partition='outer', sigma_w=None, eps=0.10
     strat = _stratified(d_, G[aud], size_strata(n[aud], m))
     passes = M <= eps and r_hat <= alpha_s
     est = unadj if passes else strat
-    # minimum detectable effect: a planted log odds ratio beta on the true group appears on the measured group attenuated by lam
-    # (Pr(G*=1|G=1) - Pr(G*=1|G=0)), so MDE_OR = exp(-2.80 SE / lam) (80% power, 5% two-sided)
-    se = est['se']; mde = float(np.exp(-(1.96 + 0.8416) * se / max(lam, 1e-9)))
-    power_delta = float(norm.cdf(abs(np.log(delta)) * lam / se - 1.96) + norm.cdf(-abs(np.log(delta)) * lam / se - 1.96))
-    # conclusion
-    b_ = np.log(est['OR']); equiv = bool(np.isfinite(b_) and np.isfinite(se) and (b_ - 1.645 * se > np.log(delta)) and (b_ + 1.645 * se < -np.log(delta)))
+    # attenuated margin: the odds ratio that a true effect of size delta takes on the measured partition after the estimator used here
+    strata_used = np.zeros(m, int) if passes else size_strata(n[aud], m)
+    d_M, kappa = attenuated_margin(n[aud], a[aud], G[aud], h[aud], mu, t2, sigma_w, partition, strata_used, delta)
+    am_args = (n[aud], a[aud], G[aud], h[aud], mu, t2, sigma_w, partition, strata_used)
+    # true-scale minimum detectable effect: 80% power on the measured scale needs log OR = -2.80 SE, which a true effect of size exp(-2.80 SE / kappa) produces
+    se = est['se']; mde = float(np.exp(-(1.96 + 0.8416) * se / kappa)) if kappa > 1e-6 else np.nan
+    power_delta = float(norm.cdf(abs(np.log(d_M)) / se - 1.96) + norm.cdf(-abs(np.log(d_M)) / se - 1.96)) if np.isfinite(d_M) else np.nan
+    # conclusion (kappa_min is fixed in advance)
+    b_ = np.log(est['OR']); fin = bool(np.isfinite(b_) and np.isfinite(se))
+    equiv_meas = bool(fin and (b_ - 1.645 * se > np.log(delta)) and (b_ + 1.645 * se < -np.log(delta)))
+    equiv_true = bool(fin and np.isfinite(d_M) and (b_ - 1.645 * se > np.log(d_M)) and (b_ + 1.645 * se < -np.log(d_M)))
     if np.isfinite(est['p']) and est['p'] < 0.05 and ctr['p'] >= 0.05: conclusion = 'attribution supported'
-    elif equiv: conclusion = 'no effect of size %.2f' % delta
+    elif equiv_true and kappa >= kappa_min: conclusion = 'true-scale effect of size %.2f excluded' % delta
+    elif equiv_meas: conclusion = 'measured-partition effect of size %.2f excluded; true-scale effect not assessable' % delta
     else: conclusion = 'inconclusive'
+    equiv = equiv_meas
     out.update(unadjusted=unadj, stratified=strat, adjusted_smooth=adj, center=ctr, shrunken_adjusted=shr_adj, size_slope=slope, estimate=est, MDE=mde, power_at_delta=power_delta,
-               conclusion=conclusion, equivalence=equiv)
+               conclusion=conclusion, equivalence=equiv, delta_M=d_M, kappa=kappa, kappa_min=kappa_min, am_args=am_args, passes=passes, equiv_true=equiv_true, equiv_meas=equiv_meas, supported=bool(conclusion=='attribution supported'))
     branch = 'partition' if passes else 'adjust'
     decision = f'{conclusion} (MDE {mde:.2f}, 95% CI {est["lo"]:.2f} to {est["hi"]:.2f})'
     out.update(branch=branch, decision=decision)
     out['summary'] = (f'tau^2 = {t2:.4g}; LR p = {p_LR:.3g}; Q p = {p_Q:.3g}; median R = {out["median_R"]:.3f}; M = {M*100:.1f}% (eps {eps*100:.0f}%); eta_G = {eta_G:.3f}; '
                       f'eta_D = {eta_D:.3f}; r_hat = {r_hat*100:.1f}% (alpha_s {alpha_s*100:.1f}%); branch = {branch}; '
                       f'audit OR ({"unadjusted" if passes else "stratified on n"}) = {est["OR"]:.3f} [{est["lo"]:.3f}, {est["hi"]:.3f}]; unadjusted {unadj["OR"]:.3f}; center {ctr["OR"]:.3f}; '
-                      f'Prop. 1 {pred_or:.3f}; power at OR {delta:.2f} = {power_delta*100:.1f}%, MDE = {mde:.3g} -> {decision}')
+                      f'Prop. 1 {pred_or:.3f}; delta_M = {d_M:.3f} (kappa {kappa:.2f}); power at the margin delta_M = {power_delta*100:.1f}%, true-scale MDE = {mde:.3g} -> {decision}')
     return out
 
 if __name__ == '__main__':
