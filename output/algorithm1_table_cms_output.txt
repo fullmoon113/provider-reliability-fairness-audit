@@ -1,5 +1,6 @@
-== Internal Medicine: non-White, outer vs middle, flag rate (T1)
-tau^2 = 0.08274; LR p = 0; Q p = 0; median R = 0.990; M = 6.3% (eps 10%); eta_G = 0.013; eta_D = 0.532; r_hat = 50.7% (alpha_s 7.5%); branch = adjust; audit OR (stratified on n) = 0.972 [0.876, 1.079]; unadjusted 3.183; center 5.306; Prop. 1 1.047; power at OR 0.70 = 100.0%, MDE = 0.844 -> no effect of size 0.70 (MDE 0.84, 95% CI 0.88 to 1.08)
+== Internal Medicine: non-White, outer vs middle, flag rate (T1); blank defining count among audited units: 19.9%
+19.9% of the audited units have a blank defining count (limit 10%) -> not assessable (suppression); no reliability, M or spurious-disparity rate reported
+  without the gate: tau^2 = 0.08274; LR p = 0; Q p = 0; median R = 0.990; M = 6.3% (eps 10%); eta_G = 0.013; eta_D = 0.532; r_hat = 50.7% (alpha_s 7.5%); branch = adjust; audit OR (stratified on n) = 0.972 [0.876, 1.079]; unadjusted 3.183; center 5.306; Prop. 1 1.047; delta_M = 0.753 (kappa 0.79); power at the margin delta_M = 100.0%, true-scale MDE = 0.829 -> true-scale effect of size 0.70 excluded (MDE 0.83, 95% CI 0.88 to 1.08)
   tau2: 0.08274436501921542
   p_Q: 0.0
   median_R: 0.9897041528376983
@@ -9,17 +10,17 @@ tau^2 = 0.08274; LR p = 0; Q p = 0; median R = 0.990; M = 6.3% (eps 10%); eta_G 
   r_hat: 0.5074975176902
   branch: adjust
   predicted_OR: 1.0466086248120954
-  MDE: 0.8435402068903814
-  power_at_delta: 0.9999544028789419
-  conclusion: no effect of size 0.70
-  decision: no effect of size 0.70 (MDE 0.84, 95% CI 0.88 to 1.08)
+  MDE: 0.8290816270683732
+  power_at_delta: 0.9996257792873842
+  conclusion: true-scale effect of size 0.70 excluded
+  decision: true-scale effect of size 0.70 excluded (MDE 0.83, 95% CI 0.88 to 1.08)
   unadjusted: OR 3.183 [3.027, 3.348]
   stratified: OR 0.972 [0.876, 1.079]
   adjusted_smooth: OR 1.231 [1.159, 1.307]
   center: OR 5.306 [5.012, 5.617]
   shrunken_adjusted: OR 1.208 [1.138, 1.283]
-== Internal Medicine: female, outer vs middle, flag rate (T1)
-tau^2 = 0.008415; LR p = 0; Q p = 0; median R = 0.882; M = 20.1% (eps 10%); eta_G = 0.074; eta_D = 0.532; r_hat = 100.0% (alpha_s 7.5%); branch = adjust; audit OR (stratified on n) = 1.046 [0.937, 1.167]; unadjusted 1.862; center 0.571; Prop. 1 1.286; power at OR 0.70 = 96.8%, MDE = 0.77 -> no effect of size 0.70 (MDE 0.77, 95% CI 0.94 to 1.17)
+== Internal Medicine: female, outer vs middle, flag rate (T1); blank defining count among audited units: 5.6%
+tau^2 = 0.008415; LR p = 0; Q p = 0; median R = 0.882; M = 20.1% (eps 10%); eta_G = 0.074; eta_D = 0.532; r_hat = 100.0% (alpha_s 7.5%); branch = adjust; audit OR (stratified on n) = 1.046 [0.937, 1.167]; unadjusted 1.862; center 0.571; Prop. 1 1.286; delta_M = 0.842 (kappa 0.48); power at the margin delta_M = 86.8%, true-scale MDE = 0.723 -> measured-partition effect of size 0.70 excluded; true-scale effect not assessable (MDE 0.72, 95% CI 0.94 to 1.17)
   tau2: 0.008414876471980519
   p_Q: 0.0
   median_R: 0.8817185630406644
@@ -29,17 +30,17 @@ tau^2 = 0.008415; LR p = 0; Q p = 0; median R = 0.882; M = 20.1% (eps 10%); eta_
   r_hat: 1.0
   branch: adjust
   predicted_OR: 1.2861763367060461
-  MDE: 0.7696790683707128
-  power_at_delta: 0.9683552900108218
-  conclusion: no effect of size 0.70
-  decision: no effect of size 0.70 (MDE 0.77, 95% CI 0.94 to 1.17)
+  MDE: 0.722782322959252
+  power_at_delta: 0.8682144444776758
+  conclusion: measured-partition effect of size 0.70 excluded; true-scale effect not assessable
+  decision: measured-partition effect of size 0.70 excluded; true-scale effect not assessable (MDE 0.72, 95% CI 0.94 to 1.17)
   unadjusted: OR 1.862 [1.776, 1.952]
   stratified: OR 1.046 [0.937, 1.167]
   adjusted_smooth: OR 0.712 [0.671, 0.756]
   center: OR 0.571 [0.545, 0.597]
   shrunken_adjusted: OR 1.429 [1.348, 1.516]
-== Internal Medicine: age 65-74, outer vs middle, flag rate (T1)
-tau^2 = 0.01167; LR p = 0; Q p = 0; median R = 0.915; M = 17.3% (eps 10%); eta_G = 0.068; eta_D = 0.532; r_hat = 100.0% (alpha_s 7.5%); branch = adjust; audit OR (stratified on n) = 0.910 [0.818, 1.012]; unadjusted 2.088; center 0.956; Prop. 1 1.255; power at OR 0.70 = 99.0%, MDE = 0.793 -> no effect of size 0.70 (MDE 0.79, 95% CI 0.82 to 1.01)
+== Internal Medicine: age 65-74, outer vs middle, flag rate (T1); blank defining count among audited units: 9.3%
+tau^2 = 0.01167; LR p = 0; Q p = 0; median R = 0.915; M = 17.3% (eps 10%); eta_G = 0.068; eta_D = 0.532; r_hat = 100.0% (alpha_s 7.5%); branch = adjust; audit OR (stratified on n) = 0.910 [0.818, 1.012]; unadjusted 2.088; center 0.956; Prop. 1 1.255; delta_M = 0.807 (kappa 0.60); power at the margin delta_M = 97.6%, true-scale MDE = 0.776 -> true-scale effect of size 0.70 excluded (MDE 0.78, 95% CI 0.82 to 1.01)
   tau2: 0.011666492429327976
   p_Q: 0.0
   median_R: 0.9154691678807962
@@ -49,17 +50,59 @@ tau^2 = 0.01167; LR p = 0; Q p = 0; median R = 0.915; M = 17.3% (eps 10%); eta_G
   r_hat: 0.9999999999999991
   branch: adjust
   predicted_OR: 1.2550473377915266
-  MDE: 0.7928014020937374
-  power_at_delta: 0.9904550664790274
-  conclusion: no effect of size 0.70
-  decision: no effect of size 0.70 (MDE 0.79, 95% CI 0.82 to 1.01)
+  MDE: 0.776263764539074
+  power_at_delta: 0.9764581331691708
+  conclusion: true-scale effect of size 0.70 excluded
+  decision: true-scale effect of size 0.70 excluded (MDE 0.78, 95% CI 0.82 to 1.01)
   unadjusted: OR 2.088 [1.992, 2.188]
   stratified: OR 0.910 [0.818, 1.012]
   adjusted_smooth: OR 2.115 [1.996, 2.241]
   center: OR 0.956 [0.915, 1.000]
   shrunken_adjusted: OR 3.099 [2.916, 3.294]
-== Internal Medicine: mean age, outer vs middle, flag rate (T1)
-tau^2 = 12.13; LR p = 0; Q p = 0; median R = 0.942; M = 14.5% (eps 10%); eta_G = 0.046; eta_D = 0.532; r_hat = 100.0% (alpha_s 7.5%); branch = adjust; audit OR (stratified on n) = 0.972 [0.881, 1.073]; unadjusted 2.085; center 0.554; Prop. 1 1.173; power at OR 0.70 = 99.9%, MDE = 0.82 -> no effect of size 0.70 (MDE 0.82, 95% CI 0.88 to 1.07)
+== Internal Medicine: age 75-84, outer vs middle, flag rate (T1); blank defining count among audited units: 13.4%
+13.4% of the audited units have a blank defining count (limit 10%) -> not assessable (suppression); no reliability, M or spurious-disparity rate reported
+  without the gate: tau^2 = 0.004942; LR p = 0; Q p = 0; median R = 0.829; M = 23.7% (eps 10%); eta_G = 0.098; eta_D = 0.532; r_hat = 100.0% (alpha_s 7.5%); branch = adjust; audit OR (stratified on n) = 1.008 [0.903, 1.124]; unadjusted 4.650; center 0.461; Prop. 1 1.381; delta_M = 0.839 (kappa 0.49); power at the margin delta_M = 88.2%, true-scale MDE = 0.728 -> measured-partition effect of size 0.70 excluded; true-scale effect not assessable (MDE 0.73, 95% CI 0.90 to 1.12)
+  tau2: 0.004941602860824171
+  p_Q: 0.0
+  median_R: 0.8285963785521713
+  M: 0.23681705620150467
+  eta_G: 0.09832430201645796
+  eta_D: 0.5316781328932046
+  r_hat: 1.0
+  branch: adjust
+  predicted_OR: 1.3809121587555127
+  MDE: 0.7276232197640903
+  power_at_delta: 0.881517537676747
+  conclusion: measured-partition effect of size 0.70 excluded; true-scale effect not assessable
+  decision: measured-partition effect of size 0.70 excluded; true-scale effect not assessable (MDE 0.73, 95% CI 0.90 to 1.12)
+  unadjusted: OR 4.650 [4.401, 4.912]
+  stratified: OR 1.008 [0.903, 1.124]
+  adjusted_smooth: OR 3.143 [2.947, 3.352]
+  center: OR 0.461 [0.440, 0.483]
+  shrunken_adjusted: OR 7.234 [6.707, 7.802]
+== Internal Medicine: dual-eligible, outer vs middle, flag rate (T1); blank defining count among audited units: 18.6%
+18.6% of the audited units have a blank defining count (limit 10%) -> not assessable (suppression); no reliability, M or spurious-disparity rate reported
+  without the gate: tau^2 = 0.03696; LR p = 0; Q p = 0; median R = 0.976; M = 9.4% (eps 10%); eta_G = 0.029; eta_D = 0.532; r_hat = 99.2% (alpha_s 7.5%); branch = adjust; audit OR (stratified on n) = 0.980 [0.883, 1.087]; unadjusted 0.687; center 3.846; Prop. 1 1.106; delta_M = 0.811 (kappa 0.59); power at the margin delta_M = 97.7%, true-scale MDE = 0.777 -> true-scale effect of size 0.70 excluded (MDE 0.78, 95% CI 0.88 to 1.09)
+  tau2: 0.03695929504358958
+  p_Q: 0.0
+  median_R: 0.9763508667974562
+  M: 0.09435756232164336
+  eta_G: 0.02915744377976958
+  eta_D: 0.5316781328932046
+  r_hat: 0.9916151401026274
+  branch: adjust
+  predicted_OR: 1.1062118801649778
+  MDE: 0.77716413940826
+  power_at_delta: 0.9774482764524391
+  conclusion: true-scale effect of size 0.70 excluded
+  decision: true-scale effect of size 0.70 excluded (MDE 0.78, 95% CI 0.88 to 1.09)
+  unadjusted: OR 0.687 [0.654, 0.721]
+  stratified: OR 0.980 [0.883, 1.087]
+  adjusted_smooth: OR 1.165 [1.098, 1.237]
+  center: OR 3.846 [3.650, 4.053]
+  shrunken_adjusted: OR 1.776 [1.675, 1.883]
+== Internal Medicine: mean age, outer vs middle, flag rate (T1); blank defining count among audited units: 0.0%
+tau^2 = 12.13; LR p = 0; Q p = 0; median R = 0.942; M = 14.5% (eps 10%); eta_G = 0.046; eta_D = 0.532; r_hat = 100.0% (alpha_s 7.5%); branch = adjust; audit OR (stratified on n) = 0.972 [0.881, 1.073]; unadjusted 2.085; center 0.554; Prop. 1 1.173; delta_M = 0.808 (kappa 0.60); power at the margin delta_M = 98.9%, true-scale MDE = 0.79 -> true-scale effect of size 0.70 excluded (MDE 0.79, 95% CI 0.88 to 1.07)
   tau2: 12.126300761859786
   p_Q: 0.0
   median_R: 0.941754446252044
@@ -69,10 +112,10 @@ tau^2 = 12.13; LR p = 0; Q p = 0; median R = 0.942; M = 14.5% (eps 10%); eta_G =
   r_hat: 0.9999994071065413
   branch: adjust
   predicted_OR: 1.1729101127042716
-  MDE: 0.8202217656360322
-  power_at_delta: 0.9989725232984393
-  conclusion: no effect of size 0.70
-  decision: no effect of size 0.70 (MDE 0.82, 95% CI 0.88 to 1.07)
+  MDE: 0.7899632449100897
+  power_at_delta: 0.9886458176085063
+  conclusion: true-scale effect of size 0.70 excluded
+  decision: true-scale effect of size 0.70 excluded (MDE 0.79, 95% CI 0.88 to 1.07)
   unadjusted: OR 2.085 [1.991, 2.184]
   stratified: OR 0.972 [0.881, 1.073]
   adjusted_smooth: OR 1.127 [1.065, 1.193]

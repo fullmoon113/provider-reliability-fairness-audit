@@ -1,5 +1,5 @@
 == mean age, outer vs middle
-tau^2 = 0.8122; LR p = 1.31e-103; Q p = 1.09e-55; median R = 0.111; M = 43.3% (eps 10%); eta_G = 0.395; eta_D = 0.365; r_hat = 89.9% (alpha_s 7.5%); branch = adjust; audit OR (stratified on n) = 0.958 [0.526, 1.743]; unadjusted 0.477; center 1.067; Prop. 1 0.432; power at OR 0.70 = 5.5%, MDE = 0.00662 -> inconclusive (MDE 0.01, 95% CI 0.53 to 1.74)
+tau^2 = 0.8122; LR p = 1.31e-103; Q p = 1.09e-55; median R = 0.111; M = 43.3% (eps 10%); eta_G = 0.395; eta_D = 0.365; r_hat = 89.9% (alpha_s 7.5%); branch = adjust; audit OR (stratified on n) = 0.958 [0.526, 1.743]; unadjusted 0.477; center 1.067; Prop. 1 0.432; delta_M = 0.960 (kappa 0.11); power at the margin delta_M = 5.2%, true-scale MDE = 0.00058 -> inconclusive (MDE 0.00, 95% CI 0.53 to 1.74)
   tau2: 0.8121832982448531
   p_Q: 1.0917357840580386e-55
   p_LR: 1.3106070862583103e-103
@@ -11,11 +11,11 @@ tau^2 = 0.8122; LR p = 1.31e-103; Q p = 1.09e-55; median R = 0.111; M = 43.3% (e
   phi: -0.14377579253660602
   r_hat: 0.8987025005912064
   predicted_OR: 0.4318841244183027
-  MDE: 0.006623565222267007
-  power_at_delta: 0.054552084536270834
+  MDE: 0.0005802726777145223
+  power_at_delta: 0.05205797506047816
   branch: adjust
   conclusion: inconclusive
-  decision: inconclusive (MDE 0.01, 95% CI 0.53 to 1.74)
+  decision: inconclusive (MDE 0.00, 95% CI 0.53 to 1.74)
   unadjusted: OR 0.477 [0.282, 0.805] p=0.0055
   stratified: OR 0.958 [0.526, 1.743] p=0.8874
   adjusted_smooth: OR 1.018 [0.566, 1.832] p=0.9521
@@ -24,7 +24,7 @@ tau^2 = 0.8122; LR p = 1.31e-103; Q p = 1.09e-55; median R = 0.111; M = 43.3% (e
   size_slope: OR 3.017 [2.222, 4.097] p=0.0000
   exact M: all providers 46.6%, fraud-labeled 43.3%, providers > 300 beneficiaries 41.7% (n=232), lambda(all) 0.067
 == mean age, top quartile
-tau^2 = 0.8122; LR p = 1.31e-103; Q p = 1.09e-55; median R = 0.111; M = 23.8% (eps 10%); eta_G = 0.258; eta_D = 0.365; r_hat = 56.2% (alpha_s 7.5%); branch = adjust; audit OR (stratified on n) = 0.789 [0.385, 1.616]; unadjusted 0.444; center 1.067; Prop. 1 0.506; power at OR 0.70 = 6.3%, MDE = 0.0489 -> inconclusive (MDE 0.05, 95% CI 0.39 to 1.62)
+tau^2 = 0.8122; LR p = 1.31e-103; Q p = 1.09e-55; median R = 0.111; M = 23.8% (eps 10%); eta_G = 0.258; eta_D = 0.365; r_hat = 56.2% (alpha_s 7.5%); branch = adjust; audit OR (stratified on n) = 0.789 [0.385, 1.616]; unadjusted 0.444; center 1.067; Prop. 1 0.506; delta_M = 0.903 (kappa 0.29); power at the margin delta_M = 5.9%, true-scale MDE = 0.0283 -> inconclusive (MDE 0.03, 95% CI 0.39 to 1.62)
   tau2: 0.8121832982448531
   p_Q: 1.0917357840580386e-55
   p_LR: 1.3106070862583103e-103
@@ -36,11 +36,11 @@ tau^2 = 0.8122; LR p = 1.31e-103; Q p = 1.09e-55; median R = 0.111; M = 23.8% (e
   phi: -0.0940573062813877
   r_hat: 0.5619287039426618
   predicted_OR: 0.5055851133998607
-  MDE: 0.048886261806445196
-  power_at_delta: 0.06264374365060564
+  MDE: 0.028256021227613563
+  power_at_delta: 0.059036026164430246
   branch: adjust
   conclusion: inconclusive
-  decision: inconclusive (MDE 0.05, 95% CI 0.39 to 1.62)
+  decision: inconclusive (MDE 0.03, 95% CI 0.39 to 1.62)
   unadjusted: OR 0.444 [0.228, 0.863] p=0.0166
   stratified: OR 0.789 [0.385, 1.616] p=0.5040
   adjusted_smooth: OR 0.807 [0.387, 1.682] p=0.5678
@@ -49,7 +49,7 @@ tau^2 = 0.8122; LR p = 1.31e-103; Q p = 1.09e-55; median R = 0.111; M = 23.8% (e
   size_slope: OR 3.017 [2.222, 4.097] p=0.0000
   exact M: all providers 30.9%, fraud-labeled 23.8%, providers > 300 beneficiaries 20.8% (n=232), lambda(all) 0.176
 == share female, outer vs middle
-tau^2 = 9.675e-05; LR p = 0.00155; Q p = 0.22; median R = 0.010; M = 49.4% (eps 10%); eta_G = 0.504; eta_D = 0.365; r_hat = 98.5% (alpha_s 7.5%); branch = adjust; audit OR (stratified on n) = 0.708 [0.363, 1.382]; unadjusted 0.220; center 0.640; Prop. 1 0.328; power at OR 0.70 = 5.0%, MDE = 4.05e-25 -> inconclusive (MDE 0.00, 95% CI 0.36 to 1.38)
+tau^2 = 9.675e-05; LR p = 0.00155; Q p = 0.22; median R = 0.010; M = 49.4% (eps 10%); eta_G = 0.504; eta_D = 0.365; r_hat = 98.5% (alpha_s 7.5%); branch = adjust; audit OR (stratified on n) = 0.708 [0.363, 1.382]; unadjusted 0.220; center 0.640; Prop. 1 0.328; delta_M = 0.996 (kappa 0.01); power at the margin delta_M = 5.0%, true-scale MDE = 4.34e-39 -> inconclusive (MDE 0.00, 95% CI 0.36 to 1.38)
   tau2: 9.674766460693637e-05
   p_Q: 0.22022603828406692
   p_LR: 0.0015484793315254828
@@ -59,8 +59,8 @@ tau^2 = 9.675e-05; LR p = 0.00155; Q p = 0.22; median R = 0.010; M = 49.4% (eps 
   eta_D: 0.36478871069828134
   r_hat: 0.9848243647586106
   predicted_OR: 0.32844573251073444
-  MDE: 4.0491810478510115e-25
-  power_at_delta: 0.05003204727945735
+  MDE: 4.335581473121369e-39
+  power_at_delta: 0.05001044844860577
   branch: adjust
   conclusion: inconclusive
   decision: inconclusive (MDE 0.00, 95% CI 0.36 to 1.38)

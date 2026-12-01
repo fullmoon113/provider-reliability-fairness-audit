@@ -1,0 +1,40 @@
+== (a) primary, mean age, outer vs middle: 500 bootstrap draws
+  point: tau2 0.8122  M 43.3%  r_hat 89.9%  delta_M 0.960  kappa 0.11  branch adjust
+  tau^2: 95% interval [0.679, 0.9318]
+  M (%): 95% interval [42.5, 44.47]
+  r_hat (%): 95% interval [87.13, 91.82]
+  delta_M: 95% interval [0.9532, 0.9669]
+  kappa: 95% interval [0.09442, 0.1342]
+  share of draws with M <= 10%: 0.0%; with r_hat <= 7.5%: 0.0%; branch shares: adjust 100%
+== (b) primary, mean age, top quartile: 500 bootstrap draws
+  point: tau2 0.8122  M 23.8%  r_hat 56.2%  delta_M 0.903  kappa 0.29  branch adjust
+  tau^2: 95% interval [0.6951, 0.9395]
+  M (%): 95% interval [23.16, 24.62]
+  r_hat (%): 95% interval [51.18, 59.34]
+  delta_M: 95% interval [0.8953, 0.9187]
+  kappa: 95% interval [0.2377, 0.31]
+  share of draws with M <= 10%: 0.0%; with r_hat <= 7.5%: 0.0%; branch shares: adjust 100%
+== (c) primary, share female, outer vs middle: 500 bootstrap draws
+  point: tau2 9.675e-05  M 49.4%  r_hat 98.5%  delta_M 0.996  kappa 0.01  branch adjust
+  tau^2: 95% interval [2.358e-05, 0.0001666]
+  M (%): 95% interval [48.85, 49.95]
+  r_hat (%): 95% interval [97.93, 98.38]
+  delta_M: 95% interval [0.9925, 0.9977]
+  kappa: 95% interval [0.006387, 0.02119]
+  share of draws with M <= 10%: 0.0%; with r_hat <= 7.5%: 0.0%; branch shares: adjust 87%, decline to partition 13%
+== (d) CMS Internal Medicine, share female, outer vs middle: 100 bootstrap draws
+  point: tau2 0.008415  M 20.1%  r_hat 100.0%  delta_M 0.842  kappa 0.48  branch adjust
+  tau^2: 95% interval [0.008315, 0.008491]
+  M (%): 95% interval [20.03, 20.22]
+  r_hat (%): 95% interval [100, 100]
+  delta_M: 95% interval [0.8401, 0.8417]
+  kappa: 95% interval [0.4831, 0.4885]
+  share of draws with M <= 10%: 0.0%; with r_hat <= 7.5%: 0.0%; branch shares: adjust 100%
+== (e) CMS Internal Medicine, mean age, outer vs middle: 100 bootstrap draws
+  point: tau2 12.13  M 14.5%  r_hat 100.0%  delta_M 0.808  kappa 0.60  branch adjust
+  tau^2: 95% interval [12, 12.21]
+  M (%): 95% interval [14.49, 14.61]
+  r_hat (%): 95% interval [100, 100]
+  delta_M: 95% interval [0.8035, 0.8051]
+  kappa: 95% interval [0.6078, 0.6133]
+  share of draws with M <= 10%: 0.0%; with r_hat <= 7.5%: 0.0%; branch shares: adjust 100%

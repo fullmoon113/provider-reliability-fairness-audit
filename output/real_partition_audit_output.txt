@@ -1,0 +1,137 @@
+providers 1,105,159; excluded on or after 2023-01-01: all types 416, fraud-related types 164; sigma_w (mean age) = 12.524
+== (f) all exclusion types, detector T1, partition outer, m = 416
+tau^2 = 19.65; LR p = 0; Q p = 0; median R = 0.953; M = 15.5% (eps 10%); eta_G = 0.042; eta_D = 0.466; r_hat = 6.8% (alpha_s 7.5%); branch = adjust; audit OR (stratified on n) = 1.608 [0.856, 3.023]; unadjusted 2.481; center 0.316; Prop. 1 1.112; delta_M = 0.830 (kappa 0.52); power at the margin delta_M = 8.9%, true-scale MDE = 0.178 -> inconclusive (MDE 0.18, 95% CI 0.86 to 3.02)
+  tau2: 19.65146022493579
+  median_R: 0.9530446855045901
+  M: 0.15474158653846154
+  eta_G: 0.04168343191618633
+  eta_D: 0.46552520806142555
+  r_hat: 0.06769984145707025
+  branch: adjust
+  predicted_OR: 1.1123997868507185
+  delta_M: 0.8297150998369662
+  kappa: 0.5233697894879338
+  MDE: 0.17844092233316644
+  conclusion: inconclusive
+  unadjusted: OR 2.481 [1.417, 4.346] p=0.0015
+  stratified: OR 1.608 [0.856, 3.023] p=0.1404
+  center: OR 0.316 [0.164, 0.608] p=0.0006
+== (f) all exclusion types, detector T1, partition top, m = 416
+tau^2 = 19.65; LR p = 0; Q p = 0; median R = 0.953; M = 7.9% (eps 10%); eta_G = 0.026; eta_D = 0.466; r_hat = 5.7% (alpha_s 7.5%); branch = partition; audit OR (unadjusted) = 0.453 [0.223, 0.920]; unadjusted 0.453; center 0.316; Prop. 1 1.068; delta_M = 0.854 (kappa 0.44); power at the margin delta_M = 7.2%, true-scale MDE = 0.101 -> inconclusive (MDE 0.10, 95% CI 0.22 to 0.92)
+  tau2: 19.65146022493579
+  median_R: 0.9530446855045901
+  M: 0.07853365384615385
+  eta_G: 0.02562561136181116
+  eta_D: 0.46552520806142555
+  r_hat: 0.05665039475611
+  branch: partition
+  predicted_OR: 1.0679391848786677
+  delta_M: 0.8542858732472703
+  kappa: 0.44154880429291604
+  MDE: 0.1008314775204447
+  conclusion: inconclusive
+  unadjusted: OR 0.453 [0.223, 0.920] p=0.0286
+  stratified: OR 0.637 [0.289, 1.406] p=0.2638
+  center: OR 0.316 [0.164, 0.608] p=0.0006
+== (f) all exclusion types, detector T2, partition outer, m = 416
+tau^2 = 19.65; LR p = 0; Q p = 0; median R = 0.953; M = 15.5% (eps 10%); eta_G = 0.042; eta_D = 0.220; r_hat = 5.4% (alpha_s 7.5%); branch = adjust; audit OR (stratified on n) = 1.064 [0.653, 1.735]; unadjusted 1.317; center 0.555; Prop. 1 1.046; delta_M = 0.818 (kappa 0.56); power at the margin delta_M = 12.7%, true-scale MDE = 0.288 -> inconclusive (MDE 0.29, 95% CI 0.65 to 1.74)
+  tau2: 19.65146022493579
+  median_R: 0.9530446855045901
+  M: 0.15474158653846154
+  eta_G: 0.04168343191618633
+  eta_D: 0.22021705371514533
+  r_hat: 0.053953540216073737
+  branch: adjust
+  predicted_OR: 1.0458354672642909
+  delta_M: 0.8184092757831603
+  kappa: 0.5618357380255947
+  MDE: 0.28847802821888585
+  conclusion: inconclusive
+  unadjusted: OR 1.317 [0.834, 2.081] p=0.2371
+  stratified: OR 1.064 [0.653, 1.735] p=0.8030
+  center: OR 0.555 [0.335, 0.920] p=0.0225
+== (f) all exclusion types, detector T2, partition top, m = 416
+tau^2 = 19.65; LR p = 0; Q p = 0; median R = 0.953; M = 7.9% (eps 10%); eta_G = 0.026; eta_D = 0.220; r_hat = 5.1% (alpha_s 7.5%); branch = partition; audit OR (unadjusted) = 0.537 [0.297, 0.970]; unadjusted 0.537; center 0.555; Prop. 1 1.028; delta_M = 0.821 (kappa 0.55); power at the margin delta_M = 10.0%, true-scale MDE = 0.217 -> inconclusive (MDE 0.22, 95% CI 0.30 to 0.97)
+  tau2: 19.65146022493579
+  median_R: 0.9530446855045901
+  M: 0.07853365384615385
+  eta_G: 0.02562561136181116
+  eta_D: 0.22021705371514533
+  r_hat: 0.0514912609271153
+  branch: partition
+  predicted_OR: 1.0284171760171612
+  delta_M: 0.8209413743380835
+  kappa: 0.5531747689583392
+  MDE: 0.21729075219914584
+  conclusion: inconclusive
+  unadjusted: OR 0.537 [0.297, 0.970] p=0.0391
+  stratified: OR 0.641 [0.339, 1.211] p=0.1785
+  center: OR 0.555 [0.335, 0.920] p=0.0225
+== (g) fraud-related exclusion types, detector T1, partition outer, m = 164
+tau^2 = 19.65; LR p = 0; Q p = 0; median R = 0.953; M = 15.2% (eps 10%); eta_G = 0.044; eta_D = 0.452; r_hat = 5.7% (alpha_s 7.5%); branch = adjust; audit OR (stratified on n) = 1.255 [0.482, 3.270]; unadjusted 1.769; center 0.324; Prop. 1 1.111; delta_M = 0.812 (kappa 0.58); power at the margin delta_M = 7.1%, true-scale MDE = 0.0956 -> inconclusive (MDE 0.10, 95% CI 0.48 to 3.27)
+  tau2: 19.65146022493579
+  median_R: 0.9530446855045901
+  M: 0.15167682926829268
+  eta_G: 0.04437105645320194
+  eta_D: 0.4523881747550793
+  r_hat: 0.057061735685007664
+  branch: adjust
+  predicted_OR: 1.111029173187806
+  delta_M: 0.8123109660818711
+  kappa: 0.5828053035674547
+  MDE: 0.09558653888462312
+  conclusion: inconclusive
+  unadjusted: OR 1.769 [0.760, 4.119] p=0.1858
+  stratified: OR 1.255 [0.482, 3.270] p=0.6464
+  center: OR 0.324 [0.117, 0.897] p=0.0301
+== (g) fraud-related exclusion types, detector T1, partition top, m = 164
+tau^2 = 19.65; LR p = 0; Q p = 0; median R = 0.953; M = 7.7% (eps 10%); eta_G = 0.027; eta_D = 0.452; r_hat = 5.3% (alpha_s 7.5%); branch = partition; audit OR (unadjusted) = 0.310 [0.089, 1.086]; unadjusted 0.310; center 0.324; Prop. 1 1.067; delta_M = 0.827 (kappa 0.53); power at the margin delta_M = 6.0%, true-scale MDE = 0.0344 -> inconclusive (MDE 0.03, 95% CI 0.09 to 1.09)
+  tau2: 19.65146022493579
+  median_R: 0.9530446855045901
+  M: 0.07714939024390244
+  eta_G: 0.027276757748075704
+  eta_D: 0.4523881747550793
+  r_hat: 0.0526628467669618
+  branch: partition
+  predicted_OR: 1.0671727871440138
+  delta_M: 0.8273493143122123
+  kappa: 0.5313753854634095
+  MDE: 0.03443715918292059
+  conclusion: inconclusive
+  unadjusted: OR 0.310 [0.089, 1.086] p=0.0671
+  stratified: OR 0.414 [0.097, 1.773] p=0.2427
+  center: OR 0.324 [0.117, 0.897] p=0.0301
+== (g) fraud-related exclusion types, detector T2, partition outer, m = 164
+tau^2 = 19.65; LR p = 0; Q p = 0; median R = 0.953; M = 15.2% (eps 10%); eta_G = 0.044; eta_D = 0.193; r_hat = 5.1% (alpha_s 7.5%); branch = adjust; audit OR (stratified on n) = 0.917 [0.447, 1.883]; unadjusted 1.090; center 0.342; Prop. 1 1.038; delta_M = 0.795 (kappa 0.64); power at the margin delta_M = 9.6%, true-scale MDE = 0.203 -> inconclusive (MDE 0.20, 95% CI 0.45 to 1.88)
+  tau2: 19.65146022493579
+  median_R: 0.9530446855045901
+  M: 0.15167682926829268
+  eta_G: 0.04437105645320194
+  eta_D: 0.19282479804374122
+  r_hat: 0.05116324556750576
+  branch: adjust
+  predicted_OR: 1.0381447009400722
+  delta_M: 0.7947933738465109
+  kappa: 0.6439283418245125
+  MDE: 0.20260409259645823
+  conclusion: inconclusive
+  unadjusted: OR 1.090 [0.539, 2.203] p=0.8106
+  stratified: OR 0.917 [0.447, 1.883] p=0.8132
+  center: OR 0.342 [0.146, 0.798] p=0.0130
+== (g) fraud-related exclusion types, detector T2, partition top, m = 164
+tau^2 = 19.65; LR p = 0; Q p = 0; median R = 0.953; M = 7.7% (eps 10%); eta_G = 0.027; eta_D = 0.193; r_hat = 5.0% (alpha_s 7.5%); branch = partition; audit OR (unadjusted) = 0.440 [0.170, 1.141]; unadjusted 0.440; center 0.342; Prop. 1 1.024; delta_M = 0.793 (kappa 0.65); power at the margin delta_M = 7.6%, true-scale MDE = 0.123 -> inconclusive (MDE 0.12, 95% CI 0.17 to 1.14)
+  tau2: 19.65146022493579
+  median_R: 0.9530446855045901
+  M: 0.07714939024390244
+  eta_G: 0.027276757748075704
+  eta_D: 0.19282479804374122
+  r_hat: 0.050438720702354715
+  branch: partition
+  predicted_OR: 1.0237047027815012
+  delta_M: 0.7930245435625894
+  kappa: 0.6501749323832257
+  MDE: 0.12308080447769149
+  conclusion: inconclusive
+  unadjusted: OR 0.440 [0.170, 1.141] p=0.0913
+  stratified: OR 0.507 [0.188, 1.369] p=0.1684
+  center: OR 0.342 [0.146, 0.798] p=0.0130

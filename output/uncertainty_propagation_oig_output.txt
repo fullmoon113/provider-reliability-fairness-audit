@@ -1,0 +1,16 @@
+== (f) OIG exclusions, T1, top quartile: 200 bootstrap draws (2331 s)
+  point: tau2 19.65  M 7.9%  r_hat 5.7%  delta_M 0.854  kappa 0.44  branch partition
+  tau^2: 95% interval [19.6, 19.71]
+  M (%): 95% interval [7.586, 8.088]
+  r_hat (%): 95% interval [6.008, 6.02]
+  delta_M: 95% interval [0.8053, 0.835]
+  kappa: 95% interval [0.5057, 0.6071]
+  share of draws with M <= 10%: 100.0%; with r_hat <= 7.5%: 100.0%; branch shares: partition 100%
+== (g) OIG fraud-related exclusions, T1, top quartile: 200 bootstrap draws (2156 s)
+  point: tau2 19.65  M 7.7%  r_hat 5.3%  delta_M 0.827  kappa 0.53  branch partition
+  tau^2: 95% interval [19.59, 19.71]
+  M (%): 95% interval [7.335, 8.123]
+  r_hat (%): 95% interval [5.404, 5.408]
+  delta_M: 95% interval [0.7979, 0.8417]
+  kappa: 95% interval [0.4831, 0.6331]
+  share of draws with M <= 10%: 100.0%; with r_hat <= 7.5%: 100.0%; branch shares: partition 100%
