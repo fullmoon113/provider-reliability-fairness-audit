@@ -1,4 +1,4 @@
-"""Builds supplement.tex (Tables S1-S46 and Figures S1-S3) from saved outputs and recorded run numbers.
+"""Builds supplement.tex (Tables S1-S47 and Figures S1-S3) from saved outputs and recorded run numbers.
 Table ids inside this script are internal; FIRST_CITED at the end renumbers them into the order of first citation in the main text.
 Usage: python make_supplement.py OUTDIR   (then run pdflatex twice in OUTDIR)"""
 import sys, re
@@ -641,6 +641,17 @@ if _f.exists():
      f'Exploratory screen, not a systematic review: records found by web search on 30 November to 1 December 2026 (queries on hospital-, facility-, school- and area-level fairness or disparity audits), opened one at a time; the retrieved text (abstract or full text) was read through an automated page-extraction step and coded by one person, with no second coder and no database search (PubMed, ACM DL, IEEE Xplore and Google Scholar were not reachable). Of {len(_R)} records opened, {len(_R) - len(_na)} were assessed, {len(_inc)} defined groups by a unit-level or area-level aggregate (denominator $N={len(_inc)}$), {_yes("min_unit_size_rule")} stated or applied a minimum number of cases per unit for the aggregate ($k={_yes("min_unit_size_rule")}$) and {_yes("reliability_assessed")} assessed the reliability of the aggregate ($j={_yes("reliability_assessed")}$). Coding rules: ``minimum unit size\'\' requires a stated minimum denominator for the aggregate (a covariate for bed count does not count); ``reliability\'\' requires a reliability, intraclass or precision measure of the aggregate itself (confidence intervals of outcomes do not count). The sample is dominated by papers that the search reached, so the counts describe this sample, not the literature; the file output/t33\\_extraction.csv holds the fields for each record.',
      ['\\#','Reference','Group-defining attribute','Unit sizes reported','Minimum unit size','Reliability assessed'], _rows,
      spec='rp{3.6cm}p{3.6cm}p{2.6cm}p{2.4cm}p{2.0cm}', small='\\scriptsize', need=30)
+_pcf = OUTD / 'positive_control_cms.csv'
+if _pcf.exists():
+    _P = pd.read_csv(_pcf); _rows = []
+    for (_a, _d), _g in _P.groupby(['attr', 'det'], sort=False):
+        _rows.append(f'{"Mean patient age" if _a == "mean age" else "Share of female beneficiaries"}, screening model {_d}')
+        for _, r in _g.iterrows():
+            _rows.append([f'{r.OR_true:.2f}', f'{r.median_kappa:.2f}', f'{r.P_supported:.1f}', f'{r.P_true:.1f}', f'{r.P_meas:.1f}', f'{r.P_inconcl:.1f}',
+                          f'{r.unadj_rej:.1f}', f'{r.spline_rej:.1f}', f'{r.exactn_rej:.1f}', f'{r.oracle_strat_rej:.1f}', f'{r.center_rej:.1f}'])
+    tab(47, 'Positive control on the panel sizes of Medicare Internal Medicine',
+     f'Detection is simulated and every other input is taken from the 2021--2022 Medicare panel (script positive\\_control\\_cms.py): the real panel sizes of the 84,859 Internal Medicine providers with more than ten beneficiaries, the trend of mean age in log panel size, the within-provider standard deviation of age (paired-year estimate) and, for the share of female beneficiaries, the Stage 0 estimates of the real audit (Table 5(d)). A true odds ratio of detection is planted on the outer quartiles of the true composition; detection depends on log panel size with the slope observed in Medicare (--1.41 per SD for T1, --0.75 for T2) and 10\\% of providers are detected at a true odds ratio of 1. {int(_P.reps.iloc[0])} replicates per cell. Conclusions of Algorithm 1: shares of replicates (\\%) with attribution supported, true-scale effect of size 0.70 excluded, measured-partition effect excluded only, inconclusive. Rejection rates (\\%) at the 5\\% level of the unadjusted, spline-adjusted and exact-$n$ stratified audits, and of the stratified audit on the true groups (oracle); center: rejection rate of the split at the median. $\\kappa$: median share of the planted effect that survives on the measured groups. Rows without a conclusion total are declined or not assessable.',
+     ['True OR','$\\kappa$','Supp.','Excl.','Meas.','Inconcl.','Unadj.','Spline','Exact $n$','Oracle','Center'], _rows, spec='rrrrrrrrrrr', small='\\scriptsize', need=30)
 w('\\Needspace{20\\baselineskip}\\subsection*{Figure S1. The aggregation mechanism in CMS claims}\n\\begin{center}\\includegraphics[width=\\textwidth]{fig4.png}\\end{center}\n(a) The year-over-year standard deviation of a provider\'s measured mean age falls about fivefold from the smallest to the largest panel-size band, in two disjoint year pairs. (b) Within each of the eight largest specialties, the year-over-year correlation of measured mean age is lower in the bottom panel-size quartile than in the top quartile (2021--2022; 2018--2019 in Table S26). CRNA, certified registered nurse anesthetist.\n')
 w('\\Needspace{24\\baselineskip}\\subsection*{Figure S2. Stage 0 and Algorithm 1 as a flowchart}\n\\begin{center}\\includegraphics[width=0.78\\textwidth]{fig_flow.png}\\end{center}\nStage 0 (completeness gate, boundary test, reliability, expected misclassification, predicted spurious-disparity rate) decides whether the audit partitions on the observed attribute or stratifies on exact panel size; Stages 1 to 4 are the evidence chain of Section III-B, and the decision rule ends in one of four conclusions. $\\epsilon$ is the tolerated expected misclassification.\n')
 if (OUT / 'fig_funnel_cms.png').exists():
@@ -648,7 +659,7 @@ if (OUT / 'fig_funnel_cms.png').exists():
 w('\\end{document}')
 # Renumber the tables into the order of first citation in the main text. The ids used above are internal;
 # FIRST_CITED lists them in the order the main text first cites them .
-FIRST_CITED = [6, 21, 26, 19, 22, 31, 14, 18, 20, 24, 10, 8, 2, 30, 1, 15, 5, 23, 27, 3, 28, 17, 29, 13, 7, 9, 12, 4, 25, 16, 11, 32, 35, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46]
+FIRST_CITED = [6, 21, 26, 19, 22, 31, 14, 18, 20, 24, 10, 8, 2, 30, 1, 15, 5, 23, 27, 3, 28, 17, 29, 13, 7, 9, 12, 4, 25, 16, 11, 32, 35, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47]
 NEWNO = {old_: i + 1 for i, old_ in enumerate(FIRST_CITED)}
 _txt = '\n'.join(out)
 _parts = re.split(r'(?=\\Needspace\{\d+\\baselineskip\}\n\\subsection\*\{Table S\d+\.)', _txt)
