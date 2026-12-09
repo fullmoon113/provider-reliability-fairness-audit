@@ -1467,6 +1467,34 @@ Exploratory screen, not a systematic review: records found by web search on 30 N
 32 & Health Affairs 2021;40: doi 10.1377/hlthaff.2021.01448 &  &  &  &  \\
 33 & Health Affairs 2021;40: doi 10.1377/hlthaff.2021.01594 &  &  &  &  \\
 \bottomrule\end{tabular}\end{center}
+\Needspace{30\baselineskip}
+\subsection*{Table S47. Positive control on the panel sizes of Medicare Internal Medicine}
+Detection is simulated and every other input is taken from the 2021--2022 Medicare panel (script positive\_control\_cms.py): the real panel sizes of the 84,859 Internal Medicine providers with more than ten beneficiaries, the trend of mean age in log panel size, the within-provider standard deviation of age (paired-year estimate) and, for the share of female beneficiaries, the Stage 0 estimates of the real audit (Table 5(d)). A true odds ratio of detection is planted on the outer quartiles of the true composition; detection depends on log panel size with the slope observed in Medicare (--1.41 per SD for T1, --0.75 for T2) and 10\% of providers are detected at a true odds ratio of 1. 200 replicates per cell. Conclusions of Algorithm 1: shares of replicates (\%) with attribution supported, true-scale effect of size 0.70 excluded, measured-partition effect excluded only, inconclusive. Rejection rates (\%) at the 5\% level of the unadjusted, spline-adjusted and exact-$n$ stratified audits, and of the stratified audit on the true groups (oracle); center: rejection rate of the split at the median. $\kappa$: median share of the planted effect that survives on the measured groups. Rows without a conclusion total are declined or not assessable.
+
+\begin{center}\scriptsize
+\begin{tabular}{rrrrrrrrrrr}\toprule
+True OR & $\kappa$ & Supp. & Excl. & Meas. & Inconcl. & Unadj. & Spline & Exact $n$ & Oracle & Center \\ \midrule
+\multicolumn{11}{l}{\emph{Mean patient age, screening model T1}} \\
+1.00 & 0.61 & 0.0 & 100.0 & 0.0 & 0.0 & 100.0 & 5.0 & 4.0 & 4.5 & 100.0 \\
+0.85 & 0.60 & 0.0 & 100.0 & 0.0 & 0.0 & 100.0 & 94.0 & 93.5 & 100.0 & 100.0 \\
+0.70 & 0.60 & 0.0 & 5.5 & 94.5 & 0.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 \\
+0.50 & 0.59 & 0.0 & 0.0 & 0.0 & 100.0 & 33.0 & 100.0 & 100.0 & 100.0 & 100.0 \\
+\multicolumn{11}{l}{\emph{Mean patient age, screening model T2}} \\
+1.00 & 0.65 & 0.0 & 100.0 & 0.0 & 0.0 & 100.0 & 3.5 & 3.5 & 7.0 & 100.0 \\
+0.85 & 0.65 & 0.0 & 100.0 & 0.0 & 0.0 & 88.0 & 97.5 & 97.5 & 100.0 & 100.0 \\
+0.70 & 0.65 & 0.0 & 4.5 & 95.5 & 0.0 & 52.0 & 100.0 & 100.0 & 100.0 & 100.0 \\
+0.50 & 0.65 & 0.0 & 0.0 & 0.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 \\
+\multicolumn{11}{l}{\emph{Share of female beneficiaries, screening model T1}} \\
+1.00 & 0.43 & 4.0 & 0.0 & 96.0 & 0.0 & 100.0 & 4.5 & 4.5 & 4.5 & 4.0 \\
+0.85 & 0.43 & 71.5 & 0.0 & 28.5 & 0.0 & 100.0 & 77.5 & 77.5 & 100.0 & 8.0 \\
+0.70 & 0.42 & 96.0 & 0.0 & 4.0 & 0.0 & 100.0 & 99.5 & 99.5 & 100.0 & 3.5 \\
+0.50 & 0.41 & 93.0 & 0.0 & 4.5 & 2.5 & 84.0 & 100.0 & 100.0 & 100.0 & 7.0 \\
+\multicolumn{11}{l}{\emph{Share of female beneficiaries, screening model T2}} \\
+1.00 & 0.50 & 4.5 & 8.5 & 87.0 & 0.0 & 100.0 & 5.0 & 4.5 & 4.0 & 4.0 \\
+0.85 & 0.49 & 83.0 & 0.0 & 17.0 & 0.0 & 92.5 & 89.0 & 88.0 & 100.0 & 5.0 \\
+0.70 & 0.49 & 95.0 & 0.0 & 5.0 & 0.0 & 4.5 & 100.0 & 100.0 & 100.0 & 5.0 \\
+0.50 & 0.49 & 94.0 & 0.0 & 1.5 & 4.5 & 100.0 & 100.0 & 100.0 & 100.0 & 6.0 \\
+\bottomrule\end{tabular}\end{center}
 \Needspace{20\baselineskip}\subsection*{Figure S1. The aggregation mechanism in CMS claims}
 \begin{center}\includegraphics[width=\textwidth]{fig4.png}\end{center}
 (a) The year-over-year standard deviation of a provider's measured mean age falls about fivefold from the smallest to the largest panel-size band, in two disjoint year pairs. (b) Within each of the eight largest specialties, the year-over-year correlation of measured mean age is lower in the bottom panel-size quartile than in the top quartile (2021--2022; 2018--2019 in Table S3). CRNA, certified registered nurse anesthetist.

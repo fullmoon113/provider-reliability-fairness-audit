@@ -8,7 +8,7 @@ Writes reports/T13_refs.csv with the columns key, doi, status (match / mismatch 
 import csv, re, sys, difflib, time
 from pathlib import Path
 R = Path(__file__).resolve().parents[1]
-tex = Path(sys.argv[1]).read_text(); offline = '--offline' in sys.argv
+tex = Path(sys.argv[1]).read_text(encoding='utf-8'); offline = '--offline' in sys.argv
 mailto = sys.argv[sys.argv.index('--mailto') + 1] if '--mailto' in sys.argv else ''
 items = [(m.group(1), re.sub(r'\s+', ' ', m.group(2)).strip()) for m in re.finditer(r'\\bibitem\{([^}]*)\}(.*?)(?=\\bibitem|\\end\{thebibliography\})', tex, re.S)]
 clean = lambda s: re.sub(r'[^a-z0-9 ]', '', re.sub(r'\\[a-zA-Z]+|[{}\\\'"`]', '', s).lower())
@@ -38,7 +38,7 @@ for i, (key, e) in enumerate(items, 1):
                     if yr and str(yr) not in e: issues.append(f'year {yr} not in entry')
                     if vol and not re.search(r'vol\. ' + re.escape(str(vol)) + r'\b', e): issues.append(f'volume {vol} not in entry')
                     if pg and pg.split('-')[0] not in e: issues.append(f'first page {pg.split("-")[0]} not in entry')
-                    if j and difflib.SequenceMatcher(None, clean(j), clean(e)).find_longest_match(0, len(clean(j)), 0, len(clean(e))).size < min(8, len(clean(j))): issues.append(f'journal "{j}" not found in entry')
+                    if j and difflib.SequenceMatcher(None, clean(j), clean(e), autojunk=False).find_longest_match(0, len(clean(j)), 0, len(clean(e))).size < min(8, len(clean(j))): issues.append(f'journal "{j}" not found in entry')
                     row['status'] = 'mismatch' if issues else 'match'; row['details'] = '; '.join(issues)
             else:
                 r = requests.get('https://api.crossref.org/works', params={'query.bibliographic': e[:300], 'rows': 1}, headers=hdr, timeout=30)
@@ -50,7 +50,7 @@ for i, (key, e) in enumerate(items, 1):
             row['status'] = 'not_found'; row['details'] = repr(ex)[:120]
     bad += row['status'] == 'mismatch'; rows.append(row)
 (R / 'reports').mkdir(exist_ok=True)
-with open(R / 'reports' / 'T13_refs.csv', 'w', newline='') as f:
+with open(R / 'reports' / 'T13_refs.csv', 'w', newline='', encoding='utf-8') as f:
     wr = csv.DictWriter(f, fieldnames=list(rows[0])); wr.writeheader(); wr.writerows(rows)
 from collections import Counter
 print(len(rows), 'entries;', dict(Counter(r['status'] for r in rows)))

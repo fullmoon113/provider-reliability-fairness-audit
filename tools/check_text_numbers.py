@@ -7,6 +7,12 @@ from pathlib import Path
 R = Path(__file__).resolve().parents[1]; OUT = R / 'output'
 main = Path(sys.argv[1]).read_text() if len(sys.argv) > 1 else (R / 'paper' / 'main.tex').read_text()
 main = re.sub(r'\\(?:mbox|mathrm|textit)\{([^}]*)\}', r'\1', main).replace('\\%', '%').replace('~', ' ')
+
+def PC(attr, orr, det='T1', **kw):
+    """Regex of one row of output/positive_control_cms.csv (Table 6); kw: column index -> required text (columns: 7 supported, 8 true, 9 meas, 10 inconcl, 13 unadj, 14 exact-n, 17 oracle)."""
+    f = ['[^,\n]*'] * 21; f[0], f[1], f[2], f[3] = attr, det, re.escape(orr), '200'
+    for k, v in kw.items(): f[int(k[1:])] = re.escape(v)
+    return ','.join(f)
 C = [
  # IV-D (sampling error alone) and Section IV-C
  ('13 beneficiaries against 47', 'cw_text_numbers_output.txt', r'ext median 13\.0 mid 47\.0'),
@@ -33,6 +39,18 @@ C = [
  ('in 5.2% and 0.5%', 'prop2_check_output.txt', r'posterior draw partition \(known tau\)\s+[\d.]+ [\d.]+ [\d.]+\s+5\.20[\s\S]*posterior probability, no size term \(known tau\)\s+[\d.]+ [\d.]+ [\d.]+\s+0\.45'),
  ('86.4% for the observed partition', 'noisy_sd0.9.txt', r'86\.4%'),
  # abstract and Table 3
+
+ # IV-I positive control (Table 6)
+ ('84,859 Internal Medicine providers of the 2021--2022 Medicare panel (median 218 beneficiaries)', 'positive_control_cms_output.txt', r'84859 providers, median n = 218'),
+ ('within-provider SD of 12.8 years', 'positive_control_cms_output.txt', r'sigma_w = 12\.79'),
+ ('rejects in 4.0% and 4.5%', 'positive_control_cms.csv', PC('mean age', '1.0', c14='4.0') + r'[\s\S]*' + PC('female', '1.0', c14='4.5')),
+ ('rejects in 93.5% (mean age) and 77.5% (share female)', 'positive_control_cms.csv', PC('mean age', '0.85', c14='93.5') + r'[\s\S]*' + PC('female', '0.85', c14='77.5')),
+ ('and at 0.70 in 100% and 99.5%', 'positive_control_cms.csv', PC('mean age', '0.7', c14='100.0') + r'[\s\S]*' + PC('female', '0.7', c14='99.5')),
+ ('supports attribution in 4.0% of null replicates, in 71.5% at 0.85 and in 96.0% at 0.70', 'positive_control_cms.csv', PC('female', '1.0', c7='4.0') + r'[\s\S]*' + PC('female', '0.85', c7='71.5') + r'[\s\S]*' + PC('female', '0.7', c7='96.0')),
+ ('supports attribution in no replicate at any effect size', 'positive_control_cms.csv', PC('mean age', '1.0', c7='0.0') + r'[\s\S]*' + PC('mean age', '0.85', c7='0.0') + r'[\s\S]*' + PC('mean age', '0.7', c7='0.0') + r'[\s\S]*' + PC('mean age', '0.5', c7='0.0')),
+ ('measured partition in 94.5% of replicates and at the true scale in 5.5%', 'positive_control_cms.csv', PC('mean age', '0.7', c8='5.5', c9='94.5')),
+ ('correlation 0.36', 'COMPUTED2', r'0\.36'),
+ ('96% of replicates for the share of female beneficiaries', 'positive_control_cms.csv', PC('female', '0.7', c7='96.0')),
 ]
 bad = 0
 for tok, files, rx in C:
@@ -43,6 +61,10 @@ for tok, files, rx in C:
         d = load(); pr = d.groupby(pd.qcut(d.TotalUniqueBene, 4, labels=False, duplicates='drop')).Fraud.mean() * 100
         from decimal import Decimal, ROUND_HALF_UP
         h = lambda x: str(Decimal(repr(round(float(x), 9))).quantize(Decimal('0.01'), ROUND_HALF_UP)); txt = h(pr.iloc[0]) + ' ' + h(pr.iloc[-1]); fs = []
+    if files == 'COMPUTED2':      # correlation of mean age with log panel size among the Internal Medicine providers of the 2021-2022 panel
+        import pandas as pd, numpy as np
+        pn = pd.read_csv(R / 'data' / 'cms_2021_2022_merged.csv.gz'); pn = pn[pn.Rndrng_Prvdr_Type_22 == 'Internal Medicine']
+        txt = f"{np.corrcoef(pn.Bene_Avg_Age_22, np.log(pn.Tot_Benes_22))[0, 1]:.2f}"; fs = []
     for f in fs:
         p = OUT / f
         if p.exists(): txt += p.read_text(errors='ignore') + '\n'
