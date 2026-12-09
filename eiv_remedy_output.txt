@@ -1,0 +1,44 @@
+
+=== true between-provider SD 0.9; true age effect: none (null); 2000 replicates ===
+tau^2 estimates (true 0.810): DerSimonian-Laird median 0.808 (IQR 0.760-0.860); unweighted moment median 0.789 (IQR 0.267-1.324)
+estimator                 median OR      [2.5%, 97.5%]  p<0.05 (%)
+naive                         0.436     [0.263, 0.781]        84.8
+adj. size                     1.018     [0.560, 2.024]         5.9
+RC                            1.000     [0.839, 1.190]         0.4
+RC + size                     1.002     [0.674, 1.687]         4.8
+RC, moment tau2               1.017    [0.741, 13.601]        15.3
+RC + size, moment tau2        1.019     [0.687, 6.859]         4.6
+oracle                        1.003     [0.606, 1.657]         4.7
+
+=== true between-provider SD 0.9; true age effect: OR 0.70 in outer true quartiles; 2000 replicates ===
+tau^2 estimates (true 0.810): DerSimonian-Laird median 0.809 (IQR 0.761-0.857); unweighted moment median 0.753 (IQR 0.231-1.361)
+estimator                 median OR      [2.5%, 97.5%]  p<0.05 (%)
+naive                         0.427     [0.260, 0.696]        91.1
+adj. size                     0.967     [0.536, 1.787]         6.2
+RC                            0.984     [0.838, 1.159]         1.1
+RC + size                     0.961     [0.667, 1.468]         5.5
+RC, moment tau2               1.009    [0.729, 12.145]        19.6
+RC + size, moment tau2        0.974     [0.672, 3.217]         6.0
+oracle                        0.738     [0.451, 1.209]        23.7
+
+=== true between-provider SD 1.65; true age effect: none (null); 2000 replicates ===
+tau^2 estimates (true 2.722): DerSimonian-Laird median 2.717 (IQR 2.619-2.823); unweighted moment median 2.734 (IQR 2.170-3.285)
+estimator                 median OR      [2.5%, 97.5%]  p<0.05 (%)
+naive                         0.577     [0.346, 0.961]        55.1
+adj. size                     1.005     [0.568, 1.793]         4.2
+RC                            1.002     [0.831, 1.194]         0.5
+RC + size                     1.005     [0.704, 1.471]         3.9
+RC, moment tau2               1.008     [0.806, 1.288]         3.4
+RC + size, moment tau2        1.006     [0.706, 1.492]         4.0
+oracle                        0.997     [0.600, 1.638]         4.2
+
+=== true between-provider SD 1.65; true age effect: OR 0.70 in outer true quartiles; 2000 replicates ===
+tau^2 estimates (true 2.722): DerSimonian-Laird median 2.716 (IQR 2.616-2.815); unweighted moment median 2.759 (IQR 2.202-3.316)
+estimator                 median OR      [2.5%, 97.5%]  p<0.05 (%)
+naive                         0.542     [0.330, 0.910]        67.5
+adj. size                     0.912     [0.529, 1.667]         7.2
+RC                            0.957     [0.801, 1.156]         2.1
+RC + size                     0.915     [0.659, 1.351]         8.6
+RC, moment tau2               0.960     [0.775, 1.253]         5.6
+RC + size, moment tau2        0.916     [0.661, 1.355]         8.6
+oracle                        0.739     [0.451, 1.177]        23.8

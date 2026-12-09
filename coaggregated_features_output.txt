@@ -1,0 +1,37 @@
+Within-provider correlation of beneficiary age with each co-aggregated feature (provider-mean centered; 363300 provider-beneficiary pairs)
+  female    rho_b = +0.095; beneficiary-level SD 0.494
+  chronic   rho_b = +0.063; beneficiary-level SD 2.354
+  deceased  rho_b = +0.008; beneficiary-level SD 0.090
+  female: true between-provider SD 0.010; fitted gamma2 (detection on std. provider mean, labeled providers) -0.568
+  chronic: true between-provider SD 0.286; fitted gamma2 (detection on std. provider mean, labeled providers) +1.453
+  deceased: true between-provider SD 0.000; fitted gamma2 (detection on std. provider mean, labeled providers) +0.146
+
+Type I error (%) at no age effect on detection, true age SD 0.9 years, 506 labeled providers, 2000 replicates (Monte Carlo SE about 0.5 points)
+ feature  rho_b  gamma2  reps  outer_unadj  outer_exact  top_unadj  top_exact
+  female   0.00   -0.00  2000        86.90         4.50      52.40       4.85
+  female   0.00   -0.57  2000        86.45         5.25      51.95       4.60
+  female   0.00   -1.14  2000        85.75         4.90      52.55       4.45
+  female   0.09   -0.57  2000        84.85         5.90      55.15       4.65
+  female   0.09   -1.14  2000        86.40         4.65      59.40       5.25
+  female   0.19   -0.57  2000        85.35         5.35      60.65       7.35
+  female   0.19   -1.14  2000        86.20         4.70      67.30       7.25
+ chronic   0.00    0.00  2000        86.95         6.40      53.30       4.25
+ chronic   0.00    1.45  2000        86.70         5.35      51.45       5.15
+ chronic   0.00    2.91  2000        82.80         5.65      48.30       4.50
+ chronic   0.06    1.45  2000        85.15         4.45      45.70       4.15
+ chronic   0.06    2.91  2000        82.50         5.05      38.35       4.95
+ chronic   0.13    1.45  2000        84.85         5.65      39.10       4.80
+ chronic   0.13    2.91  2000        81.65         4.35      28.95       7.80
+deceased   0.00    0.00  2000        86.40         4.10      53.50       5.10
+deceased   0.00    0.15  2000        87.35         4.70      49.70       4.85
+deceased   0.00    0.29  2000        86.75         5.65      52.50       5.55
+deceased   0.01    0.15  2000        87.75         4.25      52.15       4.80
+deceased   0.01    0.29  2000        86.30         4.85      53.00       5.30
+deceased   0.02    0.15  2000        86.90         3.90      51.25       4.70
+deceased   0.02    0.29  2000        86.95         5.40      52.55       5.70
+
+Table 1 rows 1-2 with and without the three co-aggregated features in the detector (class-weighted logistic regression, 506 labeled providers)
+  all 13 features                                                top quartile     unadjusted OR 0.444 (p 0.0166); log-n adjusted OR 0.807 (p 0.568); exact-n (20 strata) CMH p 0.504
+  all 13 features                                                outer vs middle  unadjusted OR 0.477 (p 0.0055); log-n adjusted OR 1.018 (p 0.952); exact-n (20 strata) CMH p 0.887
+  without FemaleRatio, AvgChronicCondCount, DeceasedRatio        top quartile     unadjusted OR 0.355 (p 0.0016); log-n adjusted OR 0.622 (p 0.189); exact-n (20 strata) CMH p 0.166
+  without FemaleRatio, AvgChronicCondCount, DeceasedRatio        outer vs middle  unadjusted OR 0.360 (p 0.0001); log-n adjusted OR 0.729 (p 0.280); exact-n (20 strata) CMH p 0.165

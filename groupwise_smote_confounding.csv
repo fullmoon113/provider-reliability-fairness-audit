@@ -1,0 +1,4 @@
+Sensitive attribute,Unadjusted OR,Unadjusted p,Volume-adjusted OR,Volume-adjusted p,Interpretation
+Extreme age-mix (Q1+Q4),0.462,0.0070,0.823,0.5325,Confounded
+High-elderly-serving (top 25%),0.386,0.0068,0.615,0.1941,Confounded
+High-minority-serving (top 25%),1.317,0.4509,1.532,0.2627,Not significant

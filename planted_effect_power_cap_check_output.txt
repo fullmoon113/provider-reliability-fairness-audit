@@ -1,0 +1,13 @@
+Rejection rate (%): type I error at OR_true = 1.0, power otherwise; branch shares and unconditional conclusions of Algorithm 1 (%); procedure_rej = share of replicates with p < 0.05 among those not declined
+ tau  OR_true  rho audit  reps  br_partition  br_adjust  br_decline_partition  P_supported  P_noeffect  P_measonly  P_inconclusive  naive_rej  adjusted_rej  stratified_rej  shrunken_rej  RC_rej  RCnosize_rej  postdraw_rej  procedure_rej  oracle_rej
+ 3.5      0.7  0.0 large   600           0.0      100.0                   0.0         41.8         1.8        50.0             6.3       99.2          49.7            44.5          46.2    63.7          48.5          29.2           44.5        92.7
+ 4.8      0.7  0.0 large   600           0.0      100.0                   0.0         54.2         3.3        37.3             5.2       97.5          61.7            57.3          60.8    77.5          61.5          44.5           57.3        93.8
+ 3.5      0.7  0.2 large   600           0.0      100.0                   0.0          8.3         0.8        53.7            37.2       95.0          47.0            41.5          40.0    60.2          18.3          14.5           41.5        80.2
+ 4.8      0.7  0.2 large   600           0.0      100.0                   0.0          7.7         3.5        35.3            53.5       86.2          64.0            58.0          59.7    77.0          34.0          24.3           58.0        76.5
+
+Median odds ratio
+ tau  OR_true  rho audit  kappa_med  deltaM_med  naive_or  adjusted_or  stratified_or  shrunken_or  RC_or  RCnosize_or  postdraw_or  procedure_or  oracle_or
+3.47      0.7 0.00 large      0.508       0.834     0.673        0.827          0.834        0.832  0.878        0.919        0.884         0.834      0.738
+4.85      0.7 0.00 large      0.612       0.804     0.716        0.806          0.804        0.805  0.868        0.907        0.849         0.804      0.734
+3.47      0.7 0.24 large      0.502       0.836     0.725        0.833          0.837        0.841  0.884        0.947        0.932         0.837      0.784
+4.85      0.7 0.24 large      0.611       0.804     0.758        0.800          0.802        0.805  0.870        0.930        0.891         0.802      0.792
