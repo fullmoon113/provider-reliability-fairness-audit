@@ -7,7 +7,7 @@ authors:
     given-names: Moonsung
   - family-names: Yang
     given-names: Jinhong
-version: "1.6"
+version: "1.7"
 license: MIT
 repository-code: "https://github.com/fullmoon113/provider-reliability-fairness-audit"
 # After the Zenodo release add:  doi: 10.5281/zenodo.<version DOI>   and   date-released: <YYYY-MM-DD>

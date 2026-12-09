@@ -46,6 +46,7 @@ CORE = [
     ('prop2_check.py', [], reps, None),
     ('eiv_remedy.py', [], reps, None),
     ('planted_effect_power.py', [], reps, None),
+    ('positive_control_cms.py', [], {'SIM_REPS': '10'} if QUICK else {'SIM_REPS': '200'}, None),   # positive control on the panel sizes of Medicare Internal Medicine (Table 6, Table S47); about 50 minutes with 2 processes
     ('stepwise_size_adjustment.py', [], reps, None),
     ('noisy_attribute_comparison.py', [], reps, None),
     ('cms_coupling_check.py', [], {}, None),

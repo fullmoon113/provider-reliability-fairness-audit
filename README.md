@@ -122,6 +122,7 @@ for the primary dataset.
 | `tools/check_consistency.py`, `tools/check_refs.py` | Consistency checks of manuscript, supplement and repository (labels, supplement table citations, title, abstract length, Table 5 against `numbers.json`); Crossref check of the reference list (needs network) |
 | `run_all.py` | One command for every step above that its inputs allow |
 | `src/planted_effect_power.py`, `src/eiv_remedy.py` | Type I error and power with a planted true effect; errors-in-variables and regression-calibration comparison (Table S24) |
+| `src/positive_control_cms.py` | Positive control of Algorithm 1 on the real panel sizes of Medicare Internal Medicine (2021-2022 panel in `data/`; detection simulated, true odds ratio planted): Table 6 of the paper, Table S47; `SIM_REPS` (default 250; 200 reported), `DETECTORS`, `ATTRS`, `NPROC`; `tools/make_table6.py` prints the rows of Table 6 |
 
 Scripts `refit_sweep.py`, `fpr_class_weighting.py`, `pooled_smote_no_resampling.py`, `fpr_by_strategy.py` and
 `make_figures_1_2.py` (and `prespecified_partitions.py`) load one another by file name; keep them together in `src/`.
