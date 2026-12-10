@@ -1,1 +1,0 @@
-Internal Medicine providers 84859; mu 74.10; tau2 12.23; sigma_w 12.52; share inside the sampling-only funnel 46.3%; quartile cut-offs 72.0, 76.0
