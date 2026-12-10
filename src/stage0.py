@@ -22,8 +22,8 @@ blank, q_max  boolean column of units whose defining count is blank (suppressed)
 Decision rule (Algorithm 1). tau^2 is estimated by REML and tested against zero with the boundary likelihood-ratio test (50:50 chi-square mixture, 5%); Cochran's Q is
 reported but does not decide. If tau^2 = 0 is not rejected the audit declines to partition. Otherwise the audit partitions on the observed attribute when M <= eps and
 r_hat <= alpha_s, and else uses the odds ratio on the observed attribute stratified on exact panel size (Mantel-Haenszel; 20 quantile strata of panel size when fewer than 2,000
-units are audited), reported with the unadjusted estimate, the center split and the gap that Proposition 1 predicts. Every branch ends in one of four conclusions:
-'attribution supported' (the 95% CI of the estimate excludes 1 and the center split is null); 'true-scale effect of size delta excluded' (the 90% CI lies inside
+units are audited), reported with the unadjusted estimate, the center split (computed in both branches) and the gap that Proposition 1 predicts. Unless the audit declines to partition or is not assessable, every branch ends in one of four conclusions:
+'attribution supported' (the estimate is significant at level 0.05 and the unadjusted center split is not significant at level 0.05); 'true-scale effect of size delta excluded' (the 90% CI lies inside
 (delta_M, 1/delta_M), the equivalence margin on the scale of the measured partition, and kappa >= kappa_min); 'measured-partition effect of size delta excluded;
 true-scale effect not assessable' (the 90% CI lies inside (delta, 1/delta) only); or 'inconclusive'.  delta_M is the odds ratio that a true effect delta takes on the measured
 partition under the estimator of the audit (attenuated_margin: expected counts under the Stage 0 model), kappa = log delta_M / log delta.  The true-scale minimum

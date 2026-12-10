@@ -1,5 +1,5 @@
 """Fig. S3: funnel of provider mean patient age against panel size for the Medicare Internal Medicine providers (2022), with the quartile cut-offs, the sampling funnel
-(mu +- 1.96 sigma_w / sqrt(n)) and the funnel widened by the between-provider variance (+- 1.96 sqrt(tau^2 + sigma_w^2/n)), for the specialty of the flag-rate audit (T02/T46).
+(mu +- 1.96 sigma_w / sqrt(n)) and the funnel widened by the between-provider variance (+- 1.96 sqrt(tau^2 + sigma_w^2/n)), for the specialty of the flag-rate audit.
 Usage: python src/make_fig_funnel_cms.py CMS2022_EXTRACT.csv.gz"""
 import sys; sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
 import numpy as np, pandas as pd

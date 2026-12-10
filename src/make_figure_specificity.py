@@ -21,7 +21,7 @@ plt.rcParams.update({
     'figure.dpi': 150, 'savefig.dpi': 300, 'font.family': 'DejaVu Sans'
 })
 
-pf = pd.read_csv(DATA/"provider_features_FINAL.csv")
+pf = pd.read_csv(DATA/"provider_features.csv")
 feats = ['IP_UniqueBene','IP_AvgReimbursed','IP_AvgLOS','IP_AvgDiagCodes','IP_UniqueAttPhysician',
          'OP_AvgReimbursed','OP_AvgDiagCodes','OP_UniqueAttPhysician','TotalUniqueBene',
          'FemaleRatio','AvgChronicCondCount','DeceasedRatio','ClaimsPerBene']

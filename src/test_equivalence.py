@@ -1,4 +1,4 @@
-"""Pearson chi-square, Wald, likelihood-ratio and Firth penalized-likelihood tests of the group effect in the null simulation (reviewer R1-m2; Table S4 columns).
+"""Pearson chi-square, Wald, likelihood-ratio and Firth penalized-likelihood tests of the group effect in the null simulation (Table S4 columns).
 Corollary 1(c) uses the Pearson chi-square test of the 2 x 2 table of group by detection (statistic m * phi^2, local alternative); the audits in the paper use the Wald test of a logistic regression.
 This script simulates the null model of Section IV-D (true provider SD tau, measured age with sampling error, detection depending on panel size only, no age effect) at several numbers of
 labeled providers m and reports the share of replicates in which each test rejects at 5%, the mean smallest expected cell count, and the agreement (share of replicates in which the Pearson

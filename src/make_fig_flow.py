@@ -1,4 +1,4 @@
-"""Flowchart of Stage 0 and Algorithm 1 (Fig. S2; reviewer R3-M2c).  Usage: python src/make_fig_flow.py -> output/fig_flow.png"""
+"""Flowchart of Stage 0 and Algorithm 1 (Fig. S2).  Usage: python src/make_fig_flow.py -> output/fig_flow.png"""
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, Polygon

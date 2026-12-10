@@ -1,4 +1,4 @@
-"""Multiplicity across the Medicare flag-rate audits (reviewer R2-m5).  Reads output/flag_rate_observed.csv (96 audits: 8 specialties x 6 attributes x 2 screening models; 78 fail Stage 0)
+"""Multiplicity across the Medicare flag-rate audits.  Reads output/flag_rate_observed.csv (96 audits: 8 specialties x 6 attributes x 2 screening models; 78 fail Stage 0)
 and counts the audits whose gap is significant at the 5% level before and after Holm (familywise error) and Benjamini-Hochberg (false discovery rate) correction, for the unadjusted test,
 the spline-adjusted test, the exact-panel-size (Mantel-Haenszel) test and the center-split test, separately for the two screening models and over all audits on failing attributes.
 Policy stated in the paper: Algorithm 1 is a per-audit decision rule and the audits of Table 6 are descriptive, so no conclusion rests on a single significance test; this script shows

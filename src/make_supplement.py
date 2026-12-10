@@ -6,7 +6,7 @@ from pathlib import Path
 import pandas as pd, numpy as np
 HERE = Path(__file__).resolve().parent; OUT = HERE.parent / 'output'
 D = Path(sys.argv[1]) if len(sys.argv) > 1 else Path('.')
-REPO_REF = 54   # number of the repository entry in the reference list of the main text (last item); tools/check_consistency.py verifies it
+REPO_REF = 57   # number of the repository entry in the reference list of the main text (last item); tools/check_consistency.py verifies it
 out = []
 def w(s=''): out.append(s)
 def tab(num, title, note, header, rows, spec=None, small='\\small', after='', need=None, resize=False):
@@ -239,11 +239,27 @@ tab(12, 'External check against the OIG exclusion list (LEIE)',
   ['Size slope of the flag among excluded providers, per SD of log panel size', f'${float(_slf.group(1)):.2f}$ [${float(_slf.group(2)):.2f}$, ${float(_slf.group(3)):.2f}$], $p={float(_slf.group(4)):.3f}$'.replace('$-', '$-'), '--'],
   ['Age included as an input: extreme age-mix, unadjusted', _or(_bif, 'outer quartiles', 'unadjusted'), '--'],
   ['Age included, adjusted for log panel size', _or(_bif, 'outer quartiles', r'adj\. panel size'), '--']],
- spec='p{6.4cm}p{3.6cm}p{4.4cm}', after='Where age is not an input to the detection model, the reference run shows no significant disparity by age-mix; where it is an input, one appears. The size slope among excluded providers is small and depends on the random seed of the model fit: it is nominally significant in the reference run and between $-0.18$ and $+0.10$ across seeds 1 to 20, so no size dependence of the flag against real labels is established by this check. Restricting the exclusion list to fraud-related types gives the same pattern (no significant disparity with age withheld, a nominal one with age as an input), with wide intervals, because only 164 providers remain. The label itself depends on unit size, because large billers are investigated more often, so the check cannot separate detection bias from label bias. All values come from the software environment pinned in the repository ['+str(REPO_REF)+']; across the 20 seeds the conclusions do not change. Script: \\texttt{leie\\_cms\\_check.py} (\\texttt{LEIE\\_SEED}, \\texttt{LEIE\\_SEED\\_ONLY}).')
+ spec='p{6.4cm}p{3.6cm}p{4.4cm}', after='Where age is not an input to the detection model, the reference run, which ranks flags over all providers, shows no significant disparity by age-mix; where it is an input, one appears. With flags ranked within specialty (T1 and T2, as in Section IV-G; lower panel), unadjusted gaps against the 416 exclusions are significant for T1 in the outer-versus-middle and top-quartile partitions and for T2 in the top quartile; none of the eight audits is significant after stratification on panel size. In the reference run the size slope among excluded providers is small and depends on the random seed of the model fit: it is nominally significant in the reference run and between $-0.18$ and $+0.10$ across seeds 1 to 20. With flags ranked within specialty (lower panel), detection depends on panel size more steeply ($\\eta_D$ 0.47 for T1 and 0.22 for T2 against the 416 exclusions, against 0.37 in the primary dataset). Restricting the exclusion list to fraud-related types gives the same pattern (no significant disparity with age withheld, a nominal one with age as an input), with wide intervals, because only 164 providers remain. The label itself depends on unit size, because large billers are investigated more often, so the check cannot separate detection bias from label bias. All values come from the software environment pinned in the repository ['+str(REPO_REF)+']. Script: \\texttt{leie\\_cms\\_check.py} (\\texttt{LEIE\\_SEED}, \\texttt{LEIE\\_SEED\\_ONLY}).')
 _lc = (OUT / 'leie_composition_output.txt').read_text()
 _ln = _re2.search(r'dated 2023 or later: ([\d,]+); with an NPI: ([\d,]+) \(([\d.]+)%\)', _lc)
 _lt = {k: (int(n), float(pc)) for k, n, pc in _re2.findall(r'^\s+(1128\w+): (\d+) \(([\d.]+)%\)', _lc, _re2.M)}
 w(f'Composition of the 416 matched exclusions by statutory basis: {_lt["1128b4"][1]:.1f}\\% license revocation or suspension (1128(b)(4)), {_lt["1128a1"][1]:.1f}\\% program-related conviction (1128(a)(1)), {_lt["1128a4"][1]:.1f}\\% felony conviction for controlled substances (1128(a)(4)) and {_lt["1128a3"][1]:.1f}\\% felony health-care fraud conviction (1128(a)(3)); the remaining bases account for the rest (\\texttt{{src/leie\\_composition.py}}). Of {_ln.group(1)} LEIE records dated 2023 or later, {_ln.group(2)} ({_ln.group(3)}\\%) carry an NPI, so the label covers a selected part of all exclusions.\n')
+_ra = _json.loads((OUT / 'numbers.json').read_text())
+def _pf(p): return '$<0.001$' if p < 0.001 else (f'{p:.4f}' if p < 0.01 else f'{p:.3f}')
+def _orc(d, p=True): return f'{d["OR"]:.2f} [{d["lo"]:.2f}, {d["hi"]:.2f}]' + (f'; {_pf(d["p"])}' if p else '')
+_prow = []
+for _lab, _nm in (('(f)', '416'), ('(g)', '164')):
+    for _det in ('T1', 'T2'):
+        for _part in ('outer', 'top'):
+            _d = next(v for k, v in _ra.items() if k.startswith('real_partition_audit.' + _lab) and f'detector {_det}, partition {_part}' in k)
+            _est = _d['stratified'] if _d['branch'] == 'adjust' else _d['unadjusted']
+            _prow.append([f'{_nm}, {_det}, ' + ('outer vs middle' if _part == 'outer' else 'top quartile'), f'{100*_d["M"]:.1f}', _d['branch'], _orc(_est, False), _orc(_d['unadjusted']), _orc(_d['stratified']), _orc(_d['center']), f'{_d["predicted_OR"]:.3f}', _d['conclusion']])
+_ph = ['Exclusions (n), model, partition', '$M$ (\\%)', 'Branch', 'Audit estimate', 'Unadjusted', 'Stratified on $n$', 'Split at the center', 'Prop.~1', 'Conclusion']
+w('\\Needspace{14\\baselineskip}'); w('\\textbf{Panel B. Flags ranked within specialty, as in the flag-rate audit (\\texttt{real\\_partition\\_audit.py}): odds ratio [95\\% CI]; $p$}')
+w('\\begin{center}\\footnotesize\\resizebox{\\textwidth}{!}{\\begin{tabular}{lcccccccc}\\toprule'); w(' & '.join(_ph) + r' \\ \midrule')
+for _r in _prow: w(' & '.join(_r) + r' \\')
+w('\\bottomrule\\end{tabular}}\\end{center}')
+w('Exclusions: 416 of all types, 164 fraud-related. Flags are ranked within specialty, as in Section IV-G. In the partition branch the audit estimate is the unadjusted one. All eight audits end inconclusive. The split at the center is significant for all four detector-label pairs, so attribution is withheld also in the two top-quartile audits of the 416 exclusions whose audit estimate is significant (T1, T2).\n')
 # S13
 import re as _re
 w('\\Needspace{14\\baselineskip}'); w('\\subsection*{Table S13. Errors-in-variables remedies and methods for noisy sensitive attributes, in simulation}')
@@ -330,7 +346,7 @@ ex = pd.read_csv(OUT / 'cms_exposure.csv'); ex['g'] = ex.gamma1.round(3)
 nm = {'All providers (pooled)':'All providers (pooled)','Certified Registered Nurse Anesthetist (CRNA)':'CRNA','Physical Therapist in Private Practice':'Physical therapist'}
 grid = [0.25, 0.5, 0.901, 1.213]
 w('\\Needspace{16\\baselineskip}'); w('\\subsection*{Table S18. Exposure to a spurious age disparity by size--detection slope}')
-w('Percentage of audits reporting a significant spurious age disparity when the true age effect is zero, by specialty, for audits of $m$ fraud-labeled providers (asymptotic Wald test). Panel sizes, $\\sigma_w$ and $\\tau$ come from CMS 2021--2022; the size--label slope (1.398) and the mean detection rate (0.88) come from the primary dataset, because CMS carries no fraud labels. The columns vary the size--detection slope in the model of the audited detector, in units of log odds per SD of log panel size (1.213 is the primary-dataset value). The two-sided rate depends on the magnitude of the slope; its sign sets the direction of the spurious gap (Proposition 1(iii)). The size slope of the flag among excluded providers in the LEIE check (Table S12) is $-0.25$ in the reference run and between $-0.18$ and $+0.10$ across 20 other seeds; the column for 0.25 is the upper end of the magnitudes seen.\n')
+w('Percentage of audits reporting a significant spurious age disparity when the true age effect is zero, by specialty, for audits of $m$ fraud-labeled providers (asymptotic Wald test). Panel sizes, $\\sigma_w$ and $\\tau$ come from CMS 2021--2022; the size--label slope (1.398) and the mean detection rate (0.88) come from the primary dataset, because CMS carries no fraud labels. The columns vary the size--detection slope in the model of the audited detector, in units of log odds per SD of log panel size (1.213 is the primary-dataset value). The two-sided rate depends on the magnitude of the slope; its sign sets the direction of the spurious gap (Proposition 1(iii)). The size slope of the flag among excluded providers in the LEIE check (Table S12) is $-0.25$ in the reference run and between $-0.18$ and $+0.10$ across 20 other seeds; the column for 0.25 is the upper end of the magnitudes seen when flags are ranked over all providers; with flags ranked within specialty, $\\eta_D$ against the same exclusions is 0.45 to 0.47 (Table 5(f), (g) of the main text), above the primary-dataset value of 0.365.\n')
 sub('Panel A. Audits of 10,000 fraud-labeled providers',['Group','$\\tau$']+[f'slope {g}' for g in grid],
     [[nm.get(r.group,r.group), f'{r.tau:.2f}'] + [f'{ex[(ex.group==r.group)&(ex.g==g)&(ex.m==10000)].sig_rate.iloc[0]:.1f}' for g in grid] for _, r in ex[(ex.g==0.25)&(ex.m==10000)].iterrows()])
 rows=[]
@@ -464,7 +480,7 @@ tab(31, 'Sensitivity of the conclusions of Algorithm 1 to its tolerances',
  ['Audit','Conclusion at the reference setting','Same conclusion','$M$ (\\%)','$\\hat r$ (\\%)'], _rows, spec='p{6.2cm}lccc')
 
 
-# S32-S34: tables added in the revision (src/coaggregated_features.py, src/strata_sensitivity.py, src/cms_gap_identity.py)
+# S32-S34: (src/coaggregated_features.py, src/strata_sensitivity.py, src/cms_gap_identity.py)
 _cg = pd.read_csv(OUT / 'coaggregated_features.csv'); _cgt = (OUT / 'coaggregated_features_output.txt').read_text()
 _rho = dict(re.findall(r'^\s+(female|chronic|deceased)\s+rho_b = ([+\-]\d\.\d{3})', _cgt, re.M))
 _nm = dict(female='Share female (FemaleRatio)', chronic='Chronic conditions (AvgChronicCondCount)', deceased='Share deceased (DeceasedRatio)')
@@ -525,7 +541,7 @@ for _n, (_title, _note, _tabular) in sorted(MOVED.items()):
     if _note: w(_note + '\n')
     w('\\begin{center}\\small\\resizebox{\\textwidth}{!}{' + _tabular + '}\\end{center}')
 
-# Tables S38-S39 (estimands and notation; added in the revision)
+# Tables S38-S39 (estimands and notation)
 tab(38, 'Estimand of each audit: fairness criterion, outcome, population and reported quantity',
  'Odds ratios compare the outer quartiles (or the top quartile) of the measured attribute with the rest of the audited units; all detection outcomes are out-of-fold predictions. The screening models T1 and T2 and the exclusion labels are stand-ins for an operational detector, not reproductions of one.',
  ['Audit (main text)','Fairness criterion','Outcome','Audited population','Estimand reported'],
@@ -556,7 +572,7 @@ tab(39, 'Notation',
  spec='p{5.6cm}p{10.4cm}', small='\\footnotesize')
 
 
-# Tables S40-S45 (added in the second revision; they read the output files of the scripts named in each note)
+# Tables S40-S45 (they read the output files of the scripts named in each note)
 import pandas as _pd
 OUTD = Path(__file__).resolve().parent.parent / 'output'
 def _txt(name): return (OUTD / name).read_text() if (OUTD / name).exists() else None
@@ -620,7 +636,7 @@ if _mc:
      ['Bootstrap','Difference','Before','After','Before minus after'], _rows, spec='llccc', small='\\footnotesize')
 
 import csv as _csv
-_f = OUT / 't33_extraction.csv'
+_f = OUT / 'audit_screen_extraction.csv'
 if _f.exists():
     _R = list(_csv.DictReader(open(_f)))
     def _e(x): return x.replace('&', '\\&').replace('%', '\\%').replace('_', '\\_').replace('>=', '$\\geq$').replace('~', '\\~{}')
@@ -638,7 +654,7 @@ if _f.exists():
     for r in _na:
         _rows.append([r['id'], _e(r['reference']), '', '', '', ''])
     tab(46, 'Screening of fairness and disparity audits for the practice of defining groups by unit-level aggregates',
-     f'Exploratory screen, not a systematic review: records found by web search on 30 November to 1 December 2026 (queries on hospital-, facility-, school- and area-level fairness or disparity audits), opened one at a time; the retrieved text (abstract or full text) was read through an automated page-extraction step and coded by one person, with no second coder and no database search (PubMed, ACM DL, IEEE Xplore and Google Scholar were not reachable). Of {len(_R)} records opened, {len(_R) - len(_na)} were assessed, {len(_inc)} defined groups by a unit-level or area-level aggregate (denominator $N={len(_inc)}$), {_yes("min_unit_size_rule")} stated or applied a minimum number of cases per unit for the aggregate ($k={_yes("min_unit_size_rule")}$) and {_yes("reliability_assessed")} assessed the reliability of the aggregate ($j={_yes("reliability_assessed")}$). Coding rules: ``minimum unit size\'\' requires a stated minimum denominator for the aggregate (a covariate for bed count does not count); ``reliability\'\' requires a reliability, intraclass or precision measure of the aggregate itself (confidence intervals of outcomes do not count). The sample is dominated by papers that the search reached, so the counts describe this sample, not the literature; the file output/t33\\_extraction.csv holds the fields for each record.',
+     f'Exploratory screen, not a systematic review: records found by web search on 30 November to 1 December 2026 (queries on hospital-, facility-, school- and area-level fairness or disparity audits), opened one at a time; the retrieved text (abstract or full text) was read through an automated page-extraction step and coded by one person, with no second coder and no database search (PubMed, ACM DL, IEEE Xplore and Google Scholar were not reachable). Of {len(_R)} records opened, {len(_R) - len(_na)} were assessed, {len(_inc)} defined groups by a unit-level or area-level aggregate (denominator $N={len(_inc)}$), {_yes("min_unit_size_rule")} stated or applied a minimum number of cases per unit for the aggregate ($k={_yes("min_unit_size_rule")}$) and {_yes("reliability_assessed")} assessed the reliability of the aggregate ($j={_yes("reliability_assessed")}$). Coding rules: ``minimum unit size\'\' requires a stated minimum denominator for the aggregate (a covariate for bed count does not count); ``reliability\'\' requires a reliability, intraclass or precision measure of the aggregate itself (confidence intervals of outcomes do not count). The sample is dominated by papers that the search reached, so the counts describe this sample, not the literature; the file output/audit\\_screen\\_extraction.csv holds the fields for each record.',
      ['\\#','Reference','Group-defining attribute','Unit sizes reported','Minimum unit size','Reliability assessed'], _rows,
      spec='rp{3.6cm}p{3.6cm}p{2.6cm}p{2.4cm}p{2.0cm}', small='\\scriptsize', need=30)
 _pcf = OUTD / 'positive_control_cms.csv'

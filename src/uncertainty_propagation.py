@@ -1,4 +1,4 @@
-"""Uncertainty of the Stage 0 quantities (reviewer R1-m1; Table 5 intervals).  M, r_hat, delta_M and kappa are functions of the estimated between-provider variance tau^2
+"""Uncertainty of the Stage 0 quantities (Table 5 intervals).  M, r_hat, delta_M and kappa are functions of the estimated between-provider variance tau^2
 (and of sigma_w).  Parametric bootstrap: the measured attribute of every unit is regenerated from the fitted model A_i = mu + sqrt(tau^2 + sigma_w^2/n_i) e_i (panel sizes, audited
 units and detection outcomes fixed), Stage 0 is rerun on each draw (REML, boundary test, M by simulation with B_INNER draws, eta_G, r_hat, attenuated margin), and the 2.5th and
 97.5th percentiles are reported.  sigma_w is estimated from about 10^5 individuals in the primary data and from the paired-year change of 10^5 providers in the CMS data, so its sampling error is

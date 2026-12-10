@@ -1,4 +1,4 @@
-"""Alternatives to the reliability check under the planted-effect simulation (reviewer R2-M6; Table S40).
+"""Alternatives to the reliability check under the planted-effect simulation (Table S40).
 Same data-generating process as planted_effect_power.py (primary or large audit; a true detection penalty with odds ratio OR_true is planted on the
 TRUE outer quartiles of the provider mean age A*; measured age A = A* + sampling error with SD sigma_w/sqrt(n); detection depends on panel size only when OR_true = 1).
 Alternatives, each analysed among the fraud-labeled providers by a Wald test of the group effect in a logistic regression of detection:

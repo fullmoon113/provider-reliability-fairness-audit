@@ -1,4 +1,4 @@
-"""Bootstrap intervals for the headline odds ratios that account for the dependence of out-of-fold predictions (reviewer R1-m5).
+"""Bootstrap intervals for the headline odds ratios that account for the dependence of out-of-fold predictions.
 The Wald interval of the audit treats the out-of-fold predictions of the 506 fraud-labeled providers as independent.  Here the whole pipeline is resampled: providers are drawn with
 replacement (5,410 of 5,410), folds are reassigned at random within class (5 folds), the class-weighted logistic regression is refitted to give new out-of-fold predictions, and the audit odds ratios
 of the outer-versus-middle partition (unadjusted and with log panel size) are recomputed among the fraud-labeled providers; the partition is formed on the resample.  Percentile 95% intervals.

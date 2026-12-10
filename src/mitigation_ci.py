@@ -1,4 +1,4 @@
-"""Intervals for the equalized-odds and demographic-parity differences before and after mitigation (reviewer R2-m4; Section IV-J).  Same pipeline as mitigation_burden.py
+"""Intervals for the equalized-odds and demographic-parity differences before and after mitigation (Section IV-J).  Same pipeline as mitigation_burden.py
 (class-weighted logistic regression, out-of-fold predictions; exponentiated-gradient reduction under an equalized-odds constraint on the outer-versus-middle age groups, eps 0.02, 30 draws
 of the randomized classifier, whose mean is reported).
  (1) prediction bootstrap: the 5,410 providers (506 fraud-labeled) are resampled with replacement (BOOT_P draws), the stored out-of-fold predictions are held fixed; the difference
