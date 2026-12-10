@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Consistency checker for manuscript, supplement and repository (T03).
+"""Consistency checker for manuscript, supplement and repository.
 Usage: python tools/check_consistency.py main.tex supplement.tex [main.aux]
 Checks: (1) undefined or duplicate \\label/\\ref; (2) supplement tables cited in the main text exist, and 'Table N of the main text'
 points at a table with the matching content keyword; (3) numeric [n] citations in the supplement lie inside the reference list;

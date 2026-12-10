@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Verify the reference list against Crossref (T13).  Needs network access and the 'requests' package.
+"""Verify the reference list against Crossref.  Needs network access and the 'requests' package.
 Usage: python tools/check_refs.py main.tex [--mailto you@example.org] [--offline]
 For every \\bibitem it extracts the DOI (if any), asks Crossref for title, journal, year, volume and pages, and compares them with
 the entry; entries without DOI are searched by their bibliographic string and the best candidate is listed.
-Writes reports/T13_refs.csv with the columns key, doi, status (match / mismatch / no_doi / not_found / offline), details and candidate.
+Writes output/reference_check.csv with the columns key, doi, status (match / mismatch / no_doi / not_found / offline), details and candidate.
 --offline only parses the list and writes the DOI inventory (no network).  Exit code 1 if a mismatch is found."""
 import csv, re, sys, difflib, time
 from pathlib import Path
@@ -50,7 +50,7 @@ for i, (key, e) in enumerate(items, 1):
             row['status'] = 'not_found'; row['details'] = repr(ex)[:120]
     bad += row['status'] == 'mismatch'; rows.append(row)
 (R / 'reports').mkdir(exist_ok=True)
-with open(R / 'reports' / 'T13_refs.csv', 'w', newline='', encoding='utf-8') as f:
+with open(R / 'output' / 'reference_check.csv', 'w', newline='', encoding='utf-8') as f:
     wr = csv.DictWriter(f, fieldnames=list(rows[0])); wr.writeheader(); wr.writerows(rows)
 from collections import Counter
 print(len(rows), 'entries;', dict(Counter(r['status'] for r in rows)))

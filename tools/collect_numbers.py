@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Collect the numbers that the manuscript quotes from the script outputs into output/numbers.json (T02).
+"""Collect the numbers that the manuscript quotes from the script outputs into output/numbers.json.
 Keys are  <source>.<audit label>.<quantity>.  Parsed sources: the 'key: value' blocks of algorithm1_table_output.txt,
 algorithm1_table_cms_output.txt and real_partition_audit_output.txt (one block per '== ' header), plus the worst type I error
 of strata_sensitivity_output.txt.  Run from the repository root:  python tools/collect_numbers.py"""
@@ -13,6 +13,8 @@ def summary(line):
     if m: out['delta_M'] = float(m.group(1)); out['kappa'] = float(m.group(2))
     m = re.search(r'LR p = ([\d.e+-]+)', line)
     if m: out['p_LR'] = float(m.group(1))
+    m = re.search(r'Q p = ([\d.e+-]+)', line)
+    if m: out['p_Q'] = float(m.group(1))
     m = re.search(r'power at the margin delta_M = ([\d.]+)%', line)
     if m: out['power_margin'] = float(m.group(1)) / 100
     return out

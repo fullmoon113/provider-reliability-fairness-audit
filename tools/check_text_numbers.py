@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Provenance check for numbers typed into the text (T02, hard-coded numbers).  Each claim is (token as it appears in the manuscript, output file, regex that must match in that file);
+"""Provenance check for numbers typed into the text (numbers typed into the text).  Each claim is (token as it appears in the manuscript, output file, regex that must match in that file);
 the check fails when the token is no longer in the manuscript or the regex no longer matches the output file (for example after a rerun that changed a number).
 Usage: python tools/check_text_numbers.py MAIN.tex"""
 import re, sys
@@ -51,6 +51,20 @@ C = [
  ('measured partition in 94.5% of replicates and at the true scale in 5.5%', 'positive_control_cms.csv', PC('mean age', '0.7', c8='5.5', c9='94.5')),
  ('correlation 0.36', 'COMPUTED2', r'0\.36'),
  ('96% of replicates for the share of female beneficiaries', 'positive_control_cms.csv', PC('female', '0.7', c7='96.0')),
+ ('detects 25.2% of them', 'leie_cms_check_output.txt', r'age excluded from model\] recall overall 0\.252'),
+ ('ranges from 0.98 to 1.66 across 20 seeds (median 1.30', 'leie_seeds_output.txt', r'"seed": 3,[^\n]*"or_unadj": 1\.6567[\s\S]*"seed": 12,[^\n]*"or_unadj": 0\.9763'),
+ ('2.48 (95% CI 1.42 to 4.35)', 'real_partition_audit_output.txt', r'unadjusted: OR 2\.481 \[1\.417, 4\.346\] p=0\.0015'),
+ ('0.45 (0.22 to 0.92)', 'real_partition_audit_output.txt', r'unadjusted: OR 0\.453 \[0\.223, 0\.920\] p=0\.0286'),
+ ('1.61 (0.86 to 3.02) and 0.64 (0.29 to 1.41)', 'real_partition_audit_output.txt', r'stratified: OR 1\.608 \[0\.856, 3\.023\][\s\S]*stratified: OR 0\.637 \[0\.289, 1\.406\]'),
+ ('(0.54, 0.30 to 0.97; 0.64, 0.34 to 1.21 after stratification)', 'real_partition_audit_output.txt', r'unadjusted: OR 0\.537 \[0\.297, 0\.970\][\s\S]*stratified: OR 0\.641 \[0\.339, 1\.211\]'),
+ ('(1.32, 0.83 to 2.08)', 'real_partition_audit_output.txt', r'unadjusted: OR 1\.317 \[0\.834, 2\.081\]'),
+ ('predicts odds ratios of only 1.11 and 1.07', 'real_partition_audit_output.txt', r'predicted_OR: 1\.112[\s\S]*predicted_OR: 1\.067'),
+ ('a median of 44% and 37% of the observed gap of each audit', 'cms_artifact_decomposition_output.txt', r'median of ratios, observed > 0\): 0\.44[\s\S]*median of ratios, observed > 0\): 0\.37'),
+ ('predicts 0.66 of the T1 gap, a beta-binomial model 0.63 (32 audits) and no parametric variant more than 0.73', 'cms_gap_identity_output.txt', r'P3_cc\s+n = 48;[^\n]*: 0\.66;[\s\S]*P4_cc\s+n = 32;[^\n]*: 0\.63;[\s\S]*P3_emp_cc\s+n = 48;[^\n]*: 0\.73;'),
+ ('20% for the age band 75--84 and 28% for dual eligibility', 'COMPUTED3', r'0\.20 0\.28'),
+ ('is 1.64 for T1 (correlation 0.32)', 'flag_rate_summary_2023.txt', r'\(P1\) log OR 1\.64, correlation 0\.32'),
+ ('0.94 for T2 (correlation 0.25)', 'flag_rate_summary_2023.txt', r'\(P1\) log OR 0\.94, correlation 0\.25'),
+ ('slopes for 2022 are 2.92 and 2.16', 'flag_rate_summary.txt', r'\(P1\) log OR 2\.92[\s\S]*\(P1\) log OR 2\.16'),
 ]
 bad = 0
 for tok, files, rx in C:
@@ -61,6 +75,10 @@ for tok, files, rx in C:
         d = load(); pr = d.groupby(pd.qcut(d.TotalUniqueBene, 4, labels=False, duplicates='drop')).Fraud.mean() * 100
         from decimal import Decimal, ROUND_HALF_UP
         h = lambda x: str(Decimal(repr(round(float(x), 9))).quantize(Decimal('0.01'), ROUND_HALF_UP)); txt = h(pr.iloc[0]) + ' ' + h(pr.iloc[-1]); fs = []
+    if files == 'COMPUTED3':      # median blank share of the defining count over the audits of T1: age band 75-84 and dual eligibility
+        import pandas as pd
+        g = pd.read_csv(OUT / 'cms_gap_identity.csv'); g = g[g.detector == 'T1'].groupby('attribute').q_blank.median()
+        txt = f"{g['age 75-84']:.2f} {g['dual-eligible']:.2f}"; fs = []
     if files == 'COMPUTED2':      # correlation of mean age with log panel size among the Internal Medicine providers of the 2021-2022 panel
         import pandas as pd, numpy as np
         pn = pd.read_csv(R / 'data' / 'cms_2021_2022_merged.csv.gz'); pn = pn[pn.Rndrng_Prvdr_Type_22 == 'Internal Medicine']
