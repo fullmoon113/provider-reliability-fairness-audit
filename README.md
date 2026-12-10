@@ -72,11 +72,11 @@ for the primary dataset.
 | `src/make_figures_1_2.py` | Fig. 1 (causal graph, `output/fig1.png`) |
 | `src/make_fig2_cw.py` | Fig. 2 (detection rate and panel size by age quartile, `output/fig2.png`) |
 | `src/make_null_sim_csv.py`, `src/make_fig_null.py` | Fig. 3 (null-simulation distribution, 5,000 replicates; `output/fig3.png`) |
-| `src/make_figure_cms.py` | Fig. 4 (CMS replication, `output/fig4.png`; reads `data/cms_*.csv.gz`) |
-| `src/make_fig_exposure.py` | Fig. 5 (exposure by specialty, `output/fig5.png`; reads `output/cms_exposure.csv`) |
-| `src/stage0.py` | Importable Stage 0 check and Algorithm 1: `stage0_reliability(df, unit, attr, partition)` returns REML tau^2 with the boundary likelihood-ratio test, per-unit reliability, expected misclassification M, the exact-n stratified estimate, the minimum detectable effect and the conclusion (attribution supported, no effect of size delta, or inconclusive) |
+| `src/make_figure_cms.py` | Fig. S1 (CMS replication, `output/fig4.png`; reads `data/cms_*.csv.gz`) |
+| `src/make_fig_exposure.py` | Plot of the exposure table (Table S8; `output/fig5.png`, which is not a figure of the paper; reads `output/cms_exposure.csv`) |
+| `src/stage0.py` | Importable Stage 0 check and Algorithm 1: `stage0_reliability(df, unit, attr, partition)` returns REML tau^2 with the boundary likelihood-ratio test and Cochran's Q, per-unit reliability, expected misclassification M, the stratified estimate, the minimum detectable effect and one of six outcomes: attribution supported; true-scale effect of size delta excluded; measured-partition effect excluded with the true scale not assessable; inconclusive; decline to partition (tau^2 not separated from zero); not assessable (suppression) |
 | `src/exact_n_summary.py`, `src/stepwise_size_adjustment.py` | Negative control of the size adjustment in the flag-rate audits (T1 flags depend on provider type and panel size only) and simulation of size adjustments when detection depends on size through a step function (Table S25, Panel E) |
-| `src/supplement_runs.py`, `src/sim_panelB.py`, `src/supp_moved.py`, `src/make_supplement.py` | Supplement Tables S1 to S45 and Figures S1 and S2: re-runs of selected tables, slope sweep for the null-simulation sensitivity table (Panel B), recorded numbers of the tables moved from the main text; `make_supplement.py OUTDIR` assembles `supplement.tex` from the saved outputs (the exposure table reads `output/cms_exposure.csv`) |
+| `src/supplement_runs.py`, `src/sim_panelB.py`, `src/supp_moved.py`, `src/make_supplement.py` | Supplement Tables S1 to S47 and Figures S1 to S3: re-runs of selected tables, slope sweep for the null-simulation sensitivity table (Panel B), recorded numbers of the tables moved from the main text; `make_supplement.py OUTDIR` assembles `supplement.tex` from the saved outputs (the exposure table reads `output/cms_exposure.csv`) |
 | `src/audit_common.py`, `src/simparams.py` | Shared helpers; `STRATEGY=class_weight` (default, primary) or `group_smote` selects the training strategy and the matching simulation coefficients |
 | `src/primary_cw.py`, `src/table4_cw.py`, `src/cw_text_numbers.py` | Primary results under class weighting: detection disparity, specificity of the attenuation, flagging among negatives, fairness and mitigation, shrinkage, partitions and Holm, thresholds, functional forms |
 | `src/variance_component_inference.py` | REML tau^2, profile interval, Cochran Q and boundary LRT (Stage 0) |
@@ -84,7 +84,7 @@ for the primary dataset.
 | `src/prop1_analytic.py` | Analytic prediction of Proposition 1 for the outer, top-quartile and median partitions |
 | `src/ablation_size_features.py` | Training without panel-size features (13/10/8 features) for the three classifiers |
 | `src/cms_stage0_sweep.py` | Stage 0 for 14 aggregate attributes in CMS files, by panel-size band (11-20, 21-50, 51-100, 101-200, 201-500, 501+) and within specialty (`--zero` sets suppressed counts to 0) |
-| `src/cms_exposure.py` | Probability that an audit of m fraud-labeled providers reports a spurious disparity, by specialty, for a grid of size-detection slopes (Fig. 5, Table S8) |
+| `src/cms_exposure.py` | Probability that an audit of m fraud-labeled providers reports a spurious disparity, by specialty, for a grid of size-detection slopes (Table S8) |
 | `src/leie_cms_check.py` | External check on CMS providers later excluded in the OIG LEIE list, including the size slope of the flag among excluded providers (Table S27; needs the LEIE file, see `data/DATA.md`). `LEIE_TYPES=1128a1,1128a3,1128b1,1128b7` restricts the exclusion types to fraud-related ones (`output/leie_cms_check_fraudtypes_output.txt`) |
 | `src/cms_multi_attribute.py` | Reliability of other aggregate attributes in CMS files |
 | `src/corollary1.py` | Corollary 1: factors eta_G and eta_D and the predicted spurious-disparity rate against simulated cells (`output/corollary1_table.csv`) |
@@ -97,7 +97,7 @@ for the primary dataset.
 | `src/mitigation_size_groups.py`, `src/leie_composition.py` | Equalized-odds mitigation with panel-size quartiles as the constrained feature; composition of the LEIE exclusion labels |
 | `src/table4b.py`, `src/mitigation_burden.py` | Detection and false-positive audit by partition; recall, false-positive rate, flag rate and precision before and after mitigation (`mitigation_burden.py RF` uses a random-forest base, Table S18 Panel C) |
 | `src/prop2_check.py`, `src/prop2_observed.py` | Proposition 2: partitions on posterior draws, posterior class probabilities and posterior means, in simulation and in the primary dataset |
-| `src/flag_rate_common.py`, `src/flag_rate_predict.py`, `src/flag_rate_observe.py` | Medicare flag-rate audit: the prediction script forms no group-flag association and writes `output/flag_rate_predictions.csv` (hashes in `output/flag_rate_prereg.sha256`); the observation script reads the predictions as fixed inputs |
+| `src/flag_rate_common.py`, `src/flag_rate_predict.py`, `src/flag_rate_observe.py` | Medicare flag-rate audit: the prediction script forms no group-flag association and writes `output/flag_rate_predictions.csv` (hashes in `output/flag_rate_prereg.sha256`); the observation script reads the predictions as fixed inputs and writes `output/fig6.png` (Fig. 4 of the paper) |
 | `output/flag_rate_prereg_2023.md`, `output/flag_rate_predictions_2023.csv`, `output/flag_rate_observed_2023.csv`, `output/flag_rate_summary_2023.txt` | Out-of-time check of the flag-rate audit on the CMS 2023 file (Table S26, Panel E). The predictions, the criteria and the scripts were deposited in GitHub commit `620173e` (28 November 2026) before the observation script was run. Run with `CMS_YEAR=2023 CMS_PRIOR_EXTRACT=<2022 extract> python src/flag_rate_predict.py <2023 extract> UPDATED.csv`, then the same with `src/flag_rate_observe.py`; the screening-model flags (`output/flag_rate_flags_2023.csv.gz`, 28 MB) are rebuilt by the first step and are not part of the archive |
 | `src/cms_artifact_decomposition.py` | Post-extraction decomposition of the Medicare flag-rate gaps into a measurement component (partition on posterior draws) and a composition component; post hoc re-prediction with an empirical detection curve (Table S26, Panel D) |
 | `src/make_cms2022_extract.py` | Extracts the columns used from the CMS 2022 "by Provider" file |
@@ -112,7 +112,7 @@ for the primary dataset.
 | `src/uncertainty_propagation.py` | Parametric bootstrap of Stage 0 (M, r_hat, delta_M, kappa) for Table 5 audits (a)-(e) (Table S43; the CMS extract is an optional argument) |
 | `src/uncertainty_propagation_oig.py` | The same bootstrap for Table 5 audits (f) and (g) (1.1 million providers; 200 draws, B_INNER 100; needs the CMS extract and the LEIE file) |
 | `tools/check_text_numbers.py` | Provenance check of numbers typed into the text (Sections IV-D/E): each claim must still be in the manuscript and match its output file |
-| `reports/T33_mini_review_protocol.md`, `output/t33_extraction.csv` | Screening of 33 audits for unit-level aggregates (Table S46): protocol, deviations, coding rules, counts |
+| `output/audit_screen_extraction.csv` | Exploratory screen of 33 records for audits with groups defined by unit-level aggregates (Table S46): extracted fields and coding |
 | `src/test_equivalence.py` | Pearson, Wald, likelihood-ratio and Firth tests under the null simulation (Table S44) |
 | `src/mitigation_ci.py` | Bootstrap intervals for the equalized-odds and demographic-parity differences before and after mitigation (Table S45) |
 | `src/make_fig_flow.py` | Flowchart of Stage 0 and Algorithm 1 (Fig. S2) |
@@ -135,7 +135,7 @@ CMS Medicare "by Provider" public use files.
 
 ## Known reproducibility caveats
 
-- If `stepwise_size_adjustment.py` (or any step that fits a histogram gradient-boosting model before starting a worker pool) stalls at 0% CPU, run `run_all.py` with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1`. With this setting the rerun of 1 December 2026 reproduced the repository outputs; one simulated cell of `alternatives_comparison.py` moved by 0.1 percentage point (reports/T01_baseline_diff.md).
+- If `stepwise_size_adjustment.py` (or any step that fits a histogram gradient-boosting model before starting a worker pool) stalls at 0% CPU, run `run_all.py` with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1`. With this setting the rerun of 1 December 2026 reproduced the repository outputs; one simulated cell of `alternatives_comparison.py` moved by 0.1 percentage point.
 
 * The exponentiated-gradient (equalized-odds) mitigation depends on the installed Fairlearn version. The mitigation uses a
   randomized classifier, so values are means over 30 prediction draws with fixed seeds (`src/mitigation_burden.py`,
@@ -146,6 +146,10 @@ CMS Medicare "by Provider" public use files.
   Panel C).
 * The LEIE check (`src/leie_cms_check.py`) fits a classifier on a random split. Its point estimates move with the seed, most of
   all the size slope among excluded providers (Table S27 reports the reference run and the range over 20 seeds).
+
+## Deposited files of the 2023 check
+
+`src/flag_rate_predict.py`, `src/flag_rate_observe.py`, `src/flag_rate_common.py` and `output/flag_rate_predictions_2023.csv` are bound to the SHA-256 digests in `output/flag_rate_prereg_2023.md` (commit `620173e`, 28 November 2026) and must not be edited. `src/flag_rate_common.py` was restored to its deposited content after a docstring edit, so its SHA-256 matches the deposit of commit `620173e`. `flag_rate_flags_2023.csv.gz` is not released; only its SHA-256 is recorded. `reports/HASHES.txt` lists the SHA-256 digests of the other files of the archive.
 
 ## Numerical sensitivity
 
