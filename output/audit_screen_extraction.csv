@@ -1,0 +1,34 @@
+id,reference,level,n_reported,min_unit_size_rule,reliability_assessed,size_handled,decision,note,source
+1,"Wang et al., J Med Internet Res 2024;26:e47125","unit aggregate (hospital % Black patients, binned)",not recorded,no,no,no,include,bins hospitals by share of Black patients,jmir.org/2024/1/e47125
+2,"McCarthy et al., JAMA Netw Open 2019;2(4):e192987",unit aggregate (top quintile of dual-eligible stays),partial (hospital counts per group; stays per hospital not given),no,no,no,include,CIs for reclassification shares only,jamanetwork.com/journals/jamanetworkopen/fullarticle/2731688
+3,"Favini et al., JAMA 2017;317(15):1578-1580",unit aggregate (top quartile DSH percentage),partial (hospital counts per group),no,no,no,include,hospitals with too few cases assigned ratio 1,jamanetwork.com/journals/jama/fullarticle/2618613
+4,"Joynt Maddox et al., JAMA Intern Med 2019;179(6):769-776",unit aggregate (dual-enrollment quintiles),partial (hospitals per stratum),no,no,no,include,,jamanetwork.com/journals/jamainternalmedicine/fullarticle/2730354
+5,"Banerjee et al., BMC Health Serv Res 2022;22:338",unit aggregate (top quartile DSH index),"partial (hospital counts, bed-size classes)",no,no,no,include,bed size as covariate,link.springer.com/article/10.1186/s12913-022-07741-9
+6,"Diamond et al., JAMA Cardiol 2023;8(6):545-553",unit aggregate (top quintile hospital share of Black adults),partial (patients per group; per-hospital denominators not in main text),no,no,no,include,bed count as covariate,jamanetwork.com/journals/jamacardiology/fullarticle/2804196
+7,"Sanghavi and Chen, JAMA Netw Open 2023;6(5):e2314822",unit aggregate (facility % White residents),"yes (facilities, residents, events per tercile)","yes (>=1 fall, >=3 ulcer events; sensitivity with >=50 Black and White residents)",no,yes (bottom decile of size excluded),include,SD of group share not discussed as reliability,jamanetwork.com/journals/jamanetworkopen/fullarticle/2805170
+8,"Meyers et al., 2021 (Medicare Advantage star ratings and disparities)","individual attributes; contract share of low-SES, Black, Hispanic enrollees in decile analysis","yes (enrollees, contracts)",yes (>=50 per group; sensitivity 100),yes (interunit reliability reported),yes (minimum sample),include,the only screened audit with a reliability assessment,pmc.ncbi.nlm.nih.gov/articles/PMC8796982
+9,"Kung et al., Int J Environ Res Public Health 2025;22(10):1514","unit aggregate (hospital share of Black, Hispanic, minority, dual discharges vs national top decile or 2xHRR mean)","yes (median 1,496 discharges, IQR 772-2,759)",yes (>=250 discharges),no,yes (exclusion; Dissimilarity Index noted as unreliable at small n),include,,mdpi.com/1660-4601/22/10/1514
+10,"Yang et al., AIES 2023 (social determinants, ICU)",area aggregate (county-level SDOH quartiles assigned to patients),partial (patients; areas not described),no,"no (imprecision of area estimates acknowledged, not measured)",no,include,,arxiv.org/abs/2305.12622
+11,"Liu et al., JMIR Med Inform 2026;14:e80405","area aggregate (Area Deprivation Index, block group) alongside individual HOUSES index",not stated (cohorts only),no,no,no,include,,medinform.jmir.org/2026/1/e80405
+12,"Gale and Marian, 2024 (explainable disparity compensation)","school aggregate (ENI, share of students with economic need) as one of several attributes",partial (students; schools not reported),no,no (sample-based disparity argued unbiased),no,include,,arxiv.org/abs/2307.14366
+13,"Singh, Mhasawade and Chunara, PLOS Digit Health 2022;1(4):e0000023",individual,,,,,exclude: individual-level groups,,
+14,"Pfohl et al., Sci Rep 2022;12:3254",individual,,,,,exclude: individual-level groups,,
+15,"Xin, Hooker and Huang, arXiv 2603.17106",individual (proxy race),,,,,exclude: individual-level groups,,
+16,Anahideh et al.,individual,,,,,exclude: individual-level groups,,
+17,"ICU decision-support bias audit, medRxiv 2025.11.16.25340359","individual (age, race)",,,,,exclude: individual-level groups,title not retrieved,
+18,"Gao and Gronsbell, arXiv 2505.12181 (semi-supervised fairness auditing)",individual,,,,,exclude: individual-level groups,,
+19,"Pan and Zhang, EDM 2024 (dropout prediction fairness)","individual (sex, race)",,,,,exclude: individual-level groups,,
+20,"Panigutti et al., FairLens, arXiv 2011.04049",individual attribute combinations,,,,,exclude: individual-level groups,,
+21,"Lloren et al., 2019 (hospital-specific disparities by dual eligibility and race)","individual (dual status, race); hospital aggregates only as covariates",,,,,exclude: individual-level groups,"hospital is the estimand, not the group definer",
+22,"Wastvedt et al., arXiv 2402.13391 (noisy group measurements)",individual (BISG/BIFSG),,,,,exclude: individual-level groups,,
+23,"Ovalle et al., arXiv 2211.08742 (severity-based LOGAN)",clusters of individual patients,,,,,exclude: individual-level groups,,
+24,"Pfohl et al., arXiv 2506.04193 (disaggregated evaluations)",individual,,,,,exclude: individual-level groups,,
+25,"Wang et al., JMIR AI 2026;5:e85822 (group-level concordance)",individual,,,,,exclude: individual-level groups,,
+26,"Napoe et al., Healthcare 2025;13(18):2255",practice composition by physician race (three practices),,,,,"exclude: attribute is a count of physicians in three practices, not an estimated aggregate",,
+27,PMC10777266,,,,,,not assessed: page not retrievable (bot check),,
+28,PMC12801503,,,,,,not assessed: page not retrievable (bot check),,
+29,PMC6324513,,,,,,not assessed: page not retrievable (bot check),,
+30,PMC6341208,,,,,,not assessed: page not retrievable (bot check),,
+31,PMC6547154,,,,,,not assessed: page not retrievable (bot check),,
+32,Health Affairs 2021;40: doi 10.1377/hlthaff.2021.01448,,,,,,not assessed: page not retrievable (error),,
+33,Health Affairs 2021;40: doi 10.1377/hlthaff.2021.01594,,,,,,not assessed: page not retrievable (error),,
