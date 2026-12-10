@@ -5,6 +5,8 @@ Reproducibility package for
 > M. Byeon and J. Yang, "Unreliable Aggregate Sensitive Attributes Can Manufacture Fairness Gaps: A Reliability Check for
 > Provider-Level Audits," submitted to *IEEE Access*, 2026.
 
+Archived versions: [10.5281/zenodo.23369042](https://doi.org/10.5281/zenodo.23369042) (concept DOI of all versions; the record lists the DOI of each version).
+
 The paper shows that, when a sensitive attribute is an aggregate of a few patients per provider, apparent fairness gaps in
 fraud-detection audits can come from sampling noise in that attribute (its reliability depends on panel size), and
 proposes a staged audit (Stages 0-4) and a decision rule (Algorithm 1) to tell this apart from real disparity.

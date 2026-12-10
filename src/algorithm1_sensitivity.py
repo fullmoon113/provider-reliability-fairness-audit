@@ -21,7 +21,9 @@ le = pd.read_csv(sys.argv[2], dtype=str); le['NPI'] = pd.to_numeric(le['NPI'], e
 from flag_rate_common import CUT
 c['aud'] = c.NPI.isin(set(le.loc[le.dt >= CUT, 'NPI'])).astype(float); sw_all = sigma_w_mean_age(c)
 audits['(f) OIG exclusions, mean age, top quartile, flag T1'] = stage0_reliability(c, 'n', 'mean age', 'top', sigma_w=sw_all, weights='aud', detection='det')
-audits['(g) OIG exclusions, mean age, outer vs middle, flag T1'] = stage0_reliability(c, 'n', 'mean age', 'outer', sigma_w=sw_all, weights='aud', detection='det')
+le['t'] = le.EXCLTYPE.str.lower().str.replace(r'[^0-9a-z]', '', regex=True)
+c['aud'] = c.NPI.isin(set(le.loc[(le.dt >= CUT) & le.t.isin({'1128a1', '1128a3', '1128b1', '1128b7'}), 'NPI'])).astype(float)
+audits['(g) OIG fraud-related exclusions, mean age, top quartile, flag T1'] = stage0_reliability(c, 'n', 'mean age', 'top', sigma_w=sw_all, weights='aud', detection='det')
 def conclude(r, eps, alpha, delta, kmin):
     if not r['separable']: return 'decline to partition'
     passes = r['M'] <= eps and r['r_hat'] <= alpha

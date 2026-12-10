@@ -6,7 +6,7 @@
 \title{Supplementary Material\\[2pt]\large Unreliable Aggregate Sensitive Attributes Can Manufacture Fairness Gaps: A Reliability Check for Provider-Level Audits}
 \author{}\date{}
 \begin{document}\maketitle
-\noindent Unless stated otherwise, the detection model is logistic regression with class weighting (the primary setting of the main text), the sensitive attribute is the extreme age-mix partition (outer quartiles versus the middle half of providers by mean beneficiary age), the unadjusted result is the odds ratio of detection for extreme versus middle age-mix among fraud-positive providers, and the adjusted result adds log(1+panel size). Odds ratios are given with 95\% confidence intervals where available. Null-simulation settings follow Table~S37 (5,000 replications); planted-effect settings follow Table~4 of the main text (2,000 replications per cell). The true between-provider standard deviation of mean age is $\tau=0.9$ years unless stated otherwise, and the within-provider SD is 12.73.
+\noindent Reference numbers in square brackets refer to the reference list of the main text. Unless stated otherwise, the detection model is logistic regression with class weighting (the primary setting of the main text), the sensitive attribute is the extreme age-mix partition (outer quartiles versus the middle half of providers by mean beneficiary age), the unadjusted result is the odds ratio of detection for extreme versus middle age-mix among fraud-positive providers, and the adjusted result adds log(1+panel size). Odds ratios are given with 95\% confidence intervals where available. Null-simulation settings follow Table~S37 (5,000 replications); planted-effect settings follow Table~4 of the main text (2,000 replications per cell). The true between-provider standard deviation of mean age is $\tau=0.9$ years unless stated otherwise, and the within-provider SD is 12.73.
 
 \Needspace{17\baselineskip}
 \subsection*{Table S1. Data integrity verification}
@@ -73,7 +73,7 @@ XGBoost & 0.585 $\pm$ 0.022 & 0.470 $\pm$ 0.022 & 0.777 $\pm$ 0.021 & 0.928 $\pm
 Outer-versus-middle partition, true age effect zero, panel sizes and labels of the primary dataset unless stated. $\eta_G$, $\eta_D$ and $\rho$ are the quantities of Corollary 1; $\phi=\rho\,\eta_D\,\eta_G$; predicted = $100\{\Phi(\sqrt m|\phi|-1.96)+\Phi(-\sqrt m|\phi|-1.96)\}$ with $m=506$ labeled providers (CMS rows: the audit size of the simulated population); simulated = share of 5,000 replicates with a significant unadjusted disparity; MC SE = Monte Carlo standard error.
 
 \Needspace{11\baselineskip}
-\textbf{Panel A. True between-provider SD of mean age ($\tau$)}
+\textbf{Panel A. True between-provider SD of mean age ($\tau$)}\nopagebreak
 \begin{center}\footnotesize
 \begin{tabular}{lrrrrrrrr}\toprule
 Setting & $\tau$ & $\eta_G$ & $\eta_D$ & $\rho$ & $\phi$ & Predicted \% & Simulated \% & MC SE \\ \midrule
@@ -85,7 +85,7 @@ $\tau=$4.0 & 4.00 & 0.097 & 0.373 & -0.969 & -0.035 & 12.4 & 12.4 & 0.47 \\
 $\tau=$6.0 & 6.00 & 0.057 & 0.373 & -0.921 & -0.020 & 7.3 & 7.4 & 0.37 \\
 \bottomrule\end{tabular}\end{center}
 \Needspace{10\baselineskip}
-\textbf{Panel B. Strength of the panel-size effect on detection ($\tau=0.9$)}
+\textbf{Panel B. Strength of the panel-size effect on detection ($\tau=0.9$)}\nopagebreak
 \begin{center}\footnotesize
 \begin{tabular}{lrrrrrrrr}\toprule
 Setting & $\tau$ & $\eta_G$ & $\eta_D$ & $\rho$ & $\phi$ & Predicted \% & Simulated \% & MC SE \\ \midrule
@@ -96,7 +96,7 @@ slope x 1.25 & 0.90 & 0.390 & 0.438 & -0.962 & -0.164 & 95.9 & 93.9 & 0.34 \\
 slope x 1.5 & 0.90 & 0.390 & 0.495 & -0.944 & -0.182 & 98.4 & 96.9 & 0.25 \\
 \bottomrule\end{tabular}\end{center}
 \Needspace{13\baselineskip}
-\textbf{Panel C. Primary dataset and CMS-calibrated reliability regimes}
+\textbf{Panel C. Primary dataset and CMS-calibrated reliability regimes}\nopagebreak
 \begin{center}\footnotesize
 \begin{tabular}{lrrrrrrrr}\toprule
 Setting & $\tau$ & $\eta_G$ & $\eta_D$ & $\rho$ & $\phi$ & Predicted \% & Simulated \% & MC SE \\ \midrule
@@ -125,7 +125,7 @@ The unadjusted deficit is significant in every repetition and the size-adjusted 
 
 \Needspace{14\baselineskip}
 \subsection*{Table S6. Sensitivity of the conclusions of Algorithm 1 to its tolerances}
-Each of the seven audits of the Stage 0 and Algorithm 1 table of the paper was evaluated at the 81 combinations of $\varepsilon\in\{5,10,15\}\%$, $\alpha_s\in\{5,7.5,10\}\%$, $\delta\in\{0.6,0.7,0.8\}$ and $\kappa_{\min}\in\{0.4,0.5,0.6\}$. The reference setting is $\varepsilon=10\%$, $\alpha_s=7.5\%$, $\delta=0.7$. Script: src/algorithm1\_sensitivity.py.
+Each of the seven audits (a) to (g) of Table 5 of the paper was evaluated at the 81 combinations of $\varepsilon\in\{5,10,15\}\%$, $\alpha_s\in\{5,7.5,10\}\%$, $\delta\in\{0.6,0.7,0.8\}$ and $\kappa_{\min}\in\{0.4,0.5,0.6\}$. The reference setting is $\varepsilon=10\%$, $\alpha_s=7.5\%$, $\delta=0.7$. Script: src/algorithm1\_sensitivity.py.
 
 \begin{center}\small
 \begin{tabular}{p{6.2cm}lccc}\toprule
@@ -136,7 +136,7 @@ Audit & Conclusion at the reference setting & Same conclusion & $M$ (\%) & $\hat
 (d) Internal Medicine, share female, flag T1 & measured-scale excluded only & 63 of 81 & 20.1 & 100.0 \\
 (e) Internal Medicine, mean age, flag T1 & true-scale excluded & 63 of 81 & 14.5 & 100.0 \\
 (f) OIG exclusions, mean age, top quartile, flag T1 & inconclusive & 81 of 81 & 7.9 & 5.7 \\
-(g) OIG exclusions, mean age, outer vs middle, flag T1 & inconclusive & 81 of 81 & 15.5 & 6.8 \\
+(g) OIG fraud-related exclusions, mean age, top quartile, flag T1 & inconclusive & 81 of 81 & 7.7 & 5.3 \\
 \bottomrule\end{tabular}\end{center}
 \Needspace{22\baselineskip}
 \subsection*{Table S7. Reliability of multiple aggregate attributes in CMS claims (Stage 0 sweep)}
@@ -183,7 +183,7 @@ Other race & 80.8 & 0.33 & 0.54 & 0.69 & 0.81 & 0.90 & 0.95 & 0.00 & 0.07 & 0.39
 dual-eligible & 0.0 & 0.76 & 0.88 & 0.93 & 0.96 & 0.98 & 0.99 & 0.90 & 0.99 & 1.00 & 1.00 & 1.00 & 1.00 & 0.26 & 0.18 & 0.14 & 0.10 & 0.06 & 0.03 \\
 \bottomrule\end{tabular}}\end{center}
 \Needspace{19\baselineskip}
-\textbf{Panel A. Year-to-year (2021 to 2022) correlation of the provider value within specialty, by the smaller of the two years' panel sizes}
+\textbf{Panel A. Year-to-year (2021 to 2022) correlation of the provider value within specialty, by the smaller of the two years' panel sizes}\nopagebreak
 \begin{center}\small
 \begin{tabular}{lrrrrrrr}\toprule
 Attribute & All & 11--20 & 21--50 & 51--100 & 101--200 & 201--500 & 501+ \\ \midrule
@@ -203,7 +203,7 @@ dual-eligible & 0.666 & 0.495 & 0.372 & 0.494 & 0.674 & 0.802 & 0.896 \\
 risk score & 0.865 & 0.729 & 0.816 & 0.870 & 0.900 & 0.938 & 0.962 \\
 \bottomrule\end{tabular}\end{center}
 \Needspace{19\baselineskip}
-\textbf{Panel B. The same correlation pooled across specialties}
+\textbf{Panel B. The same correlation pooled across specialties}\nopagebreak
 \begin{center}\small
 \begin{tabular}{lrrrrrrr}\toprule
 Attribute & All & 11--20 & 21--50 & 51--100 & 101--200 & 201--500 & 501+ \\ \midrule
@@ -229,7 +229,7 @@ Panel A centers each year's value at its specialty mean (providers with the same
 Percentage of audits reporting a significant spurious age disparity when the true age effect is zero, by specialty, for audits of $m$ fraud-labeled providers (asymptotic Wald test). Panel sizes, $\sigma_w$ and $\tau$ come from CMS 2021--2022; the size--label slope (1.398) and the mean detection rate (0.88) come from the primary dataset, because CMS carries no fraud labels. The columns vary the size--detection slope in the model of the audited detector, in units of log odds per SD of log panel size (1.213 is the primary-dataset value). The two-sided rate depends on the magnitude of the slope; its sign sets the direction of the spurious gap (Proposition 1(iii)). The size slope of the flag among excluded providers in the LEIE check (Table S27) is $-0.25$ in the reference run and between $-0.18$ and $+0.10$ across 20 other seeds; the column for 0.25 is the upper end of the magnitudes seen when flags are ranked over all providers; with flags ranked within specialty, $\eta_D$ against the same exclusions is 0.45 to 0.47 (Table 5(f), (g) of the main text), above the primary-dataset value of 0.365.
 
 \Needspace{14\baselineskip}
-\textbf{Panel A. Audits of 10,000 fraud-labeled providers}
+\textbf{Panel A. Audits of 10,000 fraud-labeled providers}\nopagebreak
 \begin{center}\small
 \begin{tabular}{lrrrrr}\toprule
 Group & $\tau$ & slope 0.25 & slope 0.5 & slope 0.901 & slope 1.213 \\ \midrule
@@ -244,7 +244,7 @@ Internal Medicine & 3.73 & 5.1 & 5.3 & 6.0 & 6.8 \\
 Nurse Practitioner & 6.22 & 5.1 & 5.4 & 6.3 & 7.3 \\
 \bottomrule\end{tabular}\end{center}
 \Needspace{13\baselineskip}
-\textbf{Panel B. Audit size, for all providers and for the most homogeneous specialty}
+\textbf{Panel B. Audit size, for all providers and for the most homogeneous specialty}\nopagebreak
 \begin{center}\small
 \begin{tabular}{lrrrrr}\toprule
 Group & $m$ & slope 0.25 & slope 0.5 & slope 0.901 & slope 1.213 \\ \midrule
@@ -258,7 +258,7 @@ CRNA & 10,000 & 7.2 & 14.3 & 34.3 & 51.9 \\
 CRNA & 100,000 & 28.3 & 79.7 & 99.8 & 100.0 \\
 \bottomrule\end{tabular}\end{center}
 \Needspace{14\baselineskip}
-\textbf{Panel C. Audits of 500 fraud-labeled providers, all groups}
+\textbf{Panel C. Audits of 500 fraud-labeled providers, all groups}\nopagebreak
 \begin{center}\small
 \begin{tabular}{lrrrrr}\toprule
 Group & $\tau$ & slope 0.25 & slope 0.5 & slope 0.901 & slope 1.213 \\ \midrule
@@ -306,7 +306,7 @@ Panel size & Providers & Split-half reliability & Model-implied mean $R_i$ \\ \m
 100+ & 903 & 0.469 & 0.510 \\
 \bottomrule\end{tabular}\end{center}
 \Needspace{9\baselineskip}
-\textbf{Panels B and C. Variance components by regression, and beneficiary bootstrap of the partition}
+\textbf{Panels B and C. Variance components by regression, and beneficiary bootstrap of the partition}\nopagebreak
 \begin{center}\small
 \begin{tabular}{lcc}\toprule
 Quantity & Estimate & 95\% interval \\ \midrule
@@ -318,7 +318,7 @@ C: adjusted OR, bootstrap median & 1.044 & 0.611--1.846 (significant in 3.0\%) \
 Panel B regresses the squared deviation of the measured age from its mean on $1/n_i$ (HC3 intervals). Panel C resamples beneficiaries with replacement (500 samples, so that provider means share their sampling errors), recomputes provider mean ages and the outer-quartile partition, and holds the detection outcomes of the reference model fixed. The REML values of the main text ($\sigma_w=12.73$, $\tau^2=0.812$) lie inside the regression intervals; the bootstrap interval of the unadjusted odds ratio excludes 1 and that of the adjusted odds ratio includes it.
 
 \Needspace{10\baselineskip}
-\textbf{Panel D. Sensitivity of Stage 0 to $\sigma_w$ (\texttt{reliability\_checks\_primary.py}, section 5)}
+\textbf{Panel D. Sensitivity of Stage 0 to $\sigma_w$ (\texttt{reliability\_checks\_primary.py}, section 5)}\nopagebreak
 \begin{center}\small
 \begin{tabular}{lccc}\toprule
 $\sigma_w$ (years) & REML $\tau^2$ & Median $R_i$ & Providers with $R_i\ge0.7$ \\ \midrule
@@ -342,10 +342,8 @@ Extreme age-mix & 0.477 (0.0055) & 0.475 (0.0061) & 1.018 (0.952) & 1.010 (0.974
 High-elderly (top quartile) & 0.444 (0.0166) & 0.437 (0.0186) & 0.807 (0.568) & 0.793 (0.535) \\
 High-minority (top quartile) & 1.187 (0.601) & 1.158 (0.647) & 1.464 (0.285) & 1.424 (0.304) \\
 \bottomrule\end{tabular}\end{center}
-Each row gives the $p$-value for the extreme age-mix effect when the named characteristic replaces panel size as the control variable (heavy right-skewed characteristics enter on the log scale, as panel size does). Holm adjustment over the eight rows.
-
 \Needspace{13\baselineskip}
-\textbf{Panel B. Specificity: adjusted extreme age-mix effect when each alternative characteristic is used as the control}
+\textbf{Panel B. Specificity: adjusted extreme age-mix effect when each alternative characteristic is used as the control}\nopagebreak
 \begin{center}\small
 \begin{tabular}{lrrrr}\toprule
 Control variable & $p$ (ML) & Holm (ML) & $p$ (Firth) & Holm (Firth) \\ \midrule
@@ -358,7 +356,7 @@ Outpatient reimbursement (log) & 0.0115 & 0.0288 & 0.0109 & 0.0264 \\
 Deceased ratio & 0.0041 & 0.0207 & 0.0038 & 0.0189 \\
 Female ratio & 0.0096 & 0.0288 & 0.0088 & 0.0264 \\
 \bottomrule\end{tabular}\end{center}
-The age-mix effect stays significant after Holm correction when any of the seven alternatives is the control, and disappears only when panel size is. Joint model with all seven alternatives: extreme age-mix OR 0.475 [0.234, 0.965], $p=0.040$; adding panel size, 0.716 [0.250, 2.045], $p=0.532$. The adjusted age-mix estimate has standard error 0.300 on the log scale; the smallest odds ratio detectable at 80\% power is 0.432. An equivalence test (TOST) against odds ratios of 0.8 and 1.25 gives $p=0.247$, so equivalence is not established.
+In Panel B each row gives the $p$-value for the extreme age-mix effect when the named characteristic replaces panel size as the control variable (heavy right-skewed characteristics enter on the log scale, as panel size does); Holm adjustment over the eight rows. The age-mix effect stays significant after Holm correction when any of the seven alternatives is the control, and disappears only when panel size is. Joint model with all seven alternatives: extreme age-mix OR 0.475 [0.234, 0.965], $p=0.040$; adding panel size, 0.716 [0.250, 2.045], $p=0.532$. The adjusted age-mix estimate has standard error 0.300 on the log scale; the smallest odds ratio detectable at 80\% power is 0.432. An equivalence test (TOST) against odds ratios of 0.8 and 1.25 gives $p=0.247$, so equivalence is not established.
 
 \Needspace{15\baselineskip}
 \subsection*{Table S12. Sensitivity to the functional form of panel size}
@@ -473,7 +471,7 @@ XGBoost & 0.626 & 0.462 [0.308, 0.694] & 0.980 [0.615, 1.560] & 0.046 & 0.345 & 
 Panel B extends Table S16 to the tree ensembles (extreme age-mix partition).
 
 \Needspace{19\baselineskip}
-\textbf{Panel B. Detection-threshold sweep, random forest and XGBoost}
+\textbf{Panel B. Detection-threshold sweep, random forest and XGBoost}\nopagebreak
 \begin{center}\footnotesize
 \begin{tabular}{lcccccc}\toprule
 Model & Threshold & Detection rate & Unadj.\ OR & $p$ & Adj.\ OR & $p$ \\ \midrule
@@ -493,7 +491,7 @@ XGBoost & 0.8 & 0.559 & 0.486 & 0.0005 & 1.094 & 0.7068 \\
 XGBoost & 0.9 & 0.387 & 0.345 & $<$0.0001 & 0.922 & 0.7682 \\
 \bottomrule\end{tabular}\end{center}
 \Needspace{11\baselineskip}
-\textbf{Panel C. Equalized-odds mitigation with a random-forest base (as Table S28; class-weighted random forest of 300 trees, exponentiated gradient with $\epsilon=0.02$, 30 iterations, 30 draws; \texttt{mitigation\_burden.py RF})}
+\textbf{Panel C. Equalized-odds mitigation with a random-forest base (as Table S28; class-weighted random forest of 300 trees, exponentiated gradient with $\epsilon=0.02$, 30 iterations, 30 draws; \texttt{mitigation\_burden.py RF})}\nopagebreak
 \begin{center}\small
 \begin{tabular}{lrr}\toprule
 Metric & Before & After \\ \midrule
@@ -588,7 +586,7 @@ Empirical Bayes shrinkage at $\tau^2=0.812$. Row 2 changes only the group defini
 2,000 replications per setting. Median odds ratio and rejection rate (\%) for the extreme age-mix partition. Null: no true effect. Planted: true odds ratio 0.70 in the outer quartiles of true age. RC = regression calibration: the standardized posterior probability $X_i=\Pr(\theta_i\in S\mid A_i,n_i)$ that the provider's true mean age lies in the outer quartiles of the true age distribution, entered per SD (Proposition 2(b)), with $\tau^2$ estimated by the precision-weighted (DerSimonian--Laird) moment estimator; "moment $\tau^2$" uses instead the unweighted estimator (variance of the observed ages minus the mean sampling variance); oracle = true provider mean age.
 
 \Needspace{33\baselineskip}
-\textbf{Panel A. Remedies for the unadjusted partition}
+\textbf{Panel A. Remedies for the unadjusted partition}\nopagebreak
 \begin{center}\small
 \begin{tabular}{llllr}\toprule
 $\tau$ & Truth & Method & Median OR [interval] & Rejection \% \\ \midrule
@@ -624,7 +622,7 @@ $\tau$ & Truth & Method & Median OR [interval] & Rejection \% \\ \midrule
 The unweighted moment estimator of $\tau^2$ is unstable when 96\% of the variance is noise (interquartile range 0.27 to 1.32 for a true $\tau^2$ of 0.81 at $\tau=0.90$); with it, RC alone rejects in 15.3\% of null replicates, whereas with the precision-weighted estimator it rejects in 0.4\%, as Proposition 2(b) implies, and has little power at this reliability.
 
 \Needspace{15\baselineskip}
-\textbf{Panel B. Methods designed for noisy sensitive attributes (null truth)}
+\textbf{Panel B. Methods designed for noisy sensitive attributes (null truth)}\nopagebreak
 \begin{center}\footnotesize
 \begin{tabular}{p{5.6cm}ccc}\toprule
 Quantity & $\tau=0.9$ & $\tau=1.65$ & $\tau=3.47$ \\ \midrule
@@ -642,7 +640,7 @@ Measured gap significant, \% & 82.0 & 51.6 & 14.1 \\
 Flip rate = mean misclassification rate of the extreme-age label over all providers; label-level error = misclassification rate among fraud-labeled providers, over which recall is computed. Cond.\ indep.\ rejected = rejection rate of the test of conditional independence of the noisy group and detection given the true group, which is the assumption behind the guarantees of Awasthi et al.\ (2020) and Lamy et al.\ (2019). Both constructions are simplified. The correction divides the measured recall gap by one minus the sum of the two group flip rates, the mutual-contamination correction of Lamy et al.\ (2019), with the rates supplied from the simulation (an oracle advantage). The post-processing is not the threshold-based equalized-odds post-processing of Hardt et al.\ (2016) but a simplified equal-opportunity step that removes detections in the higher-recall group at random until the recall rates match. Size-independent noise: the same flip rates applied independently of panel size, as a control. The true gap is the mean recall gap between the true groups.
 
 \Needspace{14\baselineskip}
-\textbf{Panel C. Partitions on profiling estimates under the null ($\tau=0.90$, 2,000 replications)}
+\textbf{Panel C. Partitions on profiling estimates under the null ($\tau=0.90$, 2,000 replications)}\nopagebreak
 \begin{center}\small
 \begin{tabular}{lrrrr}\toprule
 Partition & Median OR & 2.5\% & 97.5\% & Rejection \% \\ \midrule
@@ -663,7 +661,7 @@ Posterior mean partitions invert the groups (Proposition 2(c)); posterior draws 
 All panels use 5,000 replications unless stated; unadjusted = share of replications with a significant extreme age-mix disparity ($p<0.05$) before adjustment, adjusted = after adding log(1+panel size). Nominal level is 5\%.
 
 \Needspace{12\baselineskip}
-\textbf{Panel A. True between-provider SD of mean age ($\tau$)}
+\textbf{Panel A. True between-provider SD of mean age ($\tau$)}\nopagebreak
 \begin{center}\small
 \begin{tabular}{lrr}\toprule
 $\tau$ (years) & Unadjusted \% & Adjusted \% \\ \midrule
@@ -676,7 +674,7 @@ $\tau$ (years) & Unadjusted \% & Adjusted \% \\ \midrule
 6.0 & 7.4 & 5.30 \\
 \bottomrule\end{tabular}\end{center}
 \Needspace{10\baselineskip}
-\textbf{Panel B. Strength of the panel-size effect on detection ($\tau=0.9$; multiples of the main slope 1.213)}
+\textbf{Panel B. Strength of the panel-size effect on detection ($\tau=0.9$; multiples of the main slope 1.213)}\nopagebreak
 \begin{center}\small
 \begin{tabular}{lrrr}\toprule
 Slope multiple & Unadjusted \% & Adjusted \% & Median unadj.\ OR \\ \midrule
@@ -689,7 +687,7 @@ Slope multiple & Unadjusted \% & Adjusted \% & Median unadj.\ OR \\ \midrule
 Panels A and B were run with separate random seeds, so the main setting ($\tau=0.9$, slope multiple 1.00) appears with 4.30\% adjusted rejection in Panel A and 4.32\% in Panel B, which differ by Monte Carlo error.
 
 \Needspace{12\baselineskip}
-\textbf{Panel C. Reliability regimes calibrated to CMS data}
+\textbf{Panel C. Reliability regimes calibrated to CMS data}\nopagebreak
 \begin{center}\small
 \begin{tabular}{lrrrr}\toprule
 Regime & $\tau$ & Median unadj.\ OR [interval] & Unadj.\ \% & Adj.\ \% \\ \midrule
@@ -708,189 +706,191 @@ The median panel size is 25 beneficiaries in the full simulated population and 4
 Audits: primary (5,410 providers, about 506 fraud-labeled), large (40,000 providers, about 3,700 labeled) and high-reliability (20,000 providers drawn from panels of at least 101 beneficiaries, $\tau=4.85$). $\rho$ is the correlation between true provider mean age and standardized log panel size (0.24 is the coupling observed in CMS). Monte Carlo standard error of a rejection rate near 5\% is 0.5 percentage points. Columns: Unadj., outer-quartile partition of the observed age with no control; Size-adj., the same with log panel size added; Strat., the same stratified on exact panel size (20 quantile strata for the primary audit), the audit estimate of Algorithm 1; Shrunken, outer quartiles of the empirical Bayes estimate with log panel size as covariate; Reg.\ calib., the posterior probability of the true outer group, with log panel size added; Calib., no size, the same probability without the size term; Post.\ draw, outer quartiles of one posterior draw of the true age; Procedure, Algorithm 1 as a whole (shown only where it attributes); Oracle, the true age. ``--'' marks cells where Algorithm 1 declined in every replicate.
 
 \Needspace{37\baselineskip}
-\textbf{Primary audit}
+\textbf{Primary audit}\nopagebreak
 \begin{center}\footnotesize
 \begin{tabular}{rrrrrrrrrrrr}\toprule
 $\rho$ & $\tau$ & OR & Unadj. & Size-adj. & Strat. & Shrunken & Reg.\ calib. & Calib., no size & Post.\ draw & Procedure & Oracle \\ \midrule
-0.00 & 0.90 & 1.0 & 86.8 & 4.9 & 5.2 & 4.8 & 4.6 & 0.4 & 4.5 & 5.2 & 5.0 \\
-0.00 & 0.90 & 0.8 & 89.4 & 5.0 & 5.0 & 5.0 & 5.7 & 0.6 & 4.5 & 5.0 & 12.4 \\
-0.00 & 0.90 & 0.7 & 90.3 & 5.7 & 6.1 & 5.3 & 6.2 & 0.7 & 5.7 & 6.1 & 25.2 \\
-0.00 & 0.90 & 0.5 & 94.2 & 7.0 & 7.8 & 5.1 & 10.2 & 2.1 & 4.7 & 7.8 & 70.9 \\
-0.00 & 1.65 & 1.0 & 54.8 & 5.2 & 5.6 & 4.5 & 4.6 & 0.9 & 4.2 & 5.6 & 5.8 \\
-0.00 & 1.65 & 0.8 & 63.2 & 5.9 & 6.0 & 5.2 & 6.3 & 1.2 & 4.1 & 6.0 & 12.9 \\
-0.00 & 1.65 & 0.7 & 70.2 & 6.8 & 7.3 & 5.4 & 8.6 & 1.2 & 4.9 & 7.3 & 25.1 \\
-0.00 & 1.65 & 0.5 & 81.5 & 12.2 & 13.2 & 8.3 & 18.1 & 6.2 & 7.0 & 13.2 & 70.9 \\
+0.00 & 0.90 & 1.0 & 86.8 & 4.9 & 5.3 & 4.8 & 4.6 & 0.5 & 4.5 & 5.3 & 5.0 \\
+0.00 & 0.90 & 0.8 & 89.4 & 5.0 & 5.0 & 5.0 & 5.7 & 0.6 & 4.6 & 5.0 & 12.5 \\
+0.00 & 0.90 & 0.7 & 90.4 & 5.7 & 6.1 & 5.3 & 6.2 & 0.7 & 5.7 & 6.1 & 25.2 \\
+0.00 & 0.90 & 0.5 & 94.2 & 7.1 & 7.8 & 5.1 & 10.2 & 2.1 & 4.7 & 7.8 & 70.9 \\
+0.00 & 1.65 & 1.0 & 54.8 & 5.2 & 5.6 & 4.5 & 4.6 & 0.9 & 4.3 & 5.6 & 5.8 \\
+0.00 & 1.65 & 0.8 & 63.2 & 5.9 & 6.0 & 5.2 & 6.3 & 1.3 & 4.1 & 6.0 & 13.0 \\
+0.00 & 1.65 & 0.7 & 70.3 & 6.8 & 7.4 & 5.4 & 8.7 & 1.3 & 4.9 & 7.4 & 25.1 \\
+0.00 & 1.65 & 0.5 & 81.6 & 12.3 & 13.2 & 8.3 & 18.1 & 6.3 & 7.1 & 13.2 & 70.9 \\
 0.00 & 3.47 & 1.0 & 14.3 & 5.0 & 5.5 & 5.2 & 5.1 & 1.8 & 5.0 & 5.5 & 5.1 \\
 0.00 & 3.47 & 0.8 & 27.6 & 6.8 & 7.2 & 5.9 & 8.2 & 3.3 & 5.9 & 7.2 & 12.1 \\
-0.00 & 3.47 & 0.7 & 36.6 & 11.2 & 11.9 & 9.1 & 12.9 & 6.2 & 7.4 & 11.9 & 25.2 \\
-0.00 & 3.47 & 0.5 & 62.5 & 30.6 & 31.4 & 26.6 & 40.0 & 23.8 & 17.5 & 31.4 & 72.3 \\
-0.00 & 4.85 & 1.0 & 8.9 & 4.6 & 4.5 & 5.1 & 5.2 & 2.3 & 4.9 & 4.5 & 4.7 \\
+0.00 & 3.47 & 0.7 & 36.7 & 11.3 & 11.9 & 9.1 & 12.9 & 6.2 & 7.5 & 11.9 & 25.2 \\
+0.00 & 3.47 & 0.5 & 62.5 & 30.7 & 31.5 & 26.6 & 40.1 & 23.8 & 17.6 & 31.5 & 72.3 \\
+0.00 & 4.85 & 1.0 & 8.9 & 4.6 & 4.6 & 5.1 & 5.2 & 2.3 & 4.9 & 4.6 & 4.7 \\
 0.00 & 4.85 & 0.8 & 20.0 & 8.3 & 9.5 & 6.9 & 7.9 & 4.5 & 6.6 & 9.5 & 11.5 \\
-0.00 & 4.85 & 0.7 & 28.0 & 13.0 & 13.3 & 13.4 & 15.6 & 9.3 & 10.2 & 13.3 & 21.6 \\
-0.00 & 4.85 & 0.5 & 60.4 & 41.5 & 41.5 & 37.7 & 50.9 & 36.5 & 26.1 & 41.5 & 70.8 \\
-0.24 & 0.90 & 1.0 & 83.5 & 4.8 & 5.2 & 4.0 & 4.2 & 0.1 & 5.3 & 5.2 & 5.5 \\
-0.24 & 0.90 & 0.8 & 85.8 & 5.2 & 5.9 & 4.8 & 5.0 & 0.3 & 3.9 & 5.9 & 7.7 \\
-0.24 & 0.90 & 0.7 & 89.9 & 5.2 & 6.0 & 4.5 & 5.2 & 0.3 & 5.1 & 6.0 & 16.3 \\
-0.24 & 0.90 & 0.5 & 91.8 & 6.3 & 6.2 & 5.8 & 8.1 & 1.0 & 4.2 & 6.2 & 60.0 \\
+0.00 & 4.85 & 0.7 & 28.0 & 13.0 & 13.4 & 13.5 & 15.6 & 9.3 & 10.3 & 13.4 & 21.7 \\
+0.00 & 4.85 & 0.5 & 60.4 & 41.5 & 41.5 & 37.7 & 50.9 & 36.6 & 26.2 & 41.5 & 70.8 \\
+0.24 & 0.90 & 1.0 & 83.6 & 4.8 & 5.2 & 4.1 & 4.2 & 0.2 & 5.4 & 5.2 & 5.6 \\
+0.24 & 0.90 & 0.8 & 85.8 & 5.2 & 5.9 & 4.8 & 5.0 & 0.4 & 3.9 & 5.9 & 7.7 \\
+0.24 & 0.90 & 0.7 & 89.9 & 5.2 & 6.0 & 4.5 & 5.2 & 0.4 & 5.1 & 6.0 & 16.3 \\
+0.24 & 0.90 & 0.5 & 91.8 & 6.4 & 6.2 & 5.8 & 8.1 & 1.0 & 4.2 & 6.2 & 60.1 \\
 0.24 & 1.65 & 1.0 & 49.9 & 4.9 & 4.6 & 5.0 & 4.5 & 1.1 & 5.0 & 4.6 & 4.9 \\
-0.24 & 1.65 & 0.8 & 57.9 & 5.2 & 5.7 & 4.7 & 5.5 & 1.1 & 4.0 & 5.7 & 7.6 \\
+0.24 & 1.65 & 0.8 & 57.9 & 5.3 & 5.7 & 4.7 & 5.5 & 1.1 & 4.1 & 5.7 & 7.6 \\
 0.24 & 1.65 & 0.7 & 60.5 & 5.7 & 6.5 & 4.5 & 8.0 & 1.6 & 5.5 & 6.5 & 16.1 \\
-0.24 & 1.65 & 0.5 & 74.8 & 13.3 & 14.3 & 9.9 & 17.1 & 4.5 & 6.3 & 14.3 & 61.2 \\
-0.24 & 3.47 & 1.0 & 12.4 & 5.5 & 5.7 & 5.0 & 5.2 & 2.1 & 4.2 & 5.7 & 5.8 \\
-0.24 & 3.47 & 0.8 & 21.2 & 8.0 & 8.8 & 6.4 & 8.2 & 2.6 & 5.5 & 8.8 & 7.5 \\
-0.24 & 3.47 & 0.7 & 28.6 & 11.4 & 12.2 & 10.6 & 13.2 & 3.8 & 6.2 & 12.2 & 17.5 \\
-0.24 & 3.47 & 0.5 & 51.8 & 29.6 & 29.9 & 24.4 & 36.1 & 16.7 & 12.4 & 29.9 & 57.9 \\
-0.24 & 4.85 & 1.0 & 6.2 & 5.7 & 5.2 & 4.5 & 4.2 & 2.3 & 4.0 & 5.2 & 4.5 \\
-0.24 & 4.85 & 0.8 & 12.3 & 7.4 & 8.6 & 7.2 & 8.2 & 3.2 & 5.6 & 8.6 & 8.0 \\
-0.24 & 4.85 & 0.7 & 20.7 & 14.1 & 15.2 & 11.8 & 14.9 & 5.9 & 6.2 & 15.2 & 15.7 \\
-0.24 & 4.85 & 0.5 & 46.0 & 38.0 & 38.0 & 38.0 & 46.0 & 23.6 & 17.3 & 38.0 & 60.0 \\
+0.24 & 1.65 & 0.5 & 74.8 & 13.4 & 14.3 & 9.9 & 17.1 & 4.5 & 6.3 & 14.3 & 61.2 \\
+0.24 & 3.47 & 1.0 & 12.5 & 5.5 & 5.7 & 5.0 & 5.3 & 2.1 & 4.3 & 5.7 & 5.8 \\
+0.24 & 3.47 & 0.8 & 21.2 & 8.0 & 8.9 & 6.4 & 8.3 & 2.7 & 5.6 & 8.9 & 7.6 \\
+0.24 & 3.47 & 0.7 & 28.6 & 11.5 & 12.2 & 10.6 & 13.3 & 3.8 & 6.3 & 12.2 & 17.6 \\
+0.24 & 3.47 & 0.5 & 51.8 & 29.7 & 30.0 & 24.5 & 36.2 & 16.7 & 12.4 & 30.0 & 57.9 \\
+0.24 & 4.85 & 1.0 & 6.3 & 5.7 & 5.3 & 4.5 & 4.2 & 2.3 & 4.0 & 5.3 & 4.6 \\
+0.24 & 4.85 & 0.8 & 12.3 & 7.4 & 8.7 & 7.2 & 8.3 & 3.2 & 5.6 & 8.7 & 8.0 \\
+0.24 & 4.85 & 0.7 & 20.7 & 14.1 & 15.2 & 11.9 & 14.9 & 5.9 & 6.2 & 15.2 & 15.7 \\
+0.24 & 4.85 & 0.5 & 46.1 & 38.1 & 38.0 & 38.0 & 46.1 & 23.7 & 17.3 & 38.0 & 60.1 \\
 \bottomrule\end{tabular}\end{center}
 \Needspace{37\baselineskip}
-\textbf{Large audit}
+\textbf{Large audit}\nopagebreak
 \begin{center}\footnotesize
 \begin{tabular}{rrrrrrrrrrrr}\toprule
 $\rho$ & $\tau$ & OR & Unadj. & Size-adj. & Strat. & Shrunken & Reg.\ calib. & Calib., no size & Post.\ draw & Procedure & Oracle \\ \midrule
-0.00 & 0.90 & 1.0 & 100.0 & 5.0 & 5.2 & 5.2 & 5.3 & 0.3 & 5.0 & 5.2 & 4.5 \\
-0.00 & 0.90 & 0.8 & 100.0 & 5.4 & 5.3 & 5.9 & 8.6 & 1.2 & 4.7 & 5.3 & 57.4 \\
-0.00 & 0.90 & 0.7 & 100.0 & 6.5 & 6.2 & 6.2 & 13.7 & 1.1 & 5.0 & 6.2 & 92.7 \\
-0.00 & 0.90 & 0.5 & 100.0 & 13.2 & 12.4 & 9.4 & 37.8 & 10.2 & 5.9 & 12.4 & 100.0 \\
-0.00 & 1.65 & 1.0 & 100.0 & 5.5 & 5.8 & 4.9 & 4.8 & 0.7 & 4.2 & 5.8 & 5.7 \\
-0.00 & 1.65 & 0.8 & 100.0 & 9.8 & 9.6 & 8.6 & 14.6 & 4.1 & 5.5 & 9.6 & 55.2 \\
-0.00 & 1.65 & 0.7 & 100.0 & 16.2 & 14.4 & 13.3 & 30.4 & 10.3 & 7.0 & 14.4 & 92.1 \\
+0.00 & 0.90 & 1.0 & 100.0 & 5.0 & 5.2 & 5.3 & 5.3 & 0.3 & 5.0 & 5.2 & 4.6 \\
+0.00 & 0.90 & 0.8 & 100.0 & 5.4 & 5.3 & 5.9 & 8.7 & 1.3 & 4.7 & 5.3 & 57.4 \\
+0.00 & 0.90 & 0.7 & 100.0 & 6.5 & 6.2 & 6.3 & 13.7 & 1.1 & 5.0 & 6.2 & 92.7 \\
+0.00 & 0.90 & 0.5 & 100.0 & 13.3 & 12.5 & 9.4 & 37.8 & 10.2 & 5.9 & 12.5 & 100.0 \\
+0.00 & 1.65 & 1.0 & 100.0 & 5.5 & 5.8 & 4.9 & 4.8 & 0.7 & 4.3 & 5.8 & 5.7 \\
+0.00 & 1.65 & 0.8 & 100.0 & 9.9 & 9.6 & 8.6 & 14.6 & 4.1 & 5.5 & 9.6 & 55.2 \\
+0.00 & 1.65 & 0.7 & 100.0 & 16.2 & 14.4 & 13.4 & 30.5 & 10.3 & 7.0 & 14.4 & 92.1 \\
 0.00 & 1.65 & 0.5 & 100.0 & 52.2 & 47.0 & 40.1 & 82.8 & 57.9 & 18.9 & 47.0 & 100.0 \\
-0.00 & 3.47 & 1.0 & 73.5 & 5.4 & 5.2 & 5.0 & 5.4 & 1.9 & 4.8 & 5.2 & 4.9 \\
-0.00 & 3.47 & 0.8 & 95.4 & 20.0 & 18.9 & 18.8 & 28.4 & 14.7 & 11.9 & 18.9 & 54.3 \\
-0.00 & 3.47 & 0.7 & 99.0 & 47.2 & 42.7 & 42.5 & 62.2 & 44.9 & 26.9 & 42.7 & 93.2 \\
-0.00 & 3.47 & 0.5 & 100.0 & 97.0 & 96.1 & 95.9 & 99.5 & 98.3 & 78.0 & 96.1 & 100.0 \\
-0.00 & 4.85 & 1.0 & 37.9 & 4.3 & 4.0 & 4.5 & 5.1 & 2.4 & 4.5 & 4.0 & 5.2 \\
-0.00 & 4.85 & 0.8 & 83.5 & 28.0 & 25.9 & 25.8 & 34.5 & 22.2 & 19.2 & 25.9 & 55.1 \\
-0.00 & 4.85 & 0.7 & 97.2 & 63.9 & 59.2 & 61.5 & 76.8 & 62.0 & 42.0 & 59.2 & 93.5 \\
-0.00 & 4.85 & 0.5 & 100.0 & 99.3 & 99.0 & 99.6 & 100.0 & 99.5 & 94.5 & 99.0 & 100.0 \\
-0.24 & 0.90 & 1.0 & 100.0 & 5.3 & 5.4 & 5.0 & 4.0 & 0.4 & 4.9 & 5.4 & 10.2 \\
-0.24 & 0.90 & 0.8 & 100.0 & 5.7 & 6.7 & 5.2 & 6.7 & 0.2 & 5.7 & 6.7 & 27.5 \\
+0.00 & 3.47 & 1.0 & 73.5 & 5.4 & 5.3 & 5.0 & 5.4 & 1.9 & 4.8 & 5.3 & 4.9 \\
+0.00 & 3.47 & 0.8 & 95.4 & 20.0 & 19.0 & 18.8 & 28.4 & 14.7 & 11.9 & 19.0 & 54.3 \\
+0.00 & 3.47 & 0.7 & 99.1 & 47.2 & 42.7 & 42.5 & 62.2 & 44.9 & 26.9 & 42.7 & 93.2 \\
+0.00 & 3.47 & 0.5 & 100.0 & 97.0 & 96.1 & 95.9 & 99.6 & 98.3 & 78.1 & 96.1 & 100.0 \\
+0.00 & 4.85 & 1.0 & 37.9 & 4.4 & 4.1 & 4.5 & 5.1 & 2.4 & 4.5 & 4.1 & 5.2 \\
+0.00 & 4.85 & 0.8 & 83.5 & 28.0 & 26.0 & 25.8 & 34.6 & 22.3 & 19.2 & 26.0 & 55.2 \\
+0.00 & 4.85 & 0.7 & 97.2 & 63.9 & 59.2 & 61.6 & 76.8 & 62.0 & 42.0 & 59.2 & 93.5 \\
+0.00 & 4.85 & 0.5 & 100.0 & 99.3 & 99.0 & 99.6 & 100.0 & 99.6 & 94.5 & 99.0 & 100.0 \\
+0.24 & 0.90 & 1.0 & 100.0 & 5.3 & 5.4 & 5.0 & 4.0 & 0.5 & 4.9 & 5.4 & 10.2 \\
+0.24 & 0.90 & 0.8 & 100.0 & 5.7 & 6.7 & 5.3 & 6.7 & 0.3 & 5.7 & 6.7 & 27.5 \\
 0.24 & 0.90 & 0.7 & 100.0 & 7.0 & 6.9 & 5.7 & 11.1 & 0.8 & 5.5 & 6.9 & 76.5 \\
-0.24 & 0.90 & 0.5 & 100.0 & 14.5 & 12.3 & 8.1 & 32.1 & 4.5 & 6.6 & 12.3 & 100.0 \\
-0.24 & 1.65 & 1.0 & 100.0 & 4.2 & 4.6 & 4.5 & 5.0 & 1.2 & 5.3 & 4.6 & 11.2 \\
-0.24 & 1.65 & 0.8 & 100.0 & 9.2 & 7.8 & 8.1 & 13.2 & 0.9 & 4.8 & 7.8 & 28.7 \\
-0.24 & 1.65 & 0.7 & 100.0 & 16.2 & 14.8 & 12.2 & 26.9 & 4.2 & 5.3 & 14.8 & 76.4 \\
-0.24 & 1.65 & 0.5 & 100.0 & 52.3 & 46.8 & 35.3 & 76.6 & 32.0 & 12.9 & 46.8 & 100.0 \\
-0.24 & 3.47 & 1.0 & 51.4 & 5.6 & 5.5 & 4.5 & 4.8 & 3.4 & 6.3 & 5.5 & 10.9 \\
+0.24 & 0.90 & 0.5 & 100.0 & 14.5 & 12.3 & 8.1 & 32.2 & 4.5 & 6.6 & 12.3 & 100.0 \\
+0.24 & 1.65 & 1.0 & 100.0 & 4.3 & 4.6 & 4.5 & 5.0 & 1.2 & 5.4 & 4.6 & 11.2 \\
+0.24 & 1.65 & 0.8 & 100.0 & 9.2 & 7.8 & 8.1 & 13.2 & 1.0 & 4.8 & 7.8 & 28.7 \\
+0.24 & 1.65 & 0.7 & 100.0 & 16.2 & 14.9 & 12.2 & 26.9 & 4.2 & 5.4 & 14.9 & 76.4 \\
+0.24 & 1.65 & 0.5 & 100.0 & 52.3 & 46.8 & 35.3 & 76.7 & 32.0 & 12.9 & 46.8 & 100.0 \\
+0.24 & 3.47 & 1.0 & 51.4 & 5.6 & 5.5 & 4.5 & 4.8 & 3.4 & 6.3 & 5.5 & 11.0 \\
 0.24 & 3.47 & 0.8 & 85.0 & 22.8 & 21.0 & 19.4 & 28.1 & 5.5 & 7.0 & 21.0 & 26.8 \\
-0.24 & 3.47 & 0.7 & 95.2 & 48.9 & 43.9 & 42.7 & 61.3 & 21.1 & 15.3 & 43.9 & 77.8 \\
-0.24 & 3.47 & 0.5 & 100.0 & 96.3 & 93.9 & 94.5 & 99.3 & 90.3 & 58.8 & 93.9 & 100.0 \\
-0.24 & 4.85 & 1.0 & 16.2 & 4.7 & 4.6 & 5.2 & 5.3 & 5.2 & 7.2 & 4.6 & 10.7 \\
-0.24 & 4.85 & 0.8 & 62.3 & 27.9 & 25.4 & 25.4 & 35.4 & 7.8 & 9.4 & 25.4 & 28.6 \\
+0.24 & 3.47 & 0.7 & 95.2 & 48.9 & 43.9 & 42.7 & 61.3 & 21.1 & 15.3 & 43.9 & 77.9 \\
+0.24 & 3.47 & 0.5 & 100.0 & 96.3 & 93.9 & 94.6 & 99.3 & 90.3 & 58.8 & 93.9 & 100.0 \\
+0.24 & 4.85 & 1.0 & 16.2 & 4.7 & 4.6 & 5.3 & 5.3 & 5.3 & 7.2 & 4.6 & 10.7 \\
+0.24 & 4.85 & 0.8 & 62.3 & 27.9 & 25.5 & 25.5 & 35.4 & 7.8 & 9.5 & 25.5 & 28.6 \\
 0.24 & 4.85 & 0.7 & 84.8 & 61.5 & 57.5 & 57.6 & 72.5 & 31.9 & 24.0 & 57.5 & 76.5 \\
 0.24 & 4.85 & 0.5 & 100.0 & 99.6 & 99.2 & 99.5 & 100.0 & 98.0 & 85.1 & 99.2 & 100.0 \\
 \bottomrule\end{tabular}\end{center}
 \Needspace{9\baselineskip}
-\textbf{High-reliability audit}
+\textbf{High-reliability audit}\nopagebreak
 \begin{center}\footnotesize
 \begin{tabular}{rrrrrrrrrrrr}\toprule
 $\rho$ & $\tau$ & OR & Unadj. & Size-adj. & Strat. & Shrunken & Reg.\ calib. & Calib., no size & Post.\ draw & Procedure & Oracle \\ \midrule
-0.00 & 4.85 & 1.0 & 4.8 & 4.5 & 5.0 & 4.7 & 4.5 & 4.0 & 4.8 & 4.8 & 4.6 \\
-0.00 & 4.85 & 0.8 & 23.7 & 24.6 & 23.7 & 24.6 & 27.8 & 20.4 & 18.5 & 23.7 & 27.5 \\
+0.00 & 4.85 & 1.0 & 4.8 & 4.6 & 5.0 & 4.7 & 4.5 & 4.0 & 4.8 & 4.8 & 4.6 \\
+0.00 & 4.85 & 0.8 & 23.7 & 24.6 & 23.7 & 24.7 & 27.8 & 20.5 & 18.5 & 23.7 & 27.5 \\
 0.00 & 4.85 & 0.7 & 49.8 & 53.8 & 50.3 & 53.6 & 58.2 & 46.9 & 39.8 & 49.8 & 59.4 \\
-0.00 & 4.85 & 0.5 & 97.3 & 98.7 & 97.8 & 98.7 & 99.2 & 97.5 & 93.4 & 97.3 & 99.7 \\
+0.00 & 4.85 & 0.5 & 97.3 & 98.7 & 97.9 & 98.7 & 99.2 & 97.5 & 93.4 & 97.3 & 99.7 \\
 \bottomrule\end{tabular}\end{center}
 \Needspace{48\baselineskip}
-\textbf{Panel D2. Conclusions of Algorithm 1 (\% of replicates): declined to partition, attribution supported, effect of size 0.70 excluded at the true scale (Excl.), excluded on the measured partition only (Meas.; the true-scale effect is not assessable because $\kappa<0.5$), inconclusive; median share $\kappa$ of the planted effect that survives on the measured groups}
-\begin{center}\footnotesize
-\begin{tabular}{rrrrrrrrr}\toprule
-$\rho$ & $\tau$ & OR & Declined & Supported & Excl. & Meas. & Inconcl. & Median $\kappa$ \\ \midrule
-0.00 & 0.00 & 1.0 & 95.3 & 0.3 & 0.0 & 0.0 & 4.3 & -- \\
-0.00 & 0.90 & 1.0 & 0.0 & 5.0 & 0.0 & 0.0 & 95.0 & 0.12 \\
-0.00 & 0.90 & 0.8 & 0.0 & 4.8 & 0.0 & 0.0 & 95.2 & 0.12 \\
-0.00 & 0.90 & 0.7 & 0.0 & 5.7 & 0.0 & 0.0 & 94.3 & 0.12 \\
-0.00 & 0.90 & 0.5 & 0.0 & 7.4 & 0.0 & 0.0 & 92.6 & 0.13 \\
-0.00 & 1.65 & 1.0 & 0.0 & 5.3 & 0.0 & 0.0 & 94.7 & 0.26 \\
-0.00 & 1.65 & 0.8 & 0.0 & 5.8 & 0.0 & 0.0 & 94.2 & 0.27 \\
-0.00 & 1.65 & 0.7 & 0.0 & 7.2 & 0.0 & 0.0 & 92.8 & 0.27 \\
-0.00 & 1.65 & 0.5 & 0.0 & 12.6 & 0.0 & 0.0 & 87.5 & 0.28 \\
-0.00 & 3.47 & 1.0 & 0.0 & 5.1 & 0.0 & 0.0 & 94.9 & 0.50 \\
-0.00 & 3.47 & 0.8 & 0.0 & 7.0 & 0.0 & 0.0 & 93.0 & 0.51 \\
-0.00 & 3.47 & 0.7 & 0.0 & 11.2 & 0.0 & 0.0 & 88.8 & 0.51 \\
-0.00 & 3.47 & 0.5 & 0.0 & 29.9 & 0.0 & 0.0 & 70.2 & 0.52 \\
-0.00 & 4.85 & 1.0 & 0.0 & 4.5 & 0.0 & 0.0 & 95.5 & 0.60 \\
-0.00 & 4.85 & 0.8 & 0.0 & 9.0 & 0.0 & 0.0 & 91.0 & 0.61 \\
-0.00 & 4.85 & 0.7 & 0.0 & 12.8 & 0.0 & 0.0 & 87.2 & 0.62 \\
-0.00 & 4.85 & 0.5 & 0.0 & 39.5 & 0.0 & 0.0 & 60.5 & 0.63 \\
-0.24 & 0.90 & 1.0 & 0.0 & 4.9 & 0.0 & 0.0 & 95.1 & 0.12 \\
-0.24 & 0.90 & 0.8 & 0.0 & 5.5 & 0.0 & 0.0 & 94.5 & 0.12 \\
-0.24 & 0.90 & 0.7 & 0.0 & 5.2 & 0.0 & 0.0 & 94.8 & 0.12 \\
-0.24 & 0.90 & 0.5 & 0.0 & 5.9 & 0.0 & 0.0 & 94.2 & 0.13 \\
-0.24 & 1.65 & 1.0 & 0.0 & 3.9 & 0.0 & 0.0 & 96.2 & 0.26 \\
-0.24 & 1.65 & 0.8 & 0.0 & 4.8 & 0.0 & 0.0 & 95.2 & 0.27 \\
-0.24 & 1.65 & 0.7 & 0.0 & 5.7 & 0.0 & 0.0 & 94.3 & 0.27 \\
-0.24 & 1.65 & 0.5 & 0.0 & 13.0 & 0.0 & 0.0 & 87.0 & 0.28 \\
-0.24 & 3.47 & 1.0 & 0.0 & 4.9 & 0.0 & 0.0 & 95.2 & 0.50 \\
-0.24 & 3.47 & 0.8 & 0.0 & 7.0 & 0.0 & 0.0 & 93.0 & 0.50 \\
-0.24 & 3.47 & 0.7 & 0.0 & 10.3 & 0.0 & 0.0 & 89.6 & 0.51 \\
-0.24 & 3.47 & 0.5 & 0.0 & 25.1 & 0.0 & 0.0 & 75.0 & 0.52 \\
-0.24 & 4.85 & 1.0 & 0.0 & 4.2 & 0.0 & 0.0 & 95.8 & 0.60 \\
-0.24 & 4.85 & 0.8 & 0.0 & 6.9 & 0.0 & 0.0 & 93.2 & 0.61 \\
-0.24 & 4.85 & 0.7 & 0.0 & 12.4 & 0.0 & 0.0 & 87.6 & 0.61 \\
-0.24 & 4.85 & 0.5 & 0.0 & 31.0 & 0.0 & 0.0 & 69.0 & 0.62 \\
-0.00 & 0.90 & 1.0 & 0.0 & 4.8 & 0.0 & 83.8 & 11.4 & 0.12 \\
-0.00 & 0.90 & 0.8 & 0.0 & 5.1 & 0.0 & 85.2 & 9.8 & 0.12 \\
-0.00 & 0.90 & 0.7 & 0.0 & 5.9 & 0.0 & 85.5 & 8.5 & 0.12 \\
-0.00 & 0.90 & 0.5 & 0.0 & 11.8 & 0.0 & 82.0 & 6.2 & 0.13 \\
-0.00 & 1.65 & 1.0 & 0.0 & 5.5 & 0.0 & 87.2 & 7.2 & 0.26 \\
-0.00 & 1.65 & 0.8 & 0.0 & 9.2 & 0.0 & 84.1 & 6.7 & 0.27 \\
-0.00 & 1.65 & 0.7 & 0.0 & 13.6 & 0.0 & 79.8 & 6.7 & 0.27 \\
-0.00 & 1.65 & 0.5 & 0.0 & 43.9 & 0.0 & 50.6 & 5.5 & 0.28 \\
-0.00 & 3.47 & 1.0 & 0.0 & 5.0 & 0.9 & 88.8 & 5.3 & 0.50 \\
-0.00 & 3.47 & 0.8 & 0.0 & 17.8 & 3.1 & 73.2 & 5.9 & 0.51 \\
-0.00 & 3.47 & 0.7 & 0.0 & 40.2 & 1.8 & 51.8 & 6.2 & 0.51 \\
-0.00 & 3.47 & 0.5 & 0.0 & 91.6 & 0.1 & 3.9 & 4.5 & 0.52 \\
-0.00 & 4.85 & 1.0 & 0.0 & 4.0 & 27.5 & 63.6 & 5.0 & 0.60 \\
-0.00 & 4.85 & 0.8 & 0.0 & 24.7 & 15.6 & 54.0 & 5.7 & 0.61 \\
-0.00 & 4.85 & 0.7 & 0.0 & 56.1 & 4.2 & 33.7 & 5.9 & 0.61 \\
-0.00 & 4.85 & 0.5 & 0.0 & 93.3 & 0.0 & 1.1 & 5.6 & 0.62 \\
-0.24 & 0.90 & 1.0 & 0.0 & 2.4 & 0.0 & 83.3 & 14.3 & 0.12 \\
-0.24 & 0.90 & 0.8 & 0.0 & 3.5 & 0.0 & 85.0 & 11.5 & 0.12 \\
-0.24 & 0.90 & 0.7 & 0.0 & 4.0 & 0.0 & 86.2 & 9.9 & 0.12 \\
-0.24 & 0.90 & 0.5 & 0.0 & 7.5 & 0.0 & 83.0 & 9.4 & 0.13 \\
-0.24 & 1.65 & 1.0 & 0.0 & 1.4 & 0.0 & 88.1 & 10.5 & 0.26 \\
-0.24 & 1.65 & 0.8 & 0.0 & 2.1 & 0.0 & 85.7 & 12.2 & 0.26 \\
-0.24 & 1.65 & 0.7 & 0.0 & 5.0 & 0.0 & 79.2 & 15.8 & 0.27 \\
-0.24 & 1.65 & 0.5 & 0.0 & 21.4 & 0.0 & 51.6 & 27.1 & 0.28 \\
-0.24 & 3.47 & 1.0 & 0.0 & 0.8 & 0.4 & 89.6 & 9.1 & 0.49 \\
-0.24 & 3.47 & 0.8 & 0.0 & 3.2 & 2.1 & 72.2 & 22.4 & 0.50 \\
-0.24 & 3.47 & 0.7 & 0.0 & 9.3 & 1.1 & 51.0 & 38.5 & 0.50 \\
-0.24 & 3.47 & 0.5 & 0.0 & 24.2 & 0.1 & 6.5 & 69.3 & 0.52 \\
-0.24 & 4.85 & 1.0 & 0.0 & 0.5 & 27.0 & 64.4 & 8.1 & 0.60 \\
-0.24 & 4.85 & 0.8 & 0.0 & 2.9 & 15.4 & 53.9 & 27.8 & 0.61 \\
-0.24 & 4.85 & 0.7 & 0.0 & 8.5 & 5.1 & 34.4 & 52.1 & 0.61 \\
-0.24 & 4.85 & 0.5 & 0.0 & 19.8 & 0.0 & 1.1 & 79.1 & 0.62 \\
-0.00 & 4.85 & 1.0 & 0.0 & 4.5 & 11.3 & 57.7 & 26.4 & 0.68 \\
-0.00 & 4.85 & 0.8 & 0.0 & 22.1 & 6.9 & 35.5 & 35.5 & 0.68 \\
-0.00 & 4.85 & 0.7 & 0.0 & 47.7 & 2.4 & 18.1 & 31.8 & 0.67 \\
-0.00 & 4.85 & 0.5 & 0.0 & 92.2 & 0.0 & 0.4 & 7.3 & 0.67 \\
+\textbf{Panel D2. Conclusions of Algorithm 1 (\% of replicates): declined to partition, attribution supported, effect of size 0.70 excluded at the true scale (Excl.), excluded on the measured partition only (Meas.; the true-scale effect is not assessable because $\kappa<0.5$), inconclusive; median share $\kappa$ of the planted effect that survives on the measured groups}\nopagebreak
+\begin{center}\scriptsize\renewcommand{\arraystretch}{0.92}
+\begin{tabular}{lrrrrrrrrr}\toprule
+Audit & $\rho$ & $\tau$ & OR & Declined & Supported & Excl. & Meas. & Inconcl. & Median $\kappa$ \\ \midrule
+Primary & 0.00 & 0.00 & 1.0 & 95.4 & 0.4 & 0.0 & 0.0 & 4.3 & -- \\
+Primary & 0.00 & 0.90 & 1.0 & 0.0 & 5.0 & 0.0 & 0.0 & 95.0 & 0.12 \\
+Primary & 0.00 & 0.90 & 0.8 & 0.0 & 4.8 & 0.0 & 0.0 & 95.2 & 0.12 \\
+Primary & 0.00 & 0.90 & 0.7 & 0.0 & 5.7 & 0.0 & 0.0 & 94.3 & 0.12 \\
+Primary & 0.00 & 0.90 & 0.5 & 0.0 & 7.4 & 0.0 & 0.0 & 92.6 & 0.13 \\
+Primary & 0.00 & 1.65 & 1.0 & 0.0 & 5.3 & 0.0 & 0.0 & 94.7 & 0.26 \\
+Primary & 0.00 & 1.65 & 0.8 & 0.0 & 5.8 & 0.0 & 0.0 & 94.3 & 0.27 \\
+Primary & 0.00 & 1.65 & 0.7 & 0.0 & 7.2 & 0.0 & 0.0 & 92.9 & 0.27 \\
+Primary & 0.00 & 1.65 & 0.5 & 0.0 & 12.6 & 0.0 & 0.0 & 87.5 & 0.28 \\
+Primary & 0.00 & 3.47 & 1.0 & 0.0 & 5.1 & 0.0 & 0.0 & 94.9 & 0.50 \\
+Primary & 0.00 & 3.47 & 0.8 & 0.0 & 7.0 & 0.0 & 0.0 & 93.1 & 0.51 \\
+Primary & 0.00 & 3.47 & 0.7 & 0.0 & 11.2 & 0.0 & 0.0 & 88.8 & 0.51 \\
+Primary & 0.00 & 3.47 & 0.5 & 0.0 & 29.9 & 0.0 & 0.0 & 70.2 & 0.52 \\
+Primary & 0.00 & 4.85 & 1.0 & 0.0 & 4.5 & 0.0 & 0.0 & 95.6 & 0.60 \\
+Primary & 0.00 & 4.85 & 0.8 & 0.0 & 9.0 & 0.0 & 0.0 & 91.0 & 0.61 \\
+Primary & 0.00 & 4.85 & 0.7 & 0.0 & 12.8 & 0.0 & 0.0 & 87.2 & 0.62 \\
+Primary & 0.00 & 4.85 & 0.5 & 0.0 & 39.6 & 0.0 & 0.0 & 60.5 & 0.63 \\
+Primary & 0.24 & 0.90 & 1.0 & 0.0 & 4.9 & 0.0 & 0.0 & 95.1 & 0.12 \\
+Primary & 0.24 & 0.90 & 0.8 & 0.0 & 5.5 & 0.0 & 0.0 & 94.5 & 0.12 \\
+Primary & 0.24 & 0.90 & 0.7 & 0.0 & 5.3 & 0.0 & 0.0 & 94.8 & 0.12 \\
+Primary & 0.24 & 0.90 & 0.5 & 0.0 & 5.9 & 0.0 & 0.0 & 94.2 & 0.13 \\
+Primary & 0.24 & 1.65 & 1.0 & 0.0 & 3.9 & 0.0 & 0.0 & 96.2 & 0.26 \\
+Primary & 0.24 & 1.65 & 0.8 & 0.0 & 4.8 & 0.0 & 0.0 & 95.2 & 0.27 \\
+Primary & 0.24 & 1.65 & 0.7 & 0.0 & 5.7 & 0.0 & 0.0 & 94.4 & 0.27 \\
+Primary & 0.24 & 1.65 & 0.5 & 0.0 & 13.0 & 0.0 & 0.0 & 87.0 & 0.28 \\
+Primary & 0.24 & 3.47 & 1.0 & 0.0 & 4.9 & 0.0 & 0.0 & 95.2 & 0.50 \\
+Primary & 0.24 & 3.47 & 0.8 & 0.0 & 7.0 & 0.0 & 0.0 & 93.0 & 0.50 \\
+Primary & 0.24 & 3.47 & 0.7 & 0.0 & 10.4 & 0.0 & 0.0 & 89.7 & 0.51 \\
+Primary & 0.24 & 3.47 & 0.5 & 0.0 & 25.1 & 0.0 & 0.0 & 75.0 & 0.52 \\
+Primary & 0.24 & 4.85 & 1.0 & 0.0 & 4.2 & 0.0 & 0.0 & 95.9 & 0.60 \\
+Primary & 0.24 & 4.85 & 0.8 & 0.0 & 6.9 & 0.0 & 0.0 & 93.2 & 0.61 \\
+Primary & 0.24 & 4.85 & 0.7 & 0.0 & 12.4 & 0.0 & 0.0 & 87.6 & 0.61 \\
+Primary & 0.24 & 4.85 & 0.5 & 0.0 & 31.0 & 0.0 & 0.0 & 69.0 & 0.62 \\
+\midrule
+Large & 0.00 & 0.90 & 1.0 & 0.0 & 4.8 & 0.0 & 83.8 & 11.4 & 0.12 \\
+Large & 0.00 & 0.90 & 0.8 & 0.0 & 5.1 & 0.0 & 85.2 & 9.8 & 0.12 \\
+Large & 0.00 & 0.90 & 0.7 & 0.0 & 6.0 & 0.0 & 85.6 & 8.5 & 0.12 \\
+Large & 0.00 & 0.90 & 0.5 & 0.0 & 11.9 & 0.0 & 82.0 & 6.2 & 0.13 \\
+Large & 0.00 & 1.65 & 1.0 & 0.0 & 5.6 & 0.0 & 87.2 & 7.3 & 0.26 \\
+Large & 0.00 & 1.65 & 0.8 & 0.0 & 9.3 & 0.0 & 84.1 & 6.7 & 0.27 \\
+Large & 0.00 & 1.65 & 0.7 & 0.0 & 13.6 & 0.0 & 79.8 & 6.7 & 0.27 \\
+Large & 0.00 & 1.65 & 0.5 & 0.0 & 43.9 & 0.0 & 50.7 & 5.5 & 0.28 \\
+Large & 0.00 & 3.47 & 1.0 & 0.0 & 5.0 & 0.9 & 88.8 & 5.4 & 0.50 \\
+Large & 0.00 & 3.47 & 0.8 & 0.0 & 17.8 & 3.1 & 73.3 & 5.9 & 0.51 \\
+Large & 0.00 & 3.47 & 0.7 & 0.0 & 40.3 & 1.8 & 51.8 & 6.2 & 0.51 \\
+Large & 0.00 & 3.47 & 0.5 & 0.0 & 91.6 & 0.1 & 3.9 & 4.5 & 0.52 \\
+Large & 0.00 & 4.85 & 1.0 & 0.0 & 4.0 & 27.5 & 63.7 & 5.0 & 0.60 \\
+Large & 0.00 & 4.85 & 0.8 & 0.0 & 24.7 & 15.6 & 54.0 & 5.7 & 0.61 \\
+Large & 0.00 & 4.85 & 0.7 & 0.0 & 56.2 & 4.3 & 33.7 & 6.0 & 0.61 \\
+Large & 0.00 & 4.85 & 0.5 & 0.0 & 93.4 & 0.0 & 1.1 & 5.6 & 0.62 \\
+Large & 0.24 & 0.90 & 1.0 & 0.0 & 2.4 & 0.0 & 83.3 & 14.3 & 0.12 \\
+Large & 0.24 & 0.90 & 0.8 & 0.0 & 3.5 & 0.0 & 85.1 & 11.5 & 0.12 \\
+Large & 0.24 & 0.90 & 0.7 & 0.0 & 4.0 & 0.0 & 86.2 & 9.9 & 0.12 \\
+Large & 0.24 & 0.90 & 0.5 & 0.0 & 7.6 & 0.0 & 83.1 & 9.4 & 0.13 \\
+Large & 0.24 & 1.65 & 1.0 & 0.0 & 1.4 & 0.0 & 88.1 & 10.5 & 0.26 \\
+Large & 0.24 & 1.65 & 0.8 & 0.0 & 2.2 & 0.0 & 85.7 & 12.2 & 0.26 \\
+Large & 0.24 & 1.65 & 0.7 & 0.0 & 5.0 & 0.0 & 79.3 & 15.8 & 0.27 \\
+Large & 0.24 & 1.65 & 0.5 & 0.0 & 21.4 & 0.0 & 51.6 & 27.1 & 0.28 \\
+Large & 0.24 & 3.47 & 1.0 & 0.0 & 0.8 & 0.5 & 89.7 & 9.1 & 0.49 \\
+Large & 0.24 & 3.47 & 0.8 & 0.0 & 3.3 & 2.1 & 72.2 & 22.5 & 0.50 \\
+Large & 0.24 & 3.47 & 0.7 & 0.0 & 9.4 & 1.2 & 51.1 & 38.5 & 0.50 \\
+Large & 0.24 & 3.47 & 0.5 & 0.0 & 24.2 & 0.1 & 6.5 & 69.3 & 0.52 \\
+Large & 0.24 & 4.85 & 1.0 & 0.0 & 0.6 & 27.0 & 64.4 & 8.1 & 0.60 \\
+Large & 0.24 & 4.85 & 0.8 & 0.0 & 2.9 & 15.5 & 53.9 & 27.8 & 0.61 \\
+Large & 0.24 & 4.85 & 0.7 & 0.0 & 8.5 & 5.1 & 34.4 & 52.1 & 0.61 \\
+Large & 0.24 & 4.85 & 0.5 & 0.0 & 19.8 & 0.0 & 1.1 & 79.2 & 0.62 \\
+\midrule
+High-rel. & 0.00 & 4.85 & 1.0 & 0.0 & 4.6 & 11.4 & 57.7 & 26.4 & 0.68 \\
+High-rel. & 0.00 & 4.85 & 0.8 & 0.0 & 22.2 & 6.9 & 35.5 & 35.5 & 0.68 \\
+High-rel. & 0.00 & 4.85 & 0.7 & 0.0 & 47.7 & 2.4 & 18.2 & 31.8 & 0.67 \\
+High-rel. & 0.00 & 4.85 & 0.5 & 0.0 & 92.3 & 0.0 & 0.5 & 7.3 & 0.67 \\
 \bottomrule\end{tabular}\end{center}
-The branch is "adjust" in every replicate of the primary and large audits and "partition" in every replicate of the high-reliability audit; at $\tau=0$ the rule declines to partition in 95.3\% of replicates, and the stratified estimate alone would reject in 8.6\%, because 20 quantile strata do not absorb a group membership that is itself a function of panel size when there is no true variance. Under the null, attribution is supported in at most 5.5\% of replicates in any cell, and the stratified rejection rate lies between 4.0\% and 5.8\% in the primary and large audits (Monte Carlo standard error 0.5 points at 5\%). "Excluded" is the conclusion that an effect of size 0.70 is excluded for the measured partition: at a true odds ratio of 0.70 it is reached in 0\% to 5\% of large-audit replicates and never in the primary audit, because the measured partition of an unreliable attribute carries an attenuated effect. At $\tau=0.9$ no estimator on the observed attribute has power in the primary audit: the stratified rejection rate at a true odds ratio of 0.7 is 6.1\% to 13.3\% across the four values of $\tau$, against 21.6\% to 25.2\% for the oracle. The posterior-draw partition and the regression calibration with a size term are conservative or have low power throughout, and the shrunken estimate has lower power than the size-adjusted estimate in most primary-audit cells, which is why the audit estimate of Algorithm 1 is the stratified one. Panel D rounds every rate once, at one decimal, from the file written by \texttt{planted\_effect\_power.py}.
+The branch is "adjust" in every replicate of the primary and large audits and "partition" in every replicate of the high-reliability audit; at $\tau=0$ the rule declines to partition in 95.4\% of replicates, and the stratified estimate alone would reject in 8.6\%, because 20 quantile strata do not absorb a group membership that is itself a function of panel size when there is no true variance. Under the null, attribution is supported in at most 5.6\% of replicates in any cell, and the stratified rejection rate lies between 4.1\% and 5.8\% in the primary and large audits (Monte Carlo standard error 0.5 points at 5\%). "Excl." is the conclusion that an effect of size 0.70 is excluded at the true scale: at a true odds ratio of 0.70 it is reached in 0\% to 5\% of large-audit replicates and never in the primary audit. In most large-audit cells the effect is excluded on the measured partition only ("Meas."), because the measured partition of an unreliable attribute carries an attenuated effect ($\kappa<\kappa_{\min}$). At $\tau=0.9$ no estimator on the observed attribute has power in the primary audit: the stratified rejection rate at a true odds ratio of 0.7 is 6.1\% to 13.4\% across the four values of $\tau$, against 21.7\% to 25.2\% for the oracle. The posterior-draw partition and the regression calibration with a size term are conservative or have low power throughout, and the shrunken estimate has lower power than the size-adjusted estimate in most primary-audit cells, which is why the audit estimate of Algorithm 1 is the stratified one. Panel D rounds every rate once, at one decimal, from the file written by \texttt{planted\_effect\_power.py}.
 
 \Needspace{21\baselineskip}
-\textbf{Panel E. Size adjustment when detection depends on panel size through a step function (\texttt{stepwise\_size\_adjustment.py}; rejection rate, \%, 2,000 replicates per cell, $\tau=0.90$)}
+\textbf{Panel E. Size adjustment when detection depends on panel size through a step function (\texttt{stepwise\_size\_adjustment.py}; rejection rate, \%, 2,000 replicates per cell, $\tau=0.90$)}\nopagebreak
 \begin{center}\footnotesize
 \begin{tabular}{rlrrrrr}\toprule
 Audited units & Detector $h(n)$ & OR & Unadj. & Log-linear & Spline & Stratified \\ \midrule
-506 & boosted & 1.0 & 97.2 & 5.3 & 5.3 & 4.7 \\
-506 & boosted & 0.7 & 98.2 & 5.5 & 5.3 & 5.2 \\
+506 & boosted & 1.0 & 97.2 & 5.4 & 5.4 & 4.7 \\
+506 & boosted & 0.7 & 98.2 & 5.5 & 5.4 & 5.3 \\
 506 & threshold & 1.0 & 13.7 & 5.0 & 4.7 & 4.7 \\
 506 & threshold & 0.7 & 19.8 & 5.1 & 5.1 & 5.1 \\
-3,700 & boosted & 1.0 & 100.0 & 5.9 & 4.8 & 5.1 \\
+3,700 & boosted & 1.0 & 100.0 & 6.0 & 4.8 & 5.1 \\
 3,700 & boosted & 0.7 & 100.0 & 7.4 & 5.9 & 5.7 \\
 3,700 & threshold & 1.0 & 70.3 & 5.7 & 5.5 & 6.1 \\
 3,700 & threshold & 0.7 & 83.2 & 6.2 & 5.9 & 5.5 \\
-20,000 & boosted & 1.0 & 100.0 & 9.4 & 5.3 & 4.6 \\
-20,000 & boosted & 0.7 & 100.0 & 19.4 & 10.9 & 8.1 \\
-20,000 & threshold & 1.0 & 100.0 & 6.1 & 5.8 & 5.2 \\
-20,000 & threshold & 0.7 & 100.0 & 6.2 & 6.2 & 8.5 \\
+20,000 & boosted & 1.0 & 100.0 & 9.5 & 5.3 & 4.6 \\
+20,000 & boosted & 0.7 & 100.0 & 19.5 & 11.0 & 8.1 \\
+20,000 & threshold & 1.0 & 100.0 & 6.1 & 5.8 & 5.3 \\
+20,000 & threshold & 0.7 & 100.0 & 6.3 & 6.2 & 8.5 \\
 85,000 & boosted & 1.0 & 100.0 & 22.4 & 8.1 & 4.1 \\
-85,000 & boosted & 0.7 & 100.0 & 60.6 & 31.9 & 17.3 \\
+85,000 & boosted & 0.7 & 100.0 & 60.6 & 32.0 & 17.3 \\
 85,000 & threshold & 1.0 & 100.0 & 8.0 & 7.0 & 4.6 \\
-85,000 & threshold & 0.7 & 100.0 & 11.3 & 12.3 & 24.3 \\
+85,000 & threshold & 0.7 & 100.0 & 11.4 & 12.4 & 24.3 \\
 \bottomrule\end{tabular}\end{center}
 The detector is a boosted classifier fitted on log panel size to the detections of the labeled providers of the primary dataset (boosted) or a step at the median panel size (threshold). Stratified is the Mantel--Haenszel estimate on exact panel size (20 quantile strata for 506 units, exact panel size from 2,000 units upward). Under the null the spline adjustment rejects in up to 8.1\% and the log-linear adjustment in up to 22.4\% of the large audits, whereas the stratified estimate stays between 4.1\% and 6.1\%.
 
@@ -899,7 +899,7 @@ The detector is a boosted classifier fitted on log panel size to the detections 
 Medicare Physician and Other Practitioners public use file. Two independent year pairs: 2018--2019 (1,045,831 providers present in both years) and 2021--2022 (1,105,159 providers present in both years). Providers serving fewer than eleven beneficiaries are suppressed by CMS.
 
 \Needspace{11\baselineskip}
-\textbf{Panel A. Stability of provider mean beneficiary age by panel size}
+\textbf{Panel A. Stability of provider mean beneficiary age by panel size}\nopagebreak
 \begin{center}\small
 \begin{tabular}{lrrrr}\toprule
 Panel size band & SD of year change 2018--19 & SD 2021--22 & Correlation 2018--19 & Correlation 2021--22 \\ \midrule
@@ -911,7 +911,7 @@ Panel size band & SD of year change 2018--19 & SD 2021--22 & Correlation 2018--1
 $>500$ & 0.80 & 0.83 & 0.961 & 0.938 \\
 \bottomrule\end{tabular}\end{center}
 \Needspace{13\baselineskip}
-\textbf{Panel B. Within specialty: year-to-year correlation in the lowest and highest panel-size quartile}
+\textbf{Panel B. Within specialty: year-to-year correlation in the lowest and highest panel-size quartile}\nopagebreak
 \begin{center}\small
 \begin{tabular}{lrrrr}\toprule
 Specialty & 2018--19 low & 2018--19 high & 2021--22 low & 2021--22 high \\ \midrule
@@ -927,7 +927,7 @@ Nurse practitioner & 0.852 & 0.949 & 0.856 & 0.934 \\
 The ordering holds in all eight groups and in both year pairs (sixteen of sixteen comparisons).
 
 \Needspace{17\baselineskip}
-\textbf{Panel C. Implied within-provider SD, sampling share and simulation $\tau$}
+\textbf{Panel C. Implied within-provider SD, sampling share and simulation $\tau$}\nopagebreak
 \begin{center}\small
 \begin{tabular}{lrrr}\toprule
 Group & Implied $\sigma_w$ 18--19 / 21--22 & Sampling share \% 18--19 / 21--22 & $\tau$ used \\ \midrule
@@ -947,7 +947,7 @@ Primary dataset & 12.73 & 96.2 & 0.90 \\
 The sampling share is 8.5\% by the variance-ratio route of Section III-A (the reciprocal of the unweighted variance ratio of 11.8 in the 2022 file, 1,230,293 providers with more than ten beneficiaries, $\sigma_w=12.52$ years; \texttt{cms\_stage0\_sweep.py}) and 6.3\% to 7.6\% by the paired-year route.
 
 \Needspace{12\baselineskip}
-\textbf{Panel D. Decomposition of the flag-rate gaps of the Medicare audit into a measurement component and a composition component (\texttt{cms\_artifact\_decomposition.py}; median log odds ratio over the audits that fail Stage 0)}
+\textbf{Panel D. Decomposition of the flag-rate gaps of the Medicare audit into a measurement component and a composition component (\texttt{cms\_artifact\_decomposition.py}; median log odds ratio over the audits that fail Stage 0)}\nopagebreak
 \begin{center}\footnotesize
 \begin{tabular}{lrrrrrrrrrr}\toprule
 Attribute & T1 obs. & T1 draw & T1 artifact & T1 P1 & T1 P2 & T2 obs. & T2 draw & T2 artifact & T2 P1 & T2 P2 \\ \midrule
@@ -962,7 +962,7 @@ All failing audits & 0.64 & 0.35 & 0.21 & 0.24 & 0.30 & 0.44 & 0.27 & 0.14 & 0.1
 Obs.: observed unadjusted log odds ratio of the outer-versus-middle partition on the measured attribute. Draw: median over 1,000 posterior draws of the attribute, under a mean that trends with panel size, of the log odds ratio of the partition on the draw, which carries no size artifact (Proposition 2a). Artifact: Obs. minus Draw. P1 and P2: predictions of Proposition 1 with a constant mean and with the mean trend. Each entry is a median over audits (the artifact is the median of the per-audit difference), so the columns need not add up. By attribute the artifact component departs from the prediction for the share of non-White beneficiaries, whose White counts are blank for most small providers, and for the share dual-eligible. Across the audits that fail Stage 0 the artifact component correlates with P2 at 0.11 for T1 and 0.41 for T2. Replacing the quadratic logistic detection curve by the mean flag rate within 40 equal-count bins of log panel size, a post hoc change, moves the median P2 prediction to 0.31 for T1 and 0.16 for T2.
 
 \Needspace{11\baselineskip}
-\textbf{Panel E. Out-of-time check on the 2023 file (\texttt{flag\_rate\_predict.py} and \texttt{flag\_rate\_observe.py} with \texttt{CMS\_YEAR=2023}; predictions deposited in GitHub commit 620173e before the observation was run)}
+\textbf{Panel E. Out-of-time check on the 2023 file (\texttt{flag\_rate\_predict.py} and \texttt{flag\_rate\_observe.py} with \texttt{CMS\_YEAR=2023}; predictions deposited in GitHub commit 620173e before the observation was run)}\nopagebreak
 \begin{center}\footnotesize
 \begin{tabular}{lrr}\toprule
 Measure & T1 & T2 \\ \midrule
@@ -1047,7 +1047,7 @@ Precision, extreme age-mix & 0.284 & 0.149 \\
 Bootstrap (3,000 resamples of the 5,410 providers): recall gap (middle minus extreme) 0.100, 95\% CI [0.028, 0.181]. After mitigation the equalized-odds difference is 0.031 (SD 0.015 over draws; reduced in 30 of 30 draws). Mitigation closes the gap by lowering recall in both groups, more in the middle group (0.883 to 0.781) than in the extreme group (0.783 to 0.763), and it raises the false-positive rate and the flag rate in both groups, so more providers without a fraud label are investigated (script mitigation\_burden.py).
 
 \Needspace{13\baselineskip}
-\textbf{Panel D. The same constraint imposed across panel-size quartiles instead of age-mix groups (\texttt{mitigation\_size\_groups.py}; means over 30 draws)}
+\textbf{Panel D. The same constraint imposed across panel-size quartiles instead of age-mix groups (\texttt{mitigation\_size\_groups.py}; means over 30 draws)}\nopagebreak
 \begin{center}\small
 \begin{tabular}{lrr}\toprule
 Metric & Before & After \\ \midrule
@@ -1150,7 +1150,7 @@ Share deceased (DeceasedRatio) & 0.016 & +0.15 & 86.9 & 3.9 & 51.2 & 4.7 \\
 Share deceased (DeceasedRatio) & 0.016 & +0.29 & 87.0 & 5.4 & 52.5 & 5.7 \\
 \bottomrule\end{tabular}\end{center}
 \Needspace{9\baselineskip}
-\textbf{Panel B. Table 1 rows 1 and 2 with all 13 detector features and without the three co-aggregated features (class-weighted logistic regression, 506 labeled providers)}
+\textbf{Panel B. Table 1 rows 1 and 2 with all 13 detector features and without the three co-aggregated features (class-weighted logistic regression, 506 labeled providers)}\nopagebreak
 \begin{center}\footnotesize
 \begin{tabular}{llccc}\toprule
 Detector features & Partition & Unadj.\ OR ($p$) & Adj.\ OR ($p$) & Exact-n CMH $p$ \\ \midrule
@@ -1241,7 +1241,7 @@ T2 & Mean trend, empirical flag rate & 0.340 & 0.33 & 0.51 \\
 T2 & Trend and $\tau^2(n)$, empirical flag rate & 0.261 & 0.44 & 0.70 \\
 \bottomrule\end{tabular}\end{center}
 \Needspace{21\baselineskip}
-\textbf{Panel B. Complete-case audits (providers whose defining count is reported; audits with at least 200 audited providers)}
+\textbf{Panel B. Complete-case audits (providers whose defining count is reported; audits with at least 200 audited providers)}\nopagebreak
 \begin{center}\footnotesize
 \begin{tabular}{llcccc}\toprule
 Model & Prediction & Audits & Median $|$diff$|$ & Median pred./obs. & Correlation \\ \midrule
@@ -1266,7 +1266,7 @@ Share of audited providers with a blank defining count (median over specialties)
 
 \Needspace{14\baselineskip}
 \subsection*{Table S36. Reliability of provider mean patient age by panel size}
-$R_i=0.812/(0.812+12.7275^2/n_i)$ (REML $\tau^2$). Regressing the squared deviation of measured age from its mean on $1/n_i$ gives $\sigma_w^2=150$ ({[}125, 176{]}) and $\tau^2=1.7$ ({[}$-0.05$, 3.5{]}), in line with the values above (Table~S11).
+$R_i=0.812/(0.812+12.7275^2/n_i)$ (REML $\tau^2$). Regressing the squared deviation of measured age from its mean on $1/n_i$ gives $\sigma_w^2=150$ ({[}125, 176{]}) and $\tau^2=1.7$ ({[}$-0.05$, 3.5{]}), in line with the values above (Table~S10, Panel B).
 
 \begin{center}\small\resizebox{\textwidth}{!}{\begin{tabular}{lrrrr}
 \toprule
@@ -1335,12 +1335,12 @@ $\hat A_i=R_iA_i+(1-R_i)\bar A$ & shrunken (posterior-mean) estimate; posterior 
 \subsection*{Table S40. Interval of the headline odds ratios when the whole pipeline is resampled}
 Providers are drawn with replacement (200 resamples), folds are reassigned within class, the class-weighted logistic regression is refitted to give new out-of-fold predictions, and the audit odds ratio of the outer-versus-middle partition is recomputed among the fraud-labeled providers (script fold\_bootstrap.py). The Wald interval of the main text treats the out-of-fold predictions as independent.
 
-\begin{center}\footnotesize
+\begin{center}\footnotesize\resizebox{\textwidth}{!}{
 \begin{tabular}{lccccc}\toprule
 Odds ratio (outer vs middle) & Point estimate & Wald 95\% CI (main text) & Bootstrap median & Bootstrap 95\% interval & Resamples with OR $<1$ (\%) \\ \midrule
 Unadjusted & 0.477 & 0.282 to 0.805 & 0.429 & 0.219 to 0.975 & 98.5 \\
 With log panel size & 1.018 & -- & 0.868 & 0.421 to 2.163 & 63.0 \\
-\bottomrule\end{tabular}\end{center}
+\bottomrule\end{tabular}}\end{center}
 \Needspace{23\baselineskip}
 \subsection*{Table S41. Significant Medicare flag-rate audits before and after multiplicity correction}
 Audits with $p<0.05$ in the observed flag-rate audits (96 audits, 78 on attributes that fail Stage 0), without correction and after Holm, Benjamini--Hochberg and Bonferroni correction within each row (script multiplicity.py). The audits are descriptive; Algorithm 1 is applied to each audit separately and no conclusion rests on one significance test.
@@ -1512,11 +1512,11 @@ True OR & $\kappa$ & Supp. & Excl. & Meas. & Inconcl. & Unadj. & Spline & Exact 
 \bottomrule\end{tabular}\end{center}
 \Needspace{20\baselineskip}\subsection*{Figure S1. The aggregation mechanism in CMS claims}
 \begin{center}\includegraphics[width=\textwidth]{fig4.png}\end{center}
-(a) The year-over-year standard deviation of a provider's measured mean age falls about fivefold from the smallest to the largest panel-size band, in two disjoint year pairs. (b) Within each of the eight largest specialties, the year-over-year correlation of measured mean age is lower in the bottom panel-size quartile than in the top quartile (2021--2022; 2018--2019 in Table S3). CRNA, certified registered nurse anesthetist.
+(a) The year-over-year standard deviation of a provider's measured mean age falls about fivefold from the smallest to the largest panel-size band, in two disjoint year pairs. (b) Within each of the eight largest specialties, the year-over-year correlation of measured mean age is lower in the bottom panel-size quartile than in the top quartile (2021--2022; 2018--2019 in Table S26, Panel B). CRNA, certified registered nurse anesthetist.
 
 \Needspace{24\baselineskip}\subsection*{Figure S2. Stage 0 and Algorithm 1 as a flowchart}
 \begin{center}\includegraphics[width=0.78\textwidth]{fig_flow.png}\end{center}
-Stage 0 (completeness gate, boundary test, reliability, expected misclassification, predicted spurious-disparity rate) decides whether the audit partitions on the observed attribute or stratifies on exact panel size; Stages 1 to 4 are the evidence chain of Section III-B, and the decision rule ends in one of four conclusions. $\epsilon$ is the tolerated expected misclassification.
+Stage 0 (completeness gate, boundary test, reliability, expected misclassification, predicted spurious-disparity rate) decides whether the audit partitions on the observed attribute or stratifies on exact panel size; Stages 1 to 4 are the evidence chain of Section III-E, and the decision rule ends in one of four conclusions. $\epsilon$ is the tolerated expected misclassification.
 
 \Needspace{22\baselineskip}\subsection*{Figure S3. Funnel of provider mean patient age against panel size, Medicare Internal Medicine}
 \begin{center}\includegraphics[width=0.85\textwidth]{fig_funnel_cms.png}\end{center}

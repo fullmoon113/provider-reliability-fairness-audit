@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.9 (10 December 2026)
+- `src/algorithm1_sensitivity.py`: row (g) of the sensitivity grid is the audit of Table 5 (g) (OIG fraud-related exclusions, mean age, top quartile, flag T1); `output/algorithm1_sensitivity_output.txt` contains the recomputed line, rows (a) to (f) are unchanged.
+- `src/make_supplement.py`, `src/supp_moved.py`: Table S6 contains the seven audits of Table 5; values of Table S25 are rounded half-up as in Table 4; Panel D2 of Table S25 has a column for the audit (primary, large, high-reliability) and defines "Excluded" as excluded at the true scale; the notes of Table S11, Figure S1 and Figure S2 and a table reference of Table S36 point to the right tables; Table S40 fits the page; the first page states that reference numbers refer to the main text.
+- `README.md`, `CITATION.cff`: version; the concept DOI covers all versions.
+- `reports/HASHES.txt`: SHA-256 list of the files of the archive.
+
 ## 1.8 (10 December 2026)
 - `src/stage0.py`: docstring states the conditions of "attribution supported" as in Algorithm 1 (the estimate is significant at level 0.05 and the unadjusted center split is not) and that the center split is computed in both branches. No change to the computations.
 - `src/make_supplement.py`: Table S27 gains a panel with the eight audits against the OIG exclusion labels (flags ranked within specialty); notes of Tables S8 and S27 state which flag ranking each value refers to.

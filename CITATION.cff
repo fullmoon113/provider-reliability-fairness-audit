@@ -7,7 +7,7 @@ authors:
     given-names: Moonsung
   - family-names: Yang
     given-names: Jinhong
-version: "1.8"
+version: "1.9"
 doi: 10.5281/zenodo.23369042
 date-released: 2026-12-10
 license: MIT
